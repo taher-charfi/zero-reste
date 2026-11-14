@@ -1,0 +1,93 @@
+<main class="page">
+  <h1>À propos de Zéro Reste</h1>
+
+  <div class="mise-en-page">
+    <div class="texte">
+      <section>
+        <h2>Le projet</h2>
+        <p>
+          À Tunis, les boulangeries, pâtisseries et primeurs jettent chaque soir une partie de ce qu'ils
+          n'ont pas vendu. Zéro Reste leur permet de proposer ces invendus en paniers, à moitié prix ou moins,
+          aux habitants du quartier.
+        </p>
+        <p>
+          Le client réserve sur le site et paie sur place en montrant son code. Ce qui n'est pas réservé à
+          l'heure limite part automatiquement aux associations proches. Et pour donner des idées, un service
+          de recettes propose quoi cuisiner avec ce qu'on a déjà chez soi.
+        </p>
+        <p class="note-main">Projet universitaire : les commerces, les avis et les chiffres sont fictifs.</p>
+      </section>
+
+      <section>
+        <h2>L'équipe</h2>
+        <ul class="equipe">
+          <li *ngFor="let p of equipe">
+            <span class="initiales">{{ p.nom.charAt(0) }}</span>
+            <span>
+              <strong>{{ p.nom }}</strong>
+              <span class="role">{{ p.role }}</span>
+            </span>
+          </li>
+        </ul>
+        <p class="petit">Groupe 2, INDP2D, sous la direction de Dr. Maroua Nouioua.</p>
+      </section>
+    </div>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+      <h2>Nous écrire</h2>
+
+      <div class="confirmation" *ngIf="envoye" role="status">
+        <img src="icones/tick.svg" alt="">
+        <h3>Merci {{ nom }}, votre message est bien parti.</h3>
+        <p>Nous vous répondons à {{ email }} sous quelques jours.</p>
+        <button type="button" class="btn-contour" (click)="nouveauMessage()">Écrire un autre message</button>
+      </div>
+
+      <form *ngIf="!envoye" (ngSubmit)="envoyer()" novalidate>
+        <div class="erreurs" *ngIf="erreurs.length > 0" role="alert">
+          <strong>Vérifiez le formulaire :</strong>
+          <ul>
+            <li *ngFor="let e of erreurs">{{ e }}</li>
+          </ul>
+        </div>
+
+        <label for="nom">Votre nom</label>
+        <input id="nom" name="nom" type="text" autocomplete="name" [(ngModel)]="nom">
+
+        <label for="email">Votre e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email">
+
+        <label for="sujet">Sujet</label>
+        <select id="sujet" name="sujet" [(ngModel)]="sujet">
+          <option value="question">Une question</option>
+          <option value="commerce">Inscrire mon commerce</option>
+          <option value="association">Inscrire mon association</option>
+          <option value="probleme">Un problème avec une réservation</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" [(ngModel)]="message"></textarea>
+
+        <button type="submit" class="btn-plein">Envoyer</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ========== CRÉDITS PHOTOS ========== -->
+  <section class="credits" id="credits">
+    <h2>Crédits photos</h2>
+    <p class="petit">
+      Toutes les photos viennent de Wikimedia Commons, sous licence libre. Elles ont été recadrées
+      et légèrement réchauffées pour le site.
+    </p>
+    <ul>
+      <li *ngFor="let c of credits">
+        <strong>{{ c.produit }}</strong> :
+        <a [href]="c.lien" target="_blank" rel="noopener">« {{ c.titre }} »</a>
+        par {{ c.auteur }}, {{ c.licence }}
+      </li>
+    </ul>
+    <p class="petit">Icônes : Doodle Icons (CC0). Fond de carte : © contributeurs d'OpenStreetMap.</p>
+  </section>
+</main>

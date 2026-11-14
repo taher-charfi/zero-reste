@@ -5,6 +5,9 @@ import { FichePanierComponent } from './pages/fiche-panier/fiche-panier.componen
 import { RecettesComponent } from './pages/recettes/recettes.component';
 import { RecetteDetailComponent } from './pages/recette-detail/recette-detail.component';
 import { FicheCommerceComponent } from './pages/fiche-commerce/fiche-commerce.component';
+import { ImpactComponent } from './pages/impact/impact.component';
+import { AProposComponent } from './pages/a-propos/a-propos.component';
+import { IntrouvableComponent } from './pages/introuvable/introuvable.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -13,5 +16,8 @@ export const routes: Routes = [
   { path: 'recettes', component: RecettesComponent },
   { path: 'recettes/:id', component: RecetteDetailComponent },
   { path: 'commerces/:id', component: FicheCommerceComponent },
-  { path: '**', redirectTo: '' }
+  { path: 'impact', component: ImpactComponent },
+  { path: 'a-propos', component: AProposComponent },
+  // Toutes les autres adresses : page 404
+  { path: '**', component: IntrouvableComponent }
 ];

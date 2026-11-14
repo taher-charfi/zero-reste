@@ -8,8 +8,8 @@
     <nav class="menu" aria-label="Navigation principale">
       <a routerLink="/paniers" routerLinkActive="actif">Paniers</a>
       <a routerLink="/recettes" routerLinkActive="actif">Recettes</a>
-      <a routerLink="/" fragment="impact">Notre impact</a>
-      <a routerLink="/" fragment="pied">À propos</a>
+      <a routerLink="/impact" routerLinkActive="actif">Notre impact</a>
+      <a routerLink="/a-propos" routerLinkActive="actif">À propos</a>
     </nav>
 
     <div class="boutons-compte">
@@ -32,7 +32,7 @@
         <span class="pied-titre">Le service</span>
         <a routerLink="/paniers">Paniers</a>
         <a routerLink="/recettes">Recettes</a>
-        <a routerLink="/" fragment="impact">Notre impact</a>
+        <a routerLink="/impact">Notre impact</a>
       </nav>
       <nav aria-label="Professionnels">
         <span class="pied-titre">Professionnels</span>
@@ -42,8 +42,8 @@
       <nav aria-label="Aide">
         <span class="pied-titre">Aide</span>
         <a routerLink="/" fragment="comment">Comment ça marche</a>
-        <a href="#">À propos et contact</a>
-        <a href="#">Mentions légales</a>
+        <a routerLink="/a-propos">À propos et contact</a>
+        <a routerLink="/a-propos" fragment="credits">Crédits photos</a>
       </nav>
     </div>
     <div class="pied-bas">
@@ -57,6 +57,6 @@
 <nav class="nav-mobile" aria-label="Navigation principale">
   <a routerLink="/paniers" routerLinkActive="actif"><img src="icones/basket.svg" alt="">Paniers</a>
   <a routerLink="/recettes" routerLinkActive="actif"><img src="icones/cutlery.svg" alt="">Recettes</a>
-  <a routerLink="/" fragment="impact"><img src="icones/trend-up.svg" alt="">Impact</a>
+  <a routerLink="/impact" routerLinkActive="actif"><img src="icones/trend-up.svg" alt="">Impact</a>
   <a href="#"><img src="icones/user.svg" alt="">Compte</a>
 </nav>
