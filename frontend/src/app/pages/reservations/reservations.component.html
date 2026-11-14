@@ -1,0 +1,61 @@
+<main class="page">
+  <h1>Mes réservations</h1>
+
+  <!-- ========== EN COURS ========== -->
+  <section>
+    <div class="titre-section">
+      <h2>À retirer</h2>
+      <span class="compteur">{{ enCours.length }} / 3</span>
+    </div>
+
+    <p class="rien" *ngIf="enCours.length === 0">
+      Aucune réservation en cours. <a routerLink="/paniers">Voir les paniers de ce soir</a>
+    </p>
+
+    <article class="en-cours" *ngFor="let r of enCours">
+      <img [src]="'photos/paniers/' + r.photo + '.jpg'" alt="">
+      <div class="texte">
+        <strong>{{ r.commerce }}</strong>
+        <span>{{ r.quantite }} × {{ r.titre }}</span>
+        <span><img src="icones/clock.svg" alt="" class="icone"> Aujourd'hui, {{ r.creneau }}</span>
+        <span class="annulable">Annulation possible jusqu'à {{ r.limite }}</span>
+      </div>
+      <div class="cote">
+        <span class="code-petit">{{ codeLisible(r) }}</span>
+        <a [routerLink]="['/reservations', r.id]" class="bouton-code">Afficher le code</a>
+        <button type="button" class="lien-annuler" *ngIf="aAnnuler !== r.id" (click)="aAnnuler = r.id">Annuler</button>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="confirmer" *ngIf="aAnnuler === r.id" role="alertdialog">
+        <span>Annuler cette réservation ? Le panier sera remis en vente.</span>
+        <button type="button" class="bouton-danger" (click)="annuler(r.id)">Oui, annuler</button>
+        <button type="button" class="bouton-secondaire" (click)="aAnnuler = null">Non</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ========== HISTORIQUE ========== -->
+  <section *ngIf="historique.length > 0">
+    <h2>Historique</h2>
+    <ul class="historique">
+      <li *ngFor="let r of historique">
+        <span class="date">{{ r.date }}</span>
+        <span class="texte">
+          <strong>{{ r.commerce }}</strong>
+          <span>{{ r.quantite }} × {{ r.titre }} · {{ total(r) }}</span>
+        </span>
+        <!-- Le statut est écrit, pas seulement en couleur -->
+        <span [class]="'statut ' + r.statut">{{ texteStatut(r) }}</span>
+        <span class="action">
+          <a *ngIf="r.statut === 'retire' && !r.avisLaisse" [routerLink]="['/avis', r.id]">Laisser un avis</a>
+          <span *ngIf="r.statut === 'retire' && r.avisLaisse" class="fait">Avis envoyé</span>
+        </span>
+      </li>
+    </ul>
+    <p class="note">
+      Attention : après 3 paniers non retirés, le compte est bloqué 7 jours.
+      Pensez à annuler si vous ne pouvez pas venir.
+    </p>
+  </section>
+</main>

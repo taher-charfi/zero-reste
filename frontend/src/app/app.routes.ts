@@ -12,6 +12,9 @@ import { ConnexionComponent } from './pages/connexion/connexion.component';
 import { InscriptionComponent } from './pages/inscription/inscription.component';
 import { MotDePasseComponent } from './pages/mot-de-passe/mot-de-passe.component';
 import { CompteComponent } from './pages/compte/compte.component';
+import { ReservationsComponent } from './pages/reservations/reservations.component';
+import { ConfirmationComponent } from './pages/confirmation/confirmation.component';
+import { AvisComponent } from './pages/avis/avis.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -26,6 +29,9 @@ export const routes: Routes = [
   { path: 'inscription', component: InscriptionComponent },
   { path: 'mot-de-passe-oublie', component: MotDePasseComponent },
   { path: 'compte', component: CompteComponent },
+  { path: 'reservations', component: ReservationsComponent },
+  { path: 'reservations/:id', component: ConfirmationComponent },
+  { path: 'avis/:id', component: AvisComponent },
   // Toutes les autres adresses : page 404
   { path: '**', component: IntrouvableComponent }
 ];

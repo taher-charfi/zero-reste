@@ -1,0 +1,87 @@
+<main class="page">
+
+  <div class="vide" *ngIf="introuvable">
+    <h1>Réservation introuvable</h1>
+    <a routerLink="/reservations" class="bouton-secondaire">Voir mes réservations</a>
+  </div>
+
+  <ng-container *ngIf="reservation as r">
+    <p class="retour"><a routerLink="/reservations">← Mes réservations</a></p>
+
+    <!-- ========== LE TICKET À MONTRER ========== -->
+    <section class="ticket" [class.annule]="r.statut === 'annule'">
+      <span class="tampon" *ngIf="r.statut === 'en_cours'">Réservé</span>
+      <span class="tampon gris" *ngIf="r.statut === 'annule'">Annulé</span>
+      <span class="tampon" *ngIf="r.statut === 'retire'">Sauvé !</span>
+
+      <p class="ticket-haut">{{ r.commerce }}</p>
+      <h1>{{ r.quantite }} × {{ r.titre }}</h1>
+
+      <ng-container *ngIf="r.statut === 'en_cours'">
+        <p class="consigne">Montrez ce code au commerçant</p>
+        <img class="qr" *ngIf="imageQr" [src]="imageQr" alt="QR code de retrait">
+        <p class="code" [attr.aria-label]="'Code de retrait ' + r.code">{{ codeLisible() }}</p>
+      </ng-container>
+
+      <!-- Bord découpé du ticket -->
+      <div class="separation" aria-hidden="true"></div>
+
+      <dl class="details">
+        <div>
+          <dt>Retrait</dt>
+          <dd>Aujourd'hui, {{ r.creneau }}</dd>
+        </div>
+        <div>
+          <dt>À payer sur place</dt>
+          <dd class="prix">{{ total() }}</dd>
+        </div>
+        <div>
+          <dt>Adresse</dt>
+          <dd>
+            {{ r.adresse }}<br>
+            <a [href]="lienCarte()" target="_blank" rel="noopener">Ouvrir sur la carte</a>
+          </dd>
+        </div>
+        <div *ngIf="r.statut === 'en_cours'">
+          <dt>Annulation possible</dt>
+          <dd>jusqu'à {{ r.limite }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Actions -->
+    <div class="actions" *ngIf="r.statut === 'en_cours'">
+      <button type="button" class="bouton-principal" (click)="ajouterAgenda()">
+        <img src="icones/clock.svg" alt="" class="icone"> Ajouter à mon agenda
+      </button>
+
+      <button type="button" class="annuler" *ngIf="!confirmerAnnulation" (click)="confirmerAnnulation = true">
+        Annuler la réservation
+      </button>
+
+      <!-- Confirmation avant d'annuler -->
+      <div class="confirmer" *ngIf="confirmerAnnulation" role="alertdialog" aria-labelledby="titre-annuler">
+        <strong id="titre-annuler">Annuler cette réservation ?</strong>
+        <p>Le panier sera remis en vente pour quelqu'un d'autre.</p>
+        <div class="confirmer-boutons">
+          <button type="button" class="bouton-danger" (click)="annuler()">Oui, annuler</button>
+          <button type="button" class="bouton-secondaire" (click)="confirmerAnnulation = false">Non, garder</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recettes possibles -->
+    <section class="recettes" *ngIf="recettes.length > 0 && r.statut !== 'annule'">
+      <h2>Que cuisiner avec ?</h2>
+      <div class="recettes-liste">
+        <a class="recette" *ngFor="let rec of recettes" [routerLink]="['/recettes', rec.id]">
+          <img [src]="'photos/plats/' + rec.photo + '.jpg'" alt="">
+          <span>
+            <strong>{{ rec.nom }}</strong>
+            <span>{{ rec.temps }} · {{ rec.difficulte }}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </ng-container>
+</main>

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
 import { Role } from '../../models/utilisateur';
@@ -26,7 +26,17 @@ export class ConnexionComponent {
     { role: 'admin' as Role, nom: 'Admin', texte: 'Valider les comptes', classe: 'encre' }
   ];
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router, private route: ActivatedRoute) {}
+
+  // Après la connexion : la page demandée (ex. une fiche panier), sinon le compte
+  allerApresConnexion(): void {
+    const retour = this.route.snapshot.queryParamMap.get('retour');
+    if (retour) {
+      this.router.navigateByUrl(retour);
+    } else {
+      this.router.navigate(['/compte']);
+    }
+  }
 
   seConnecter(): void {
     this.erreur = '';
@@ -36,12 +46,12 @@ export class ConnexionComponent {
     }
     this.erreur = this.auth.connexion(this.email, this.motDePasse);
     if (this.erreur === '') {
-      this.router.navigate(['/compte']);
+      this.allerApresConnexion();
     }
   }
 
   connexionDemo(role: Role): void {
     this.auth.connexionDemo(role);
-    this.router.navigate(['/compte']);
+    this.allerApresConnexion();
   }
 }

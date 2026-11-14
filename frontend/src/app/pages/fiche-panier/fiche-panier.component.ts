@@ -1,12 +1,14 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import * as L from 'leaflet';
 
 import { Panier } from '../../models/panier';
 import { Recette } from '../../models/recette';
 import { PanierService } from '../../services/panier.service';
 import { RecetteService } from '../../services/recette.service';
+import { AuthService } from '../../services/auth.service';
+import { ReservationService } from '../../services/reservation.service';
 
 @Component({
   selector: 'app-fiche-panier',
@@ -29,8 +31,11 @@ export class FichePanierComponent implements OnInit, OnDestroy {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private panierService: PanierService,
-    private recetteService: RecetteService
+    private recetteService: RecetteService,
+    private auth: AuthService,
+    private reservationService: ReservationService
   ) {}
 
   ngOnInit(): void {
@@ -148,10 +153,33 @@ export class FichePanierComponent implements OnInit, OnDestroy {
   }
 
   reserver(): void {
-    // Pas encore de backend : on affiche seulement un message
-    this.messageReservation = 'Pour réserver ' + this.quantite + ' panier' + (this.quantite > 1 ? 's' : '') +
-      ', connectez-vous. La réservation en ligne arrive bientôt.';
+    this.messageReservation = '';
+
+    // 1. Il faut être connecté : on revient sur cette page après la connexion
+    if (!this.auth.estConnecte()) {
+      this.router.navigate(['/connexion'], { queryParams: { retour: '/paniers/' + this.panier!.id } });
+      return;
+    }
+
+    const u = this.auth.utilisateur!;
+
+    // 2. Seuls les clients réservent (les associations collectent les dons)
+    if (u.role !== 'client') {
+      this.messageReservation = 'Seul un compte client peut réserver un panier.';
+      return;
+    }
+
+    // 3. Pas plus de 3 réservations en cours
+    if (this.reservationService.nbEnCours(u.email) >= this.reservationService.maxEnCours) {
+      this.messageReservation = 'Vous avez déjà 3 réservations en cours. Retirez-en une avant de réserver à nouveau.';
+      return;
+    }
+
+    // 4. On réserve et on affiche le code de retrait
+    const id = this.reservationService.reserver(u.email, this.panier!, this.quantite);
+    this.router.navigate(['/reservations', id]);
   }
+
 
   // ----- Affichage -----
   formatPrix(n: number): string {
