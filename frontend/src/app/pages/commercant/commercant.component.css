@@ -1,0 +1,248 @@
+.tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Couleur de l'espace commerçant : croûte */
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--croute);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bouton-publier {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.bouton-publier:hover {
+  background: var(--olivier-fonce);
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.carte p {
+  margin: 0 0 12px;
+}
+
+/* ----- Valider un retrait ----- */
+.valider {
+  border: 2px solid var(--encre);
+  box-shadow: 5px 5px 0 var(--encre);
+}
+
+.valider label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.ligne-code {
+  display: flex;
+  gap: 8px;
+}
+
+.ligne-code input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1.5px solid #8A8278;
+  border-radius: 6px;
+  font: 900 28px Besley, Georgia, serif;
+  letter-spacing: 0.1em;
+}
+
+.ligne-code .bouton-principal {
+  margin-top: 0;
+  min-height: 56px;
+  padding: 0 20px;
+}
+
+.retour {
+  margin-top: 12px !important;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.retour.ok {
+  background: #E7EEE2;
+  color: var(--olivier-fonce);
+}
+
+.retour.erreur {
+  background: #FEF4F1;
+  color: #97231D;
+}
+
+.astuce {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* ----- À retirer ----- */
+.liste-resa {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste-resa li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gris-clair);
+  font-size: 15px;
+}
+
+.liste-resa strong {
+  display: block;
+}
+
+/* ----- Mes paniers ----- */
+.paniers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+.panier {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 12px;
+  background: var(--blanc);
+  border: 1.5px solid var(--olivier);
+  border-radius: 8px;
+}
+
+.panier.eteint {
+  border-color: var(--gris-bord);
+  background: var(--chaux);
+}
+
+.panier > img {
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.infos strong {
+  font: 700 18px Besley, Georgia, serif;
+}
+
+.prix {
+  font: 700 20px Kalam, cursive;
+}
+
+.prix s {
+  font-size: 15px;
+  color: var(--gris-texte);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bouton-petit.don {
+  border-color: var(--miel);
+  background: #FDF3E1;
+}
+
+.confirmer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #FDF3E1;
+}
+
+.confirmer span {
+  flex: 1 1 100%;
+}
+
+.confirmer .bouton-principal {
+  margin-top: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* ----- Avis ----- */
+.avis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.avis blockquote {
+  margin: 0;
+  padding: 16px;
+  background: var(--kraft);
+  border-radius: 8px;
+}
+
+.avis p {
+  margin: 6px 0;
+  font-style: italic;
+}
+
+.avis footer {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.etoiles {
+  color: var(--croute);
+  letter-spacing: 2px;
+}
+
+@media (max-width: 767px) {
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .paniers {
+    grid-template-columns: 1fr;
+  }
+}
