@@ -169,6 +169,66 @@ export class ReservationService {
     this.enregistrer(liste);
   }
 
+  // ----- Côté commerçant -----
+
+  // Les réservations reçues par un commerce (par son nom)
+  getDuCommerce(commerce: string): Reservation[] {
+    let liste: Reservation[] = [];
+    for (let r of this.getToutes()) {
+      if (r.commerce === commerce) {
+        liste.push(r);
+      }
+    }
+    liste.sort((a, b) => b.id - a.id);
+    return liste;
+  }
+
+  // Le commerçant tape le code du client : on cherche une réservation en cours
+  // Renvoie la réservation validée, ou null si le code n'est pas bon
+  validerCode(commerce: string, code: string): Reservation | null {
+    const liste = this.getToutes();
+    let trouvee: Reservation | null = null;
+    for (let r of liste) {
+      if (r.commerce === commerce && r.code === code && r.statut === 'en_cours') {
+        r.statut = 'retire';
+        trouvee = r;
+      }
+    }
+    this.enregistrer(liste);
+    return trouvee;
+  }
+
+  marquerNonRetire(id: number): void {
+    const liste = this.getToutes();
+    for (let r of liste) {
+      if (r.id === id) {
+        r.statut = 'non_retire';
+      }
+    }
+    this.enregistrer(liste);
+  }
+
+  // Démo : des réservations de clients pour la boulangerie de test
+  ajouterReservationsCommerceDemo(commerce: string): void {
+    if (this.getDuCommerce(commerce).length > 0) {
+      return;
+    }
+    const aujourdhui = new Date().toLocaleDateString('fr-FR');
+    const clients = ['yassine.k@demo.tn', 'meriem.h@demo.tn', 'omar.b@demo.tn'];
+    const codes = ['316507', '904218', '557031'];
+    const liste = this.getToutes();
+    for (let i = 0; i < clients.length; i++) {
+      liste.push({
+        id: 100 + i, code: codes[i], email: clients[i], panierId: 1, commerceId: 1,
+        commerce: commerce, titre: 'Pain et viennoiseries', photo: 'baguette_01',
+        adresse: '12, rue de Marseille, Lafayette', lat: 36.8172, lng: 10.1781,
+        quantite: i === 1 ? 2 : 1, prix: 6.5, ancien: 15, creneau: '19 h – 20 h', limite: '18 h 30',
+        date: aujourdhui, statut: 'en_cours', ingredients: ['pain', 'croissants'], avisLaisse: false
+      });
+    }
+    this.enregistrer(liste);
+  }
+
   // Code au hasard entre 100000 et 999999
   private nouveauCode(): string {
     return String(Math.floor(100000 + Math.random() * 900000));

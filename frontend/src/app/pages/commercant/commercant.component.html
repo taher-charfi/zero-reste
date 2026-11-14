@@ -1,0 +1,117 @@
+<main class="page-espace">
+  <div class="tete">
+    <div>
+      <span class="badge">Espace commerçant</span>
+      <h1>{{ nomCommerce }}</h1>
+    </div>
+    <a routerLink="/commercant/publier" class="bouton-publier">+ Publier un panier</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>{{ nbEnLigne() }}</strong><span>paniers en ligne</span></div>
+    <div class="stat"><strong>{{ aRetirer().length }}</strong><span>réservations à retirer</span></div>
+    <div class="stat"><strong>{{ commerce ? commerce.paniersSauves + nbRetires() : nbRetires() }}</strong><span>paniers sauvés au total</span></div>
+    <div class="stat"><strong>{{ commerce ? commerce.note : '–' }} ★</strong><span>note moyenne</span></div>
+  </div>
+
+  <div class="deux-colonnes">
+    <!-- ========== VALIDER UN RETRAIT ========== -->
+    <section class="carte valider">
+      <h2>Valider un retrait</h2>
+      <p>Demandez au client son code à 6 chiffres (ou scannez son QR code).</p>
+      <form (ngSubmit)="validerCode()" novalidate>
+        <label for="code">Code du client</label>
+        <div class="ligne-code">
+          <input id="code" name="code" [(ngModel)]="codeSaisi" inputmode="numeric" maxlength="7"
+                 placeholder="482 915" autocomplete="off">
+          <button type="submit" class="bouton-principal">Valider</button>
+        </div>
+      </form>
+      <p *ngIf="messageCode" [class]="codeOk ? 'retour ok' : 'retour erreur'" role="status">{{ messageCode }}</p>
+      <p class="astuce" *ngIf="aRetirer().length > 0">Démo : essayez le code {{ aRetirer()[0].code }}.</p>
+    </section>
+
+    <!-- ========== À RETIRER ========== -->
+    <section class="carte">
+      <h2>À retirer ce soir</h2>
+      <p class="vide" *ngIf="aRetirer().length === 0">Aucune réservation en attente.</p>
+      <ul class="liste-resa">
+        <li *ngFor="let r of aRetirer()">
+          <span>
+            <strong>{{ client(r) }}</strong>
+            {{ r.quantite }} × {{ r.titre }} · {{ r.creneau }}
+          </span>
+          <button type="button" class="bouton-petit" (click)="nonRetire(r.id)">Non venu</button>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ========== MES PANIERS ========== -->
+  <section>
+    <h2>Mes paniers</h2>
+    <p class="vide" *ngIf="paniers.length === 0">
+      Vous n'avez publié aucun panier. <a routerLink="/commercant/publier">Publier votre premier panier</a>
+    </p>
+    <div class="paniers">
+      <article class="panier" *ngFor="let p of paniers" [class.eteint]="p.statut !== 'en_ligne'">
+        <img [src]="'photos/paniers/' + p.photo + '.jpg'" alt="">
+        <div class="infos">
+          <strong>{{ p.titre }}</strong>
+          <span class="prix">{{ p.prix }} DT <s>{{ p.ancien }} DT</s></span>
+          <span>{{ p.date }} · retrait {{ p.creneau }}</span>
+          <span>{{ p.restants }} restant(s) sur {{ p.quantite }}</span>
+          <span [class]="'etiquette ' + (p.statut === 'en_ligne' ? 'vert' : p.statut === 'donne' ? 'jaune' : '')">{{ texteStatutPanier(p) }}</span>
+        </div>
+        <div class="actions" *ngIf="p.statut !== 'donne'">
+          <button type="button" class="bouton-petit" (click)="basculerEnLigne(p)">
+            {{ p.statut === 'en_ligne' ? 'Retirer de la vente' : 'Remettre en ligne' }}
+          </button>
+          <button type="button" class="bouton-petit don" *ngIf="p.restants > 0 && aDonner !== p.id" (click)="aDonner = p.id">
+            Donner les {{ p.restants }} restant(s)
+          </button>
+        </div>
+        <div class="confirmer" *ngIf="aDonner === p.id" role="alertdialog">
+          <span>Proposer {{ p.restants }} panier(s) aux associations ? Ils ne seront plus en vente.</span>
+          <button type="button" class="bouton-principal" (click)="donner(p)">Oui, donner</button>
+          <button type="button" class="bouton-secondaire" (click)="aDonner = null">Annuler</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== DONS ========== -->
+  <section *ngIf="dons.length > 0">
+    <h2>Mes dons</h2>
+    <div class="defile">
+      <table class="tableau">
+        <thead>
+          <tr><th>Date</th><th>Contenu</th><th>Statut</th><th>Code</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of dons">
+            <td>{{ d.date }}</td>
+            <td>{{ d.nbPaniers }} panier(s) · {{ d.description }}</td>
+            <td><span [class]="'etiquette ' + (d.statut === 'collecte' ? 'vert' : 'jaune')">{{ texteStatutDon(d) }}</span></td>
+            <td>{{ d.code || '–' }}</td>
+            <td>
+              <button type="button" class="bouton-petit" *ngIf="d.statut === 'reserve'" (click)="confirmerCollecte(d.id)">Collecte faite</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== AVIS ========== -->
+  <section *ngIf="commerce && commerce.avis.length > 0">
+    <h2>Derniers avis</h2>
+    <div class="avis">
+      <blockquote *ngFor="let a of commerce.avis">
+        <span class="etoiles" [attr.aria-label]="a.note + ' sur 5'">{{ etoiles(a.note) }}</span>
+        <p>« {{ a.texte }} »</p>
+        <footer>{{ a.auteur }}</footer>
+      </blockquote>
+    </div>
+  </section>
+</main>

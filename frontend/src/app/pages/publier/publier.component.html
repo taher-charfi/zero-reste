@@ -1,0 +1,103 @@
+<main class="page-espace">
+  <p class="retour"><a routerLink="/commercant">← Tableau de bord</a></p>
+  <h1>Publier un panier</h1>
+  <p class="sous-titre">Vos invendus du jour, à au moins −50 %. Le client paie sur place.</p>
+
+  <div class="message-erreur" *ngIf="erreurs.length > 0" role="alert">
+    Corrigez ces points :
+    <ul>
+      <li *ngFor="let e of erreurs">{{ e }}</li>
+    </ul>
+  </div>
+
+  <div class="mise-en-page">
+    <!-- ========== FORMULAIRE ========== -->
+    <form class="carte-form" (ngSubmit)="publier()" novalidate>
+      <fieldset>
+        <legend>Le panier</legend>
+        <label for="titre">Titre</label>
+        <input id="titre" name="titre" [(ngModel)]="titre" placeholder="Ex. : Pain et viennoiseries du jour">
+
+        <label for="categorie">Catégorie</label>
+        <select id="categorie" name="categorie" [(ngModel)]="categorie">
+          <option *ngFor="let c of commercantService.categories" [value]="c">{{ c }}</option>
+        </select>
+
+        <label for="photo">Photo</label>
+        <select id="photo" name="photo" [(ngModel)]="photo">
+          <option *ngFor="let p of commercantService.photos" [value]="p.fichier">{{ p.nom }}</option>
+        </select>
+
+        <label for="ingredients">Produits dans le panier</label>
+        <input id="ingredients" name="ingredients" [(ngModel)]="ingredientsTexte" placeholder="pain, croissants, tabouna">
+        <span class="aide-champ">Séparés par des virgules. Ils servent à proposer des recettes.</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Prix et quantité</legend>
+        <div class="deux">
+          <div>
+            <label for="ancien">Valeur normale (DT)</label>
+            <input id="ancien" name="ancien" type="number" min="0" step="0.5" [(ngModel)]="ancien">
+          </div>
+          <div>
+            <label for="prix">Prix réduit (DT)</label>
+            <input id="prix" name="prix" type="number" min="0" step="0.5" [(ngModel)]="prix">
+            <span class="aide-champ" *ngIf="prixMax()">{{ prixMax() }} DT maximum</span>
+          </div>
+        </div>
+        <label for="quantite">Nombre de paniers</label>
+        <input id="quantite" name="quantite" type="number" min="1" max="20" [(ngModel)]="quantite">
+      </fieldset>
+
+      <fieldset>
+        <legend>Retrait</legend>
+        <div class="deux">
+          <div>
+            <label for="debut">De</label>
+            <select id="debut" name="debut" [(ngModel)]="debut">
+              <option *ngFor="let h of heures" [value]="h">{{ h }}</option>
+            </select>
+          </div>
+          <div>
+            <label for="fin">À</label>
+            <select id="fin" name="fin" [(ngModel)]="fin">
+              <option *ngFor="let h of heures" [value]="h">{{ h }}</option>
+            </select>
+          </div>
+        </div>
+        <label for="limite">Réservation possible jusqu'à</label>
+        <select id="limite" name="limite" [(ngModel)]="limite">
+          <option *ngFor="let h of heures" [value]="h">{{ h }}</option>
+        </select>
+        <span class="aide-champ">Après cette heure, les paniers non réservés peuvent être donnés aux associations.</span>
+      </fieldset>
+
+      <button type="submit" class="bouton-principal">Publier le panier</button>
+    </form>
+
+    <!-- ========== APERÇU ========== -->
+    <aside class="apercu" aria-label="Aperçu pour les clients">
+      <span class="apercu-titre">Aperçu côté client</span>
+      <article class="carte-panier">
+        <div class="photo">
+          <img [src]="'photos/paniers/' + photo + '.jpg'" alt="">
+          <span class="remise" *ngIf="reduction() > 0">−{{ reduction() }} %</span>
+        </div>
+        <div class="corps">
+          <span class="commerce">{{ nomCommerce }}</span>
+          <strong>{{ titre || 'Titre du panier' }}</strong>
+          <span class="prix">
+            {{ prix !== null ? prix : '–' }} DT
+            <s *ngIf="ancien">{{ ancien }} DT</s>
+          </span>
+          <span><img src="icones/clock.svg" alt="" class="icone"> Aujourd'hui, {{ debut }} – {{ fin }}</span>
+          <span class="restants">{{ quantite }} panier(s) disponible(s)</span>
+          <span class="tags">
+            <span *ngFor="let i of ingredients()">{{ i }}</span>
+          </span>
+        </div>
+      </article>
+    </aside>
+  </div>
+</main>

@@ -19,6 +19,8 @@ import { MonImpactComponent } from './pages/mon-impact/mon-impact.component';
 import { FavorisComponent } from './pages/favoris/favoris.component';
 import { ProfilComponent } from './pages/profil/profil.component';
 import { NotificationsComponent } from './pages/notifications/notifications.component';
+import { CommercantComponent } from './pages/commercant/commercant.component';
+import { PublierComponent } from './pages/publier/publier.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -40,6 +42,8 @@ export const routes: Routes = [
   { path: 'favoris', component: FavorisComponent },
   { path: 'profil', component: ProfilComponent },
   { path: 'notifications', component: NotificationsComponent },
+  { path: 'commercant', component: CommercantComponent },
+  { path: 'commercant/publier', component: PublierComponent },
   // Toutes les autres adresses : page 404
   { path: '**', component: IntrouvableComponent }
 ];
