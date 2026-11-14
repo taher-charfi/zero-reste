@@ -2,6 +2,7 @@
 export interface Panier {
   id: number;
   commerce: string;
+  commerceId: number;
   type: string;        // Boulangerie, Pâtisserie, Primeur, Épicerie
   quartier: string;
   lat: number;

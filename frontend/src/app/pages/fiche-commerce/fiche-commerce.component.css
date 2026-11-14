@@ -1,0 +1,414 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 40px 56px;
+}
+
+.ariane {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.ariane a {
+  color: var(--olivier);
+  font-weight: 700;
+}
+
+/* ========== BANDEAU ========== */
+.bandeau {
+  position: relative;
+  height: 320px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--kraft);
+  margin-bottom: 36px;
+}
+
+.bandeau > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) sepia(0.1) brightness(0.75);
+}
+
+/* Enseigne posée sur la photo, comme un panneau de boutique */
+.enseigne {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  max-width: 640px;
+  padding: 18px 24px;
+  background: var(--chaux);
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--encre);
+}
+
+.type {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--olivier);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.note-ligne {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3F3A32;
+}
+
+.etoiles {
+  font-size: 20px;
+  color: #C6C0B7;
+  letter-spacing: 1px;
+}
+
+.etoiles .pleine {
+  color: var(--miel);
+}
+
+.etoiles.petites {
+  font-size: 16px;
+}
+
+/* ========== CONTENU ========== */
+.mise-en-page {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+
+/* Paniers du commerce */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.carte-panier {
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--encre);
+  text-decoration: none;
+  transition: box-shadow 0.12s, transform 0.12s;
+}
+
+.carte-panier:hover {
+  box-shadow: 0 12px 32px -14px rgba(42, 38, 32, 0.45);
+  transform: translateY(-2px);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--kraft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) sepia(0.1);
+}
+
+.epuise .photo img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.remise {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tampon {
+  position: relative;
+  padding: 5px 10px;
+  border: 2.5px solid var(--encre);
+  border-radius: 4px;
+  background: rgba(251, 247, 239, 0.7);
+  font: 800 16px Besley, Georgia, serif;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+.etiquette {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px 8px 26px;
+  background: var(--kraft);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 3px rgba(42, 38, 32, 0.3);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+}
+
+.prix {
+  font: 700 25px Kalam, cursive;
+  line-height: 1;
+}
+
+.etiquette s {
+  font-size: 13px;
+  color: #8F4C17;
+}
+
+.infos {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.infos strong {
+  font: 700 18px Besley, Georgia, serif;
+}
+
+.restants {
+  font-weight: 700;
+}
+
+.rien {
+  margin: 0;
+  padding: 24px;
+  border: 1.5px dashed #C6C0B7;
+  border-radius: 10px;
+  color: #564E45;
+}
+
+/* Avis */
+.avis-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.avis {
+  margin: 0;
+  padding: 18px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 4px;
+}
+
+.avis p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.avis cite {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.aide {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+/* ========== INFOS PRATIQUES ========== */
+.infos-pratiques {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn-suivre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-suivre img {
+  filter: invert(1);
+}
+
+.btn-suivre:hover {
+  background: var(--olivier-fonce);
+}
+
+.btn-suivre.actif {
+  border: 1.5px solid var(--olivier);
+  background: #F5F8F1;
+  color: var(--olivier-fonce);
+}
+
+.btn-suivre.actif img {
+  filter: none;
+}
+
+.infos-pratiques .aide {
+  margin: -8px 0 0;
+}
+
+#carte-commerce {
+  height: 220px;
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+}
+
+.pratique {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pratique li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 18px;
+  background: var(--kraft);
+  border-radius: 4px;
+}
+
+.chiffres div {
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  border-top: 3px solid var(--olivier);
+}
+
+.chiffres strong {
+  font: 900 34px Besley, Georgia, serif;
+}
+
+.chiffres span {
+  font-size: 14px;
+  color: #3F3A32;
+}
+
+/* Introuvable */
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.vide img {
+  width: 56px;
+  opacity: 0.6;
+}
+
+.btn-plein {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ========== TABLETTE ========== */
+@media (max-width: 1023px) {
+  .mise-en-page {
+    grid-template-columns: 1fr;
+  }
+
+  .infos-pratiques {
+    position: static;
+  }
+}
+
+/* ========== TÉLÉPHONE ========== */
+@media (max-width: 767px) {
+  .page {
+    padding: 16px 16px 32px;
+  }
+
+  .bandeau {
+    height: auto;
+    margin: 0 -16px 24px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .bandeau > img {
+    height: 200px;
+  }
+
+  /* L'enseigne passe sous la photo */
+  .enseigne {
+    position: static;
+    margin: -40px 16px 0;
+    box-shadow: 4px 4px 0 var(--encre);
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}

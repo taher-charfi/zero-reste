@@ -528,3 +528,8 @@ h1 {
     max-width: 200px;
   }
 }
+
+.lien-commerce {
+  font: 700 18px Besley, Georgia, serif;
+  color: var(--encre);
+}
