@@ -1,0 +1,6 @@
+# Fins de ligne identiques sur tous les PC (Windows, macOS, Linux)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.svg text
