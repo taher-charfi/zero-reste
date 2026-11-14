@@ -1,0 +1,530 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 40px 56px;
+}
+
+/* Fil d'Ariane */
+.ariane {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.ariane a {
+  color: var(--olivier);
+  font-weight: 700;
+}
+
+/* Contenu à gauche, réservation à droite */
+.mise-en-page {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  align-items: start;
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* ----- Photo ----- */
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--kraft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) sepia(0.1);
+}
+
+.photo.epuisee img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.remise {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+}
+
+.tampon {
+  position: relative;
+  padding: 8px 16px;
+  border: 3px solid var(--encre);
+  border-radius: 4px;
+  background: rgba(251, 247, 239, 0.75);
+  font: 800 26px Besley, Georgia, serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+/* ----- Titre ----- */
+.entete-panier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.type {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--olivier);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.commerce {
+  align-self: flex-start;
+  font: 700 20px Besley, Georgia, serif;
+  color: var(--encre);
+}
+
+/* ----- Blocs ----- */
+.bloc {
+  padding-top: 24px;
+  border-top: 1px solid var(--gris-bord);
+}
+
+.bloc h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--kraft);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* Bloc recettes en bleu (couleur de l'univers recettes) */
+.cuisiner h2 {
+  color: var(--bleu);
+}
+
+.recettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.recette {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1.5px solid #C9D8EA;
+  border-radius: 10px;
+  background: #F3F7FC;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.recette:hover {
+  border-color: var(--bleu);
+}
+
+.recette img {
+  width: 76px;
+  height: 76px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.recette-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.recette-texte strong {
+  font: 700 17px Besley, Georgia, serif;
+}
+
+.avec {
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+/* Adresse + petite carte */
+.adresse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.adresse p {
+  margin: 8px 0;
+  color: #3F3A32;
+}
+
+.adresse strong {
+  font: 700 18px Besley, Georgia, serif;
+}
+
+#mini-carte {
+  height: 220px;
+  border-radius: 10px;
+  border: 1px solid var(--gris-bord);
+}
+
+/* ========== ENCADRÉ RÉSERVATION ========== */
+.reservation {
+  position: sticky;
+  top: 96px;
+  padding: 24px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Étiquette kraft (comme sur les cartes) */
+.etiquette {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 12px 34px;
+  background: var(--kraft);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 3px rgba(42, 38, 32, 0.3);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
+}
+
+.prix {
+  font-family: Kalam, cursive;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.etiquette s {
+  font-size: 15px;
+  color: #8F4C17;
+}
+
+.infos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.urgence {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #FEF4F1;
+  color: #97231D;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Sélecteur de quantité */
+.quantite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--gris-clair);
+  font-weight: 700;
+}
+
+.selecteur {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #8A8278;
+  border-radius: 6px;
+}
+
+.selecteur button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.selecteur button:disabled {
+  color: #C6C0B7;
+  cursor: not-allowed;
+}
+
+.nombre {
+  min-width: 32px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.aide {
+  margin: 0;
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.total strong {
+  font: 900 24px Besley, Georgia, serif;
+}
+
+.economie {
+  margin: -8px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--olivier);
+}
+
+.btn-plein {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-plein:hover {
+  background: var(--olivier-fonce);
+}
+
+.btn-plein.large {
+  width: 100%;
+}
+
+.message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #EAF1FA;
+  color: #11447E;
+  font-size: 14px;
+}
+
+.epuise-texte {
+  margin: 0;
+  color: #564E45;
+}
+
+/* ----- Autres paniers ----- */
+.autres {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gris-bord);
+}
+
+.autres h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+.autres-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.autre {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: var(--blanc);
+  border: 1.5px solid var(--gris-bord);
+  border-radius: 10px;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.autre:hover {
+  border-color: var(--olivier);
+}
+
+.autre img {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.autre > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.autre strong {
+  font-family: Besley, Georgia, serif;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+.prix-petit {
+  font: 700 20px Kalam, cursive;
+}
+
+/* ----- Page introuvable ----- */
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.vide img {
+  width: 64px;
+  opacity: 0.6;
+}
+
+.vide p {
+  max-width: 420px;
+  color: #564E45;
+}
+
+/* La barre fixe n'existe que sur téléphone */
+.barre-mobile {
+  display: none;
+}
+
+/* ========== TABLETTE ========== */
+@media (max-width: 1023px) {
+  .mise-en-page {
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+  }
+
+  .adresse {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== TÉLÉPHONE ========== */
+@media (max-width: 767px) {
+  .page {
+    padding: 16px 16px 120px;
+  }
+
+  .mise-en-page {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  /* L'encadré passe en dessous, sans bouton (la barre du bas le remplace) */
+  .reservation {
+    position: static;
+  }
+
+  .reservation .btn-plein.large {
+    display: none;
+  }
+
+  /* Barre fixe au-dessus de la navigation du bas */
+  .barre-mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--blanc);
+    border-top: 1px solid var(--gris-bord);
+    box-shadow: 0 -8px 24px -16px rgba(42, 38, 32, 0.5);
+  }
+
+  .barre-mobile div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .barre-mobile .prix {
+    font-size: 26px;
+  }
+
+  .barre-mobile .btn-plein {
+    flex: 1;
+    max-width: 200px;
+  }
+}

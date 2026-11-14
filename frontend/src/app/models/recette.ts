@@ -7,4 +7,5 @@ export interface Recette {
   difficulte: string;
   origine: string;
   enPanier: string;
+  ingredients: string[];
 }

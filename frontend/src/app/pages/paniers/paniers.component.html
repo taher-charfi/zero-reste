@@ -160,7 +160,7 @@
         <div class="grille">
           <article class="carte-panier" *ngFor="let p of paniersDispo">
             <div class="photo">
-              <img [src]="'photos/paniers/' + p.photo + '.jpg'" [alt]="p.titre" loading="lazy">
+              <a [routerLink]="['/paniers', p.id]"><img [src]="'photos/paniers/' + p.photo + '.jpg'" [alt]="p.titre" loading="lazy"></a>
               <span class="remise">{{ remise(p) }}</span>
               <button type="button" class="favori" [attr.aria-label]="'Ajouter ' + p.commerce + ' aux favoris'">
                 <img src="icones/heart.svg" alt="">
@@ -173,7 +173,7 @@
             </div>
 
             <div class="infos">
-              <h2><a href="#">{{ p.commerce }}</a></h2>
+              <h2><a [routerLink]="['/paniers', p.id]">{{ p.commerce }}</a></h2>
               <span class="meta">{{ p.titre }} · {{ p.quartier }} · {{ formatDistance(p.distance) }}</span>
               <div class="details">
                 <span><img src="icones/clock.svg" alt="" class="icone"> Retrait {{ p.creneau }}</span>
@@ -249,7 +249,7 @@
               <div class="ligne-prix">
                 <span class="prix">{{ formatPrix(panierChoisi.prix) }}</span>
                 <s>{{ formatPrix(panierChoisi.ancien) }}</s>
-                <a href="#" class="btn-plein">Voir le panier</a>
+                <a [routerLink]="['/paniers', panierChoisi.id]" class="btn-plein">Voir le panier</a>
               </div>
             </div>
             <button type="button" class="btn-fermer" aria-label="Fermer" (click)="fermerChoix()">

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import * as L from 'leaflet';
 
 import { Panier } from '../../models/panier';
@@ -9,7 +9,7 @@ import { PanierService } from '../../services/panier.service';
 
 @Component({
   selector: 'app-paniers',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './paniers.component.html',
   styleUrl: './paniers.component.css'
 })
