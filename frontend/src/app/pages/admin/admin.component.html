@@ -1,0 +1,108 @@
+<main class="page-espace">
+  <div>
+    <span class="badge">Administration</span>
+    <h1>Tableau de bord</h1>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>{{ enAttente().length }}</strong><span>demandes à vérifier</span></div>
+    <div class="stat"><strong>{{ commerces.length }}</strong><span>commerces partenaires</span></div>
+    <div class="stat"><strong>{{ paniersSauves() }}</strong><span>paniers sauvés</span></div>
+    <div class="stat"><strong>{{ kgDonnes() }} kg</strong><span>donnés aux associations</span></div>
+    <div class="stat"><strong>{{ nbReservations() }}</strong><span>réservations (cette démo)</span></div>
+  </div>
+
+  <p class="message-info" *ngIf="message" role="status">{{ message }}</p>
+
+  <div class="onglets" role="tablist">
+    <button type="button" role="tab" [attr.aria-selected]="onglet === 'demandes'" (click)="onglet = 'demandes'">
+      Demandes ({{ enAttente().length }})
+    </button>
+    <button type="button" role="tab" [attr.aria-selected]="onglet === 'comptes'" (click)="onglet = 'comptes'">
+      Comptes pros ({{ pros.length }})
+    </button>
+    <button type="button" role="tab" [attr.aria-selected]="onglet === 'avis'" (click)="onglet = 'avis'">
+      Avis ({{ avis.length }})
+    </button>
+  </div>
+
+  <!-- ========== DEMANDES ========== -->
+  <section *ngIf="onglet === 'demandes'" role="tabpanel">
+    <p class="vide" *ngIf="enAttente().length === 0">Aucune demande en attente. Bravo !</p>
+    <div class="demandes">
+      <article class="demande" *ngFor="let p of enAttente()">
+        <div class="demande-haut">
+          <strong>{{ p.structure }}</strong>
+          <span class="etiquette">{{ auth.nomDuRole(p.role) }}</span>
+        </div>
+        <dl>
+          <div><dt>Responsable</dt><dd>{{ p.prenom }} {{ p.nom }}</dd></div>
+          <div><dt>E-mail</dt><dd>{{ p.email }}</dd></div>
+          <div><dt>Téléphone</dt><dd>{{ p.telephone }}</dd></div>
+          <div><dt>Adresse</dt><dd>{{ p.adresse || '–' }}</dd></div>
+          <div><dt>{{ p.role === 'commercant' ? 'Registre de commerce' : 'N° d\'association' }}</dt><dd class="numero">{{ p.numeroOfficiel }}</dd></div>
+        </dl>
+
+        <div class="boutons" *ngIf="aRefuser !== p.email">
+          <button type="button" class="bouton-valider" (click)="valider(p)">Valider</button>
+          <button type="button" class="bouton-petit" (click)="ouvrirRefus(p)">Refuser…</button>
+        </div>
+
+        <!-- Refus avec motif obligatoire -->
+        <div class="refus" *ngIf="aRefuser === p.email">
+          <label [for]="'motif-' + p.email">Motif du refus</label>
+          <select [id]="'choix-' + p.email" [(ngModel)]="motif" aria-label="Motifs fréquents">
+            <option value="">Choisir un motif fréquent…</option>
+            <option *ngFor="let m of motifsProposes" [value]="m">{{ m }}</option>
+          </select>
+          <textarea [id]="'motif-' + p.email" rows="3" [(ngModel)]="motif" placeholder="Ou écrivez le motif"></textarea>
+          <p class="erreur" *ngIf="erreurMotif" role="alert">{{ erreurMotif }}</p>
+          <div class="boutons">
+            <button type="button" class="bouton-danger" (click)="refuser(p)">Confirmer le refus</button>
+            <button type="button" class="bouton-petit" (click)="aRefuser = ''">Annuler</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="astuce">
+      Démo : connectez-vous ensuite avec l'e-mail d'une demande (mot de passe demo1234) pour voir le compte validé ou refusé.
+    </p>
+  </section>
+
+  <!-- ========== COMPTES ========== -->
+  <section *ngIf="onglet === 'comptes'" role="tabpanel">
+    <div class="defile">
+      <table class="tableau">
+        <thead>
+          <tr><th>Structure</th><th>Rôle</th><th>Responsable</th><th>E-mail</th><th>Statut</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of pros">
+            <td><strong>{{ p.structure }}</strong></td>
+            <td>{{ auth.nomDuRole(p.role) }}</td>
+            <td>{{ p.prenom }} {{ p.nom }}</td>
+            <td>{{ p.email }}</td>
+            <td><span [class]="classeStatut(p)">{{ texteStatut(p) }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== AVIS ========== -->
+  <section *ngIf="onglet === 'avis'" role="tabpanel">
+    <p class="astuce">Masquez un avis injurieux ou hors sujet. Il ne sera plus affiché sur la fiche du commerce.</p>
+    <ul class="liste-avis">
+      <li *ngFor="let a of avis" [class.masque]="estMasque(a.cle)">
+        <div>
+          <strong>{{ a.commerce }}</strong> · {{ a.auteur }} · {{ a.note }}/5
+          <p>« {{ a.texte }} »</p>
+        </div>
+        <span class="etiquette rouge" *ngIf="estMasque(a.cle)">Masqué</span>
+        <button type="button" class="bouton-petit" (click)="basculerAvis(a.cle)">
+          {{ estMasque(a.cle) ? 'Réafficher' : 'Masquer' }}
+        </button>
+      </li>
+    </ul>
+  </section>
+</main>
