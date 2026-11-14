@@ -1,0 +1,136 @@
+/* Couleur de l'espace association : miel (les dons) */
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--miel);
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+section {
+  margin-top: -8px;
+}
+
+.filtre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filtre label {
+  font-weight: 700;
+}
+
+.filtre select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid #8A8278;
+  border-radius: 6px;
+  background: var(--blanc);
+  font-size: 15px;
+}
+
+.dons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.don {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: var(--blanc);
+  border: 1.5px solid var(--miel);
+  border-top: 8px solid var(--miel);
+  border-radius: 8px;
+}
+
+.don.reserve {
+  background: #FFFBF2;
+}
+
+.don-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.don-haut strong {
+  font: 700 19px Besley, Georgia, serif;
+}
+
+.poids {
+  font: 700 22px Kalam, cursive;
+  color: var(--croute);
+  white-space: nowrap;
+}
+
+.contenu {
+  margin: 0;
+}
+
+.details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.details li {
+  margin-bottom: 3px;
+}
+
+.bouton-reserver {
+  margin-top: auto;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--miel);
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.bouton-reserver:hover {
+  background: #D6922A;
+}
+
+/* Le code à montrer, bien visible */
+.code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border: 2px dashed var(--encre);
+  border-radius: 6px;
+  background: var(--blanc);
+}
+
+.code span {
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+.code strong {
+  font: 900 36px Besley, Georgia, serif;
+  letter-spacing: 0.15em;
+}
+
+.don .bouton-petit {
+  align-self: flex-start;
+}
+
+.titre-historique {
+  margin-top: 32px;
+}
