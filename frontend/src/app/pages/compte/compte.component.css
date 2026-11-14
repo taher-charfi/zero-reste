@@ -255,3 +255,15 @@ dd {
     gap: 2px;
   }
 }
+
+.pastille {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--harissa);
+  color: var(--blanc);
+  font: 700 13px Lato, sans-serif;
+  text-align: center;
+  vertical-align: middle;
+}

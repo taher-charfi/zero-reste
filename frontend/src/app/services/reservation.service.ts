@@ -51,6 +51,44 @@ export class ReservationService {
     return n;
   }
 
+  nbNonRetires(email: string): number {
+    let n = 0;
+    for (let r of this.getPour(email)) {
+      if (r.statut === 'non_retire') {
+        n++;
+      }
+    }
+    return n;
+  }
+
+  // Règle : après 3 paniers non retirés, le compte est bloqué 7 jours
+  estBloque(email: string): boolean {
+    return this.nbNonRetires(email) >= 3;
+  }
+
+  // Démo : ajoute des non-retraits pour voir l'état « compte bloqué »
+  simulerBlocage(email: string): void {
+    const liste = this.getToutes();
+    let n = this.nbNonRetires(email);
+    while (n < 3) {
+      liste.push({
+        id: Date.now() + n, code: '000000', email: email, panierId: 4, commerceId: 4,
+        commerce: 'Épicerie du Passage', titre: 'Panier épicerie', photo: 'tomate_03',
+        adresse: 'Passage, Tunis', lat: 36.81, lng: 10.18, quantite: 1, prix: 6, ancien: 14,
+        creneau: '19 h – 20 h', limite: '18 h 30', date: '13/11/2026', statut: 'non_retire',
+        ingredients: [], avisLaisse: false
+      });
+      n++;
+    }
+    this.enregistrer(liste);
+  }
+
+  // Démo : efface les non-retraits pour débloquer le compte
+  debloquer(email: string): void {
+    const liste = this.getToutes().filter((r) => !(r.email === email && r.statut === 'non_retire'));
+    this.enregistrer(liste);
+  }
+
   // Crée la réservation et renvoie son id
   reserver(email: string, p: Panier, quantite: number): number {
     const liste = this.getToutes();

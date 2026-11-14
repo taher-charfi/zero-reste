@@ -35,27 +35,81 @@
 
   <!-- ========== COMPTE ACTIF ========== -->
   <section class="actif" *ngIf="u.statut === 'actif'">
+    <!-- Client -->
     <div class="raccourcis" *ngIf="u.role === 'client'">
-      <a routerLink="/paniers" class="raccourci">
-        <img src="icones/basket.svg" alt="">
-        <strong>Trouver un panier</strong>
-        <span>Les paniers de ce soir autour de vous</span>
-      </a>
       <a routerLink="/reservations" class="raccourci">
         <img src="icones/qr.svg" alt="">
         <strong>Mes réservations</strong>
         <span>Vos codes de retrait et l'historique</span>
       </a>
-      <a routerLink="/recettes" class="raccourci">
-        <img src="icones/cutlery.svg" alt="">
-        <strong>Que cuisiner ?</strong>
-        <span>Des recettes avec ce que vous avez</span>
+      <a routerLink="/notifications" class="raccourci">
+        <img src="icones/list.svg" alt="">
+        <strong>Notifications <span class="pastille" *ngIf="nbNotifications > 0">{{ nbNotifications }}</span></strong>
+        <span>Rappels de retrait et avis à donner</span>
+      </a>
+      <a routerLink="/mon-impact" class="raccourci">
+        <img src="icones/trend-up.svg" alt="">
+        <strong>Mon impact</strong>
+        <span>Kilos sauvés, économies et badges</span>
+      </a>
+      <a routerLink="/favoris" class="raccourci">
+        <img src="icones/heart.svg" alt="">
+        <strong>Mes favoris</strong>
+        <span>Commerces suivis et recettes gardées</span>
+      </a>
+      <a routerLink="/paniers" class="raccourci">
+        <img src="icones/basket.svg" alt="">
+        <strong>Trouver un panier</strong>
+        <span>Les paniers de ce soir autour de vous</span>
+      </a>
+      <a routerLink="/profil" class="raccourci">
+        <img src="icones/user.svg" alt="">
+        <strong>Mon profil</strong>
+        <span>Informations, mot de passe, suppression</span>
       </a>
     </div>
-    <p class="message-info">
-      Votre espace {{ auth.nomDuRole(u.role).toLowerCase() }}
-      ({{ u.role === 'client' ? 'réservations, impact, favoris' : 'tableau de bord' }}) arrive dans la prochaine étape du projet.
-    </p>
+
+    <!-- Commerçant -->
+    <div class="raccourcis" *ngIf="u.role === 'commercant'">
+      <a routerLink="/commercant" class="raccourci">
+        <img src="icones/shop.svg" alt="">
+        <strong>Tableau de bord</strong>
+        <span>Paniers du jour, retraits, avis</span>
+      </a>
+      <a routerLink="/commercant/publier" class="raccourci">
+        <img src="icones/basket.svg" alt="">
+        <strong>Publier un panier</strong>
+        <span>Mettre en vente vos invendus du jour</span>
+      </a>
+      <a routerLink="/profil" class="raccourci">
+        <img src="icones/user.svg" alt="">
+        <strong>Mon profil</strong>
+        <span>Informations et mot de passe</span>
+      </a>
+    </div>
+
+    <!-- Association -->
+    <div class="raccourcis" *ngIf="u.role === 'association'">
+      <a routerLink="/association" class="raccourci">
+        <img src="icones/folded-hands.svg" alt="">
+        <strong>Dons disponibles</strong>
+        <span>Réserver une collecte et suivre vos dons</span>
+      </a>
+      <a routerLink="/profil" class="raccourci">
+        <img src="icones/user.svg" alt="">
+        <strong>Mon profil</strong>
+        <span>Informations et mot de passe</span>
+      </a>
+    </div>
+
+    <!-- Administrateur -->
+    <div class="raccourcis" *ngIf="u.role === 'admin'">
+      <a routerLink="/admin" class="raccourci">
+        <img src="icones/tick.svg" alt="">
+        <strong>Administration</strong>
+        <span>Valider les comptes, modérer les avis</span>
+      </a>
+    </div>
   </section>
 
   <!-- Mes informations -->
@@ -68,6 +122,17 @@
       <div *ngIf="u.adresse"><dt>Adresse</dt><dd>{{ u.adresse }}</dd></div>
     </dl>
     <button type="button" class="bouton-secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+  </section>
+
+  <!-- Démo : simuler un compte client bloqué -->
+  <section class="demo" *ngIf="u.role === 'client'">
+    <strong>Démonstration</strong>
+    <p>Simulez la règle « 3 paniers non retirés = compte bloqué 7 jours » :</p>
+    <div class="demo-boutons">
+      <button type="button" (click)="simulerBlocage()">Bloquer le compte</button>
+      <button type="button" (click)="debloquer()">Débloquer</button>
+    </div>
+    <p *ngIf="bloque"><strong>Compte bloqué.</strong> Essayez de réserver un panier ou ouvrez Mes réservations.</p>
   </section>
 
   <!-- Démo : simuler la décision de l'admin -->

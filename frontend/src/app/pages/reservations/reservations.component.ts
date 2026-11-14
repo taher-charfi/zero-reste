@@ -15,7 +15,8 @@ import { AuthService } from '../../services/auth.service';
 export class ReservationsComponent implements OnInit {
   enCours: Reservation[] = [];
   historique: Reservation[] = [];
-  aAnnuler: number | null = null;   // id de la réservation qu'on veut annuler
+  aAnnuler: number | null = null;
+  bloque = false;   // id de la réservation qu'on veut annuler
 
   constructor(
     private reservationService: ReservationService,
@@ -38,6 +39,7 @@ export class ReservationsComponent implements OnInit {
   charger(): void {
     this.enCours = [];
     this.historique = [];
+    this.bloque = this.reservationService.estBloque(this.auth.utilisateur!.email);
     for (let r of this.reservationService.getPour(this.auth.utilisateur!.email)) {
       if (r.statut === 'en_cours') {
         this.enCours.push(r);

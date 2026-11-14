@@ -218,3 +218,211 @@ h1, h2, h3 {
     padding: 20px;
   }
 }
+
+/* ===== Pages des espaces (client, commerçant, association, admin) ===== */
+.page-espace {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-espace h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.page-espace h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+.page-espace .sous-titre {
+  margin: -12px 0 0;
+  font-size: 17px;
+  color: #3F3A32;
+}
+
+/* Chiffres clés */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  padding: 18px;
+  background: var(--blanc);
+  border: 1.5px solid var(--encre);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--kraft);
+}
+
+.stat strong {
+  display: block;
+  font: 700 36px Kalam, cursive;
+  line-height: 1.1;
+}
+
+.stat span {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* Boîte blanche */
+.carte {
+  padding: 22px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+}
+
+/* Onglets */
+.onglets {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--encre);
+}
+
+.onglets button {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.onglets button[aria-selected="true"] {
+  background: var(--encre);
+  color: var(--chaux);
+}
+
+.vide {
+  margin: 0;
+  padding: 20px;
+  border: 1.5px dashed #C6C0B7;
+  border-radius: 10px;
+}
+
+.bouton-danger {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--harissa);
+  color: var(--blanc);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bouton-petit {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bouton-petit:hover {
+  background: var(--gris-clair);
+}
+
+/* Tableaux simples */
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanc);
+  font-size: 15px;
+}
+
+.tableau th,
+.tableau td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gris-clair);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tableau th {
+  background: var(--gris-clair);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.defile {
+  overflow-x: auto;
+  border: 1px solid var(--gris-bord);
+  border-radius: 8px;
+}
+
+/* Étiquettes de statut (toujours écrites, pas seulement en couleur) */
+.etiquette {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  background: var(--gris-clair);
+  color: #564E45;
+}
+
+.etiquette.vert {
+  background: #E7EEE2;
+  color: var(--olivier-fonce);
+}
+
+.etiquette.jaune {
+  background: #FDF3E1;
+  color: #7A5210;
+}
+
+.etiquette.rouge {
+  background: #FEF4F1;
+  color: #97231D;
+}
+
+.bandeau-alerte {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1.5px solid var(--harissa);
+  border-radius: 10px;
+  background: #FEF4F1;
+}
+
+.bandeau-alerte img {
+  width: 36px;
+  height: 36px;
+}
+
+.bandeau-alerte p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 767px) {
+  .page-espace {
+    padding: 28px 16px 40px;
+  }
+
+  .page-espace h1 {
+    font-size: 32px;
+  }
+}
