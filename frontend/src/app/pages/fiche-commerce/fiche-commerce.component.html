@@ -1,0 +1,116 @@
+<main class="page">
+
+  <div class="vide" *ngIf="introuvable">
+    <img src="icones/shop.svg" alt="">
+    <h1>Ce commerce n'existe pas</h1>
+    <a routerLink="/paniers" class="btn-plein">Voir les paniers</a>
+  </div>
+
+  <ng-container *ngIf="commerce">
+    <nav class="ariane" aria-label="Fil d'Ariane">
+      <a routerLink="/paniers">Paniers</a>
+      <span>›</span>
+      <span>{{ commerce.nom }}</span>
+    </nav>
+
+    <!-- ========== EN-TÊTE : photo en bandeau + enseigne ========== -->
+    <div class="bandeau">
+      <img [src]="'photos/paniers/' + commerce.photo + '.jpg'" alt="">
+      <div class="enseigne">
+        <span class="type">{{ commerce.type }} · {{ commerce.quartier }}</span>
+        <h1>{{ commerce.nom }}</h1>
+        <div class="note-ligne">
+          <span class="etoiles" [attr.aria-label]="'Note ' + formatNote(commerce.note) + ' sur 5'">
+            <span *ngFor="let pleine of etoiles(commerce.note)" [class.pleine]="pleine">★</span>
+          </span>
+          <strong>{{ formatNote(commerce.note) }}</strong>
+          <span>({{ commerce.nbAvis }} avis)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mise-en-page">
+
+      <div class="principal">
+        <!-- Paniers du jour -->
+        <section>
+          <h2>Les paniers de ce soir</h2>
+
+          <div class="grille" *ngIf="paniersDuJour.length > 0">
+            <a class="carte-panier" *ngFor="let p of paniersDuJour" [routerLink]="['/paniers', p.id]"
+               [class.epuise]="p.restants === 0">
+              <div class="photo">
+                <img [src]="'photos/paniers/' + p.photo + '.jpg'" [alt]="p.titre">
+                <span class="remise" *ngIf="p.restants > 0">{{ remise(p) }}</span>
+                <span class="tampon" *ngIf="p.restants === 0">Épuisé</span>
+                <div class="etiquette" *ngIf="p.restants > 0">
+                  <span class="prix">{{ formatPrix(p.prix) }}</span>
+                  <s>{{ formatPrix(p.ancien) }}</s>
+                </div>
+              </div>
+              <div class="infos">
+                <strong>{{ p.titre }}</strong>
+                <span><img src="icones/clock.svg" alt="" class="icone"> Retrait {{ p.creneau }}</span>
+                <span class="restants">{{ texteRestants(p) }}</span>
+              </div>
+            </a>
+          </div>
+
+          <p class="rien" *ngIf="paniersDuJour.length === 0">
+            Pas de panier publié pour l'instant. Suivez ce commerce pour être prévenu du prochain.
+          </p>
+        </section>
+
+        <!-- Avis -->
+        <section>
+          <h2>Ce qu'en disent les clients</h2>
+          <div class="avis-liste">
+            <blockquote class="avis" *ngFor="let a of commerce.avis">
+              <span class="etoiles petites" [attr.aria-label]="a.note + ' sur 5'">
+                <span *ngFor="let pleine of etoiles(a.note)" [class.pleine]="pleine">★</span>
+              </span>
+              <p>« {{ a.texte }} »</p>
+              <cite>{{ a.auteur }}</cite>
+            </blockquote>
+          </div>
+          <p class="aide">Seuls les clients qui ont retiré un panier peuvent laisser un avis.</p>
+        </section>
+      </div>
+
+      <!-- ========== INFOS PRATIQUES ========== -->
+      <aside class="infos-pratiques">
+        <button type="button" class="btn-suivre" [class.actif]="suivi" (click)="basculerSuivi()"
+                [attr.aria-pressed]="suivi">
+          <img src="icones/heart.svg" alt="" class="icone">
+          {{ suivi ? 'Vous suivez ce commerce' : 'Suivre ce commerce' }}
+        </button>
+        <p class="aide" *ngIf="!suivi">Vous serez prévenu quand il publie un panier.</p>
+
+        <div id="carte-commerce"></div>
+
+        <ul class="pratique">
+          <li>
+            <img src="icones/location-pin.svg" alt="" class="icone">
+            <span>{{ commerce.adresse }}</span>
+          </li>
+          <li>
+            <img src="icones/clock.svg" alt="" class="icone">
+            <span>Ouvert {{ commerce.horaires }}</span>
+          </li>
+        </ul>
+
+        <!-- Chiffres du commerce, sur fond kraft -->
+        <div class="chiffres">
+          <div>
+            <strong>{{ commerce.paniersSauves }}</strong>
+            <span>paniers sauvés</span>
+          </div>
+          <div>
+            <strong>{{ formatNote(commerce.note) }}</strong>
+            <span>note moyenne</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </ng-container>
+</main>

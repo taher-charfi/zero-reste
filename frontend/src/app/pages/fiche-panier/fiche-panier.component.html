@@ -29,7 +29,7 @@
         <div class="entete-panier">
           <span class="type">{{ panier.type }} · {{ panier.quartier }}</span>
           <h1>{{ panier.titre }}</h1>
-          <a routerLink="/paniers" class="commerce">{{ panier.commerce }}</a>
+          <a [routerLink]="['/commerces', panier.commerceId]" class="commerce">{{ panier.commerce }}</a>
         </div>
 
         <!-- Contenu indicatif -->
@@ -64,7 +64,7 @@
           <h2>Où le récupérer</h2>
           <div class="adresse">
             <div>
-              <strong>{{ panier.commerce }}</strong>
+              <a [routerLink]="['/commerces', panier.commerceId]" class="lien-commerce">{{ panier.commerce }}</a>
               <p>
                 <img src="icones/location-pin.svg" alt="" class="icone">
                 {{ panier.adresse }}
