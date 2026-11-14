@@ -1,0 +1,243 @@
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 40px 64px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 52px;
+  font-weight: 900;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 28px;
+}
+
+.mise-en-page {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 56px;
+  align-items: start;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.texte p {
+  margin: 0 0 14px;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3F3A32;
+}
+
+.note-main {
+  font: 400 20px Kalam, cursive !important;
+  color: var(--croute) !important;
+  transform: rotate(-1deg);
+}
+
+.petit {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* Équipe */
+.equipe {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.equipe li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 4px;
+}
+
+.initiales {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--kraft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 900 22px Besley, Georgia, serif;
+}
+
+.equipe li > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.role {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  padding: 28px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 14px 0 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+input,
+select,
+textarea {
+  padding: 12px;
+  border: 1.5px solid #8A8278;
+  border-radius: 6px;
+  background: var(--blanc);
+  color: var(--encre);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+input,
+select {
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--encre);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.erreurs {
+  padding: 12px 16px;
+  border-left: 4px solid var(--harissa);
+  background: #FEF4F1;
+  color: #97231D;
+}
+
+.erreurs ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.btn-plein {
+  margin-top: 20px;
+  min-height: 52px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.btn-plein:hover {
+  background: var(--olivier-fonce);
+}
+
+.btn-contour {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.confirmation img {
+  width: 48px;
+}
+
+.confirmation h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.confirmation p {
+  margin: 0;
+  color: #3F3A32;
+}
+
+/* ========== CRÉDITS ========== */
+.credits {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--gris-bord);
+}
+
+.credits ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 40px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.credits li {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+@media (max-width: 1023px) {
+  .mise-en-page {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 28px 20px 40px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .contact {
+    padding: 20px;
+  }
+
+  .credits ul {
+    columns: 1;
+  }
+}
