@@ -170,6 +170,9 @@ export class FichePanierComponent implements OnInit, OnDestroy {
     }
 
     // 3. Pas plus de 3 réservations en cours
+    if (this.reservationService.estBloque(u.email)) {
+      this.messageReservation = "Votre compte est bloqué 7 jours : 3 paniers réservés n'ont pas été retirés."; return;
+    }
     if (this.reservationService.nbEnCours(u.email) >= this.reservationService.maxEnCours) {
       this.messageReservation = 'Vous avez déjà 3 réservations en cours. Retirez-en une avant de réserver à nouveau.';
       return;

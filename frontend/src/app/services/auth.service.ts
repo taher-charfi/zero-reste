@@ -131,6 +131,91 @@ export class AuthService {
     this.ecrire('comptesInscrits', JSON.stringify(liste));
   }
 
+  // ----- Profil -----
+
+  modifierProfil(prenom: string, nom: string, telephone: string, adresse: string): void {
+    const u = this.utilisateur!;
+    u.prenom = prenom;
+    u.nom = nom;
+    u.telephone = telephone;
+    u.adresse = adresse;
+    this.ecrire('utilisateurConnecte', JSON.stringify(u));
+
+    const liste = this.comptesInscrits();
+    for (let c of liste) {
+      if (c.utilisateur.email === u.email) {
+        c.utilisateur = u;
+      }
+    }
+    this.ecrire('comptesInscrits', JSON.stringify(liste));
+  }
+
+  // Renvoie un message d'erreur, ou '' si tout va bien
+  changerMotDePasse(ancien: string, nouveau: string): string {
+    const email = this.utilisateur!.email;
+    for (let c of this.comptesDemo) {
+      if (c.utilisateur.email === email) {
+        return 'Le mot de passe des comptes de démonstration ne peut pas être changé.';
+      }
+    }
+    const liste = this.comptesInscrits();
+    for (let c of liste) {
+      if (c.utilisateur.email === email) {
+        if (c.motDePasse !== ancien) {
+          return 'Le mot de passe actuel est incorrect.';
+        }
+        c.motDePasse = nouveau;
+      }
+    }
+    this.ecrire('comptesInscrits', JSON.stringify(liste));
+    return '';
+  }
+
+  supprimerCompte(): void {
+    const email = this.utilisateur!.email;
+    const liste = this.comptesInscrits().filter((c) => c.utilisateur.email !== email);
+    this.ecrire('comptesInscrits', JSON.stringify(liste));
+    this.deconnexion();
+  }
+
+  // ----- Pour l'administrateur -----
+
+  // Tous les comptes commerçants et associations
+  getComptesPros(): Utilisateur[] {
+    let liste: Utilisateur[] = [];
+    for (let c of this.comptesDemo.concat(this.comptesInscrits())) {
+      if (c.utilisateur.role === 'commercant' || c.utilisateur.role === 'association') {
+        liste.push(c.utilisateur);
+      }
+    }
+    return liste;
+  }
+
+  // L'admin valide ou refuse un compte
+  changerStatutDe(email: string, statut: Statut, motif: string): void {
+    const liste = this.comptesInscrits();
+    for (let c of liste) {
+      if (c.utilisateur.email === email) {
+        c.utilisateur.statut = statut;
+        c.utilisateur.motifRefus = motif;
+      }
+    }
+    this.ecrire('comptesInscrits', JSON.stringify(liste));
+  }
+
+  // Démo : quelques demandes en attente pour que l'admin ait du travail
+  ajouterDemandesDemo(): void {
+    if (this.lire('demandesDemo')) {
+      return;
+    }
+    const liste = this.comptesInscrits();
+    liste.push({ motDePasse: 'demo1234', utilisateur: { prenom: 'Hichem', nom: 'Jaziri', email: 'primeur.ariana@demo.tn', telephone: '24 555 010', role: 'commercant', statut: 'en_attente', structure: 'Primeur Jaziri', adresse: 'Rue de la Mosquée, Ariana', numeroOfficiel: 'B0123452021' } });
+    liste.push({ motDePasse: 'demo1234', utilisateur: { prenom: 'Amel', nom: 'Sassi', email: 'patisserie.amel@demo.tn', telephone: '50 222 333', role: 'commercant', statut: 'en_attente', structure: 'Pâtisserie Amel', adresse: 'Avenue de Carthage, Tunis', numeroOfficiel: 'B0987652019' } });
+    liste.push({ motDePasse: 'demo1234', utilisateur: { prenom: 'Nizar', nom: 'Ayari', email: 'resto.coeur@demo.tn', telephone: '93 444 555', role: 'association', statut: 'en_attente', structure: 'Les Restos du Cœur Tunis', adresse: 'Bab Souika, Tunis', numeroOfficiel: 'ASSO-2018-0457' } });
+    this.ecrire('comptesInscrits', JSON.stringify(liste));
+    this.ecrire('demandesDemo', 'oui');
+  }
+
   nomDuRole(role: Role): string {
     if (role === 'client') return 'Client';
     if (role === 'commercant') return 'Commerçant';

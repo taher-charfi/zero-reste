@@ -1,6 +1,16 @@
 <main class="page">
   <h1>Mes réservations</h1>
 
+  <!-- Compte bloqué après 3 non-retraits -->
+  <div class="bandeau-alerte" *ngIf="bloque" role="alert">
+    <img src="icones/cross.svg" alt="">
+    <div>
+      <strong>Votre compte est bloqué pour 7 jours</strong>
+      <p>3 paniers réservés n'ont pas été retirés. Vous pourrez réserver de nouveau à la fin du blocage.
+        Ces paniers étaient préparés pour vous : pensez à annuler à temps.</p>
+    </div>
+  </div>
+
   <!-- ========== EN COURS ========== -->
   <section>
     <div class="titre-section">

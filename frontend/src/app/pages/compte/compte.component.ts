@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
+import { ReservationService } from '../../services/reservation.service';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   selector: 'app-compte',
@@ -11,13 +13,39 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './compte.component.css'
 })
 export class CompteComponent implements OnInit {
-  constructor(public auth: AuthService, private router: Router) {}
+  nbNotifications = 0;
+  bloque = false;
+
+  constructor(
+    public auth: AuthService,
+    private reservationService: ReservationService,
+    private notificationService: NotificationService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     // Page réservée aux personnes connectées
     if (!this.auth.estConnecte()) {
       this.router.navigate(['/connexion']);
+      return;
     }
+    this.actualiser();
+  }
+
+  actualiser(): void {
+    const email = this.auth.utilisateur!.email;
+    this.nbNotifications = this.notificationService.nbNonLues(email);
+    this.bloque = this.reservationService.estBloque(email);
+  }
+
+  simulerBlocage(): void {
+    this.reservationService.simulerBlocage(this.auth.utilisateur!.email);
+    this.actualiser();
+  }
+
+  debloquer(): void {
+    this.reservationService.debloquer(this.auth.utilisateur!.email);
+    this.actualiser();
   }
 
   seDeconnecter(): void {

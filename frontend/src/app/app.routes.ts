@@ -15,6 +15,10 @@ import { CompteComponent } from './pages/compte/compte.component';
 import { ReservationsComponent } from './pages/reservations/reservations.component';
 import { ConfirmationComponent } from './pages/confirmation/confirmation.component';
 import { AvisComponent } from './pages/avis/avis.component';
+import { MonImpactComponent } from './pages/mon-impact/mon-impact.component';
+import { FavorisComponent } from './pages/favoris/favoris.component';
+import { ProfilComponent } from './pages/profil/profil.component';
+import { NotificationsComponent } from './pages/notifications/notifications.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -32,6 +36,10 @@ export const routes: Routes = [
   { path: 'reservations', component: ReservationsComponent },
   { path: 'reservations/:id', component: ConfirmationComponent },
   { path: 'avis/:id', component: AvisComponent },
+  { path: 'mon-impact', component: MonImpactComponent },
+  { path: 'favoris', component: FavorisComponent },
+  { path: 'profil', component: ProfilComponent },
+  { path: 'notifications', component: NotificationsComponent },
   // Toutes les autres adresses : page 404
   { path: '**', component: IntrouvableComponent }
 ];
