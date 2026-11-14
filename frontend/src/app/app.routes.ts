@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
+import { AccueilComponent } from './pages/accueil/accueil.component';
 import { PaniersComponent } from './pages/paniers/paniers.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'paniers', pathMatch: 'full' },
-  { path: 'paniers', component: PaniersComponent }
+  { path: '', component: AccueilComponent },
+  { path: 'paniers', component: PaniersComponent },
+  { path: '**', redirectTo: '' }
 ];

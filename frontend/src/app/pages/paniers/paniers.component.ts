@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import * as L from 'leaflet';
 
 import { Panier } from '../../models/panier';
@@ -53,9 +54,19 @@ export class PaniersComponent implements OnInit {
   carte: L.Map | null = null;
   marqueurs: L.Marker[] = [];
 
-  constructor(private panierService: PanierService) {}
+  constructor(private panierService: PanierService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
+    // Si on arrive depuis l'accueil avec ?quartier=Ennasr, on pré-remplit le filtre
+    const q = this.route.snapshot.queryParamMap.get('quartier');
+    if (q) {
+      for (let nom of this.quartiers) {
+        if (nom.toLowerCase() === q.trim().toLowerCase()) {
+          this.quartier = nom;
+        }
+      }
+    }
+
     this.panierService.getPaniers().subscribe((data) => {
       this.tousLesPaniers = data;
 
