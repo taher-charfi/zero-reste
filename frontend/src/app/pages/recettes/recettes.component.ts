@@ -7,6 +7,7 @@ import { Recette } from '../../models/recette';
 import { Panier } from '../../models/panier';
 import { RecetteService } from '../../services/recette.service';
 import { PanierService } from '../../services/panier.service';
+import { PlacardService } from '../../services/placard.service';
 
 // Une recette avec les résultats calculés pour l'utilisateur
 interface Resultat {
@@ -56,9 +57,16 @@ export class RecettesComponent implements OnInit {
   tousLesPaniers: Panier[] = [];
   resultats: Resultat[] = [];
 
-  constructor(private recetteService: RecetteService, private panierService: PanierService) {}
+  constructor(
+    private recetteService: RecetteService,
+    private panierService: PanierService,
+    private placard: PlacardService
+  ) {}
 
   ngOnInit(): void {
+    // On reprend les ingrédients cochés lors de la dernière visite
+    this.mesIngredients = this.placard.getIngredients();
+
     this.recetteService.getRecettes().subscribe((data) => {
       this.toutesLesRecettes = data;
       this.calculer();
@@ -90,11 +98,13 @@ export class RecettesComponent implements OnInit {
     } else {
       this.mesIngredients.push(ing);
     }
+    this.placard.setIngredients(this.mesIngredients);
     this.calculer();
   }
 
   toutDecocher(): void {
     this.mesIngredients = [];
+    this.placard.setIngredients(this.mesIngredients);
     this.calculer();
   }
 

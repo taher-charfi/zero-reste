@@ -75,13 +75,13 @@
       <!-- Liste des recettes -->
       <article class="recette" *ngFor="let res of resultats">
         <div class="photo">
-          <img [src]="'photos/plats/' + res.recette.photo + '.jpg'" [alt]="res.recette.nom" loading="lazy">
+          <a [routerLink]="['/recettes', res.recette.id]"><img [src]="'photos/plats/' + res.recette.photo + '.jpg'" [alt]="res.recette.nom" loading="lazy"></a>
         </div>
 
         <div class="corps">
           <div class="corps-haut">
             <div>
-              <h2>{{ res.recette.nom }}</h2>
+              <h2><a [routerLink]="['/recettes', res.recette.id]">{{ res.recette.nom }}</a></h2>
               <div class="details">
                 <span><img src="icones/clock.svg" alt="" class="icone"> {{ res.recette.temps }}</span>
                 <span>{{ res.recette.difficulte }}</span>
