@@ -1,0 +1,152 @@
+<main class="page">
+
+  <!-- Panier introuvable -->
+  <div class="vide" *ngIf="introuvable">
+    <img src="icones/basket.svg" alt="">
+    <h1>Ce panier n'existe plus</h1>
+    <p>Il a peut-être été retiré par le commerçant. D'autres paniers vous attendent ce soir.</p>
+    <a routerLink="/paniers" class="btn-plein">Voir les paniers</a>
+  </div>
+
+  <ng-container *ngIf="panier">
+    <!-- Fil d'Ariane -->
+    <nav class="ariane" aria-label="Fil d'Ariane">
+      <a routerLink="/paniers">Paniers</a>
+      <span>›</span>
+      <span>{{ panier.commerce }}</span>
+    </nav>
+
+    <div class="mise-en-page">
+
+      <!-- ========== COLONNE PRINCIPALE ========== -->
+      <div class="principal">
+        <div class="photo" [class.epuisee]="panier.restants === 0">
+          <img [src]="'photos/paniers/' + panier.photo + '.jpg'" [alt]="panier.titre">
+          <span class="remise">{{ remise(panier) }}</span>
+          <span class="tampon" *ngIf="panier.restants === 0">Épuisé</span>
+        </div>
+
+        <div class="entete-panier">
+          <span class="type">{{ panier.type }} · {{ panier.quartier }}</span>
+          <h1>{{ panier.titre }}</h1>
+          <a routerLink="/paniers" class="commerce">{{ panier.commerce }}</a>
+        </div>
+
+        <!-- Contenu indicatif -->
+        <section class="bloc">
+          <h2>Ce qu'il y a dedans, en général</h2>
+          <div class="ingredients">
+            <span class="ingredient" *ngFor="let ing of panier.ingredients">{{ ing }}</span>
+          </div>
+          <p class="note">
+            <img src="icones/stopwatch.svg" alt="" class="icone">
+            Le contenu est indicatif : il dépend de ce qui n'a pas été vendu dans la journée.
+          </p>
+        </section>
+
+        <!-- Que cuisiner ? -->
+        <section class="bloc cuisiner" *ngIf="recettes.length > 0">
+          <h2>Que cuisiner avec ce panier ?</h2>
+          <div class="recettes">
+            <a href="#" class="recette" *ngFor="let r of recettes">
+              <img [src]="'photos/plats/' + r.photo + '.jpg'" [alt]="r.nom">
+              <span class="recette-texte">
+                <strong>{{ r.nom }}</strong>
+                <span>{{ r.temps }} · {{ r.difficulte }}</span>
+                <span class="avec">Avec : {{ ingredientsCommuns(r) }}</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Où le récupérer -->
+        <section class="bloc">
+          <h2>Où le récupérer</h2>
+          <div class="adresse">
+            <div>
+              <strong>{{ panier.commerce }}</strong>
+              <p>
+                <img src="icones/location-pin.svg" alt="" class="icone">
+                {{ panier.adresse }}
+              </p>
+              <p>
+                <img src="icones/clock.svg" alt="" class="icone">
+                Retrait ce soir, {{ panier.creneau }}
+              </p>
+              <a routerLink="/paniers" [queryParams]="{ quartier: panier.quartier }">
+                Voir les autres paniers à {{ panier.quartier }}
+              </a>
+            </div>
+            <div id="mini-carte"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== ENCADRÉ RÉSERVATION ========== -->
+      <aside class="reservation">
+        <div class="etiquette">
+          <span class="prix">{{ formatPrix(panier.prix) }}</span>
+          <s>{{ formatPrix(panier.ancien) }}</s>
+        </div>
+
+        <ul class="infos">
+          <li><img src="icones/clock.svg" alt="" class="icone"> Retrait <strong>{{ panier.creneau }}</strong></li>
+          <li><img src="icones/stopwatch.svg" alt="" class="icone"> Réservez avant <strong>{{ panier.limite }}</strong></li>
+          <li><img src="icones/basket.svg" alt="" class="icone"> <strong>{{ texteRestants(panier) }}</strong></li>
+        </ul>
+
+        <p class="urgence" *ngIf="panier.urgence">{{ panier.urgence }}</p>
+
+        <ng-container *ngIf="panier.restants > 0">
+          <div class="quantite">
+            <span id="label-quantite">Quantité</span>
+            <div class="selecteur" role="group" aria-labelledby="label-quantite">
+              <button type="button" (click)="moins()" [disabled]="quantite <= 1" aria-label="Retirer un panier">−</button>
+              <span class="nombre" aria-live="polite">{{ quantite }}</span>
+              <button type="button" (click)="plus()" [disabled]="quantite >= quantiteMax" aria-label="Ajouter un panier">+</button>
+            </div>
+          </div>
+          <p class="aide">3 paniers maximum par personne.</p>
+
+          <div class="total">
+            <span>Total à payer sur place</span>
+            <strong>{{ total() }}</strong>
+          </div>
+          <p class="economie">Vous économisez {{ economie() }}</p>
+
+          <button type="button" class="btn-plein large" (click)="reserver()">Réserver</button>
+          <p class="message" *ngIf="messageReservation" role="status">{{ messageReservation }}</p>
+          <p class="aide">Aucun paiement en ligne. Vous payez au commerçant en montrant votre code.</p>
+        </ng-container>
+
+        <p class="epuise-texte" *ngIf="panier.restants === 0">
+          Ce panier est épuisé pour ce soir. Revenez demain ou regardez les autres paniers du quartier.
+        </p>
+      </aside>
+    </div>
+
+    <!-- Autres paniers du quartier -->
+    <section class="autres" *ngIf="autresPaniers.length > 0">
+      <h2>Aussi à {{ panier.quartier }} ce soir</h2>
+      <div class="autres-liste">
+        <a class="autre" *ngFor="let p of autresPaniers" [routerLink]="['/paniers', p.id]">
+          <img [src]="'photos/paniers/' + p.photo + '.jpg'" alt="">
+          <span>
+            <strong>{{ p.commerce }}</strong>
+            <span class="meta">{{ p.titre }}</span>
+            <span class="prix-petit">{{ formatPrix(p.prix) }}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Barre de réservation fixe (téléphone) -->
+    <div class="barre-mobile" *ngIf="panier.restants > 0">
+      <div>
+        <span class="prix">{{ total() }}</span>
+        <span class="meta">{{ quantite }} × {{ formatPrix(panier.prix) }}</span>
+      </div>
+      <button type="button" class="btn-plein" (click)="reserver()">Réserver</button>
+    </div>
+  </ng-container>
+</main>

@@ -354,6 +354,12 @@ legend {
   overflow: hidden;
 }
 
+.photo a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .photo img {
   width: 100%;
   height: 100%;

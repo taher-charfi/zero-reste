@@ -12,6 +12,8 @@ export interface Panier {
   ancien: number;      // prix normal en DT
   debut: number;       // heure de début du retrait en minutes (1140 = 19 h)
   creneau: string;
+  limite: string;      // heure limite pour réserver
+  adresse: string;
   restants: number;
   urgence: string;
   ingredients: string[];
