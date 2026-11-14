@@ -1,7 +1,6 @@
 // Un panier publié par le commerçant connecté (espace commerçant)
 export interface PanierPublie {
   id: number;
-  email: string;        // e-mail du commerçant qui l'a publié
   titre: string;
   categorie: string;
   photo: string;

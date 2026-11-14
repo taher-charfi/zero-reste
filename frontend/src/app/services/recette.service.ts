@@ -5,7 +5,7 @@ import { Recette } from '../models/recette';
 
 @Injectable({ providedIn: 'root' })
 export class RecetteService {
-  private url = 'donnees/recettes.json';
+  private url = '/api/recettes';
 
   constructor(private http: HttpClient) {}
 

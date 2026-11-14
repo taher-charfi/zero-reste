@@ -1,0 +1,111 @@
+// Schéma de la base Zéro Reste (PostgreSQL sur Neon)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Utilisateur {
+  id             Int           @id @default(autoincrement())
+  prenom         String
+  nom            String
+  email          String        @unique
+  telephone      String        @default("")
+  motDePasse     String        // haché avec bcrypt
+  role           String        // client, commercant, association, admin
+  statut         String        @default("actif") // actif, en_attente, refuse
+  structure      String?
+  adresse        String?
+  numeroOfficiel String?
+  motifRefus     String        @default("")
+  bloqueJusquau  DateTime?
+  commerceId     Int?          @unique
+  commerce       Commerce?     @relation(fields: [commerceId], references: [id])
+  reservations   Reservation[]
+  creeLe         DateTime      @default(now())
+}
+
+model Commerce {
+  id            Int          @id @default(autoincrement())
+  nom           String
+  type          String
+  quartier      String
+  adresse       String
+  lat           Float
+  lng           Float
+  photo         String
+  horaires      String
+  paniersSauves Int          @default(0)
+  paniers       Panier[]
+  avis          Avis[]
+  utilisateur   Utilisateur?
+}
+
+model Avis {
+  id         Int      @id @default(autoincrement())
+  commerceId Int
+  commerce   Commerce @relation(fields: [commerceId], references: [id])
+  auteur     String
+  note       Int
+  texte      String
+  masque     Boolean  @default(false)
+  creeLe     DateTime @default(now())
+}
+
+// Les heures sont en minutes depuis minuit (1140 = 19 h)
+model Panier {
+  id           Int           @id @default(autoincrement())
+  commerceId   Int
+  commerce     Commerce      @relation(fields: [commerceId], references: [id])
+  titre        String
+  categorie    String        @default("")
+  photo        String
+  prix         Float
+  ancien       Float
+  quantite     Int
+  restants     Int
+  debut        Int
+  fin          Int
+  limite       Int
+  ingredients  String[]
+  poidsKg      Float         @default(1.5)
+  statut       String        @default("en_ligne") // en_ligne, hors_ligne, donne
+  reservations Reservation[]
+  creeLe       DateTime      @default(now())
+}
+
+model Reservation {
+  id            Int         @id @default(autoincrement())
+  code          String
+  utilisateurId Int
+  utilisateur   Utilisateur @relation(fields: [utilisateurId], references: [id])
+  panierId      Int
+  panier        Panier      @relation(fields: [panierId], references: [id])
+  quantite      Int
+  prix          Float       // prix d'un panier au moment de la réservation
+  statut        String      @default("en_cours") // en_cours, retire, non_retire, annule
+  avisLaisse    Boolean     @default(false)
+  creeLe        DateTime    @default(now())
+}
+
+model Recette {
+  id          Int      @id
+  nom         String
+  photo       String
+  temps       String
+  tempsMin    Int
+  difficulte  String
+  origine     String
+  type        String
+  vegetarien  Boolean
+  sansGluten  Boolean
+  enPanier    String
+  ingredients String[]
+  portions    Int
+  quantites   Json
+  etapes      String[]
+}

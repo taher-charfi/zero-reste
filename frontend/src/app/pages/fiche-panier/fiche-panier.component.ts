@@ -7,7 +7,7 @@ import { Panier } from '../../models/panier';
 import { Recette } from '../../models/recette';
 import { PanierService } from '../../services/panier.service';
 import { RecetteService } from '../../services/recette.service';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 import { ReservationService } from '../../services/reservation.service';
 
 @Component({
@@ -169,18 +169,12 @@ export class FichePanierComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // 3. Pas plus de 3 réservations en cours
-    if (this.reservationService.estBloque(u.email)) {
-      this.messageReservation = "Votre compte est bloqué 7 jours : 3 paniers réservés n'ont pas été retirés."; return;
-    }
-    if (this.reservationService.nbEnCours(u.email) >= this.reservationService.maxEnCours) {
-      this.messageReservation = 'Vous avez déjà 3 réservations en cours. Retirez-en une avant de réserver à nouveau.';
-      return;
-    }
-
-    // 4. On réserve et on affiche le code de retrait
-    const id = this.reservationService.reserver(u.email, this.panier!, this.quantite);
-    this.router.navigate(['/reservations', id]);
+    // 3. Le serveur vérifie le reste (blocage, 3 réservations en cours, stock)
+    this.reservationService.reserver(this.panier!.id, this.quantite).subscribe({
+      // 4. On affiche le ticket avec le code de retrait
+      next: (r) => this.router.navigate(['/reservations', r.id]),
+      error: (e) => this.messageReservation = messageErreur(e)
+    });
   }
 
 

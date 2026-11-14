@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { AuthService } from '../../services/auth.service';
-import { ReservationService } from '../../services/reservation.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 
 @Component({
   selector: 'app-profil',
@@ -133,7 +132,6 @@ export class ProfilComponent implements OnInit {
 
   constructor(
     private auth: AuthService,
-    private reservationService: ReservationService,
     private router: Router
   ) {}
 
@@ -163,8 +161,10 @@ export class ProfilComponent implements OnInit {
       this.erreurInfos = 'Le téléphone doit contenir 8 chiffres.';
       return;
     }
-    this.auth.modifierProfil(this.prenom.trim(), this.nom.trim(), this.telephone.trim(), this.adresse.trim());
-    this.okInfos = 'Vos informations sont enregistrées.';
+    this.auth.modifierProfil(this.prenom.trim(), this.nom.trim(), this.telephone.trim(), this.adresse.trim()).subscribe({
+      next: () => this.okInfos = 'Vos informations sont enregistrées.',
+      error: (e) => this.erreurInfos = messageErreur(e)
+    });
   }
 
   changerMdp(): void {
@@ -174,24 +174,21 @@ export class ProfilComponent implements OnInit {
       this.erreurMdp = 'Le nouveau mot de passe doit faire 8 caractères minimum, dont un chiffre.';
       return;
     }
-    const erreur = this.auth.changerMotDePasse(this.ancien, this.nouveau);
-    if (erreur !== '') {
-      this.erreurMdp = erreur;
-      return;
-    }
-    this.ancien = '';
-    this.nouveau = '';
-    this.okMdp = 'Mot de passe changé.';
+    this.auth.changerMotDePasse(this.ancien, this.nouveau).subscribe({
+      next: () => {
+        this.ancien = '';
+        this.nouveau = '';
+        this.okMdp = 'Mot de passe changé.';
+      },
+      error: (e) => this.erreurMdp = messageErreur(e)
+    });
   }
 
   supprimer(): void {
-    // On libère d'abord les paniers réservés
-    for (let r of this.reservationService.getPour(this.email)) {
-      if (r.statut === 'en_cours') {
-        this.reservationService.annuler(r.id);
-      }
-    }
-    this.auth.supprimerCompte();
-    this.router.navigate(['/']);
+    // Le serveur rend aussi le stock des réservations en cours
+    this.auth.supprimerCompte().subscribe({
+      next: () => this.router.navigate(['/']),
+      error: (e) => this.erreurInfos = messageErreur(e)
+    });
   }
 }

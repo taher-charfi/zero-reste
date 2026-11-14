@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ReservationService } from './reservation.service';
+import { Reservation } from '../models/reservation';
 
 export interface Notification {
   id: string;
@@ -11,18 +11,16 @@ export interface Notification {
   lue: boolean;
 }
 
-// ATTENTION : version de démonstration.
-// Les notifications sont fabriquées à partir des réservations du client.
-// Seule la liste des notifications déjà lues est gardée dans le navigateur.
+// Les notifications sont fabriquées à partir des réservations du client
+// (renvoyées par l'API). La liste des notifications déjà lues est gardée dans le navigateur.
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
-  constructor(private reservationService: ReservationService) {}
 
-  getPour(email: string): Notification[] {
+  getPour(reservations: Reservation[]): Notification[] {
     const lues = this.getLues();
     let liste: Notification[] = [];
 
-    for (let r of this.reservationService.getPour(email)) {
+    for (let r of reservations) {
       if (r.statut === 'en_cours') {
         liste.push({
           id: 'resa-' + r.id,
@@ -74,9 +72,9 @@ export class NotificationService {
     return liste;
   }
 
-  nbNonLues(email: string): number {
+  nbNonLues(reservations: Reservation[]): number {
     let n = 0;
-    for (let notif of this.getPour(email)) {
+    for (let notif of this.getPour(reservations)) {
       if (!notif.lue) {
         n++;
       }
@@ -92,9 +90,9 @@ export class NotificationService {
     }
   }
 
-  toutMarquerLu(email: string): void {
+  toutMarquerLu(reservations: Reservation[]): void {
     const lues = this.getLues();
-    for (let n of this.getPour(email)) {
+    for (let n of this.getPour(reservations)) {
       if (!lues.includes(n.id)) {
         lues.push(n.id);
       }

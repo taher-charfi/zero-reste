@@ -1,5 +1,6 @@
 // Un avis laissé par un client après un retrait
 export interface Avis {
+  id?: number;
   auteur: string;
   note: number;       // de 1 à 5
   texte: string;

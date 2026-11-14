@@ -5,6 +5,7 @@ export type Role = 'client' | 'commercant' | 'association' | 'admin';
 export type Statut = 'actif' | 'en_attente' | 'refuse';
 
 export interface Utilisateur {
+  id?: number;
   prenom: string;
   nom: string;
   email: string;
@@ -15,4 +16,6 @@ export interface Utilisateur {
   adresse?: string;
   numeroOfficiel?: string;  // registre de commerce ou numéro d'association
   motifRefus?: string;
+  commerceId?: number;       // pour un commerçant : son commerce
+  bloqueJusquau?: string | null;  // date de fin de blocage (client)
 }

@@ -1,3 +1,25 @@
-# Backend
+# Backend Zéro Reste
 
-API Express + Prisma : elle sera initialisée à l'étape 0 du backlog.
+API REST en **Express + TypeScript**, base **PostgreSQL** (Neon) avec **Prisma**.
+
+```bash
+npm install
+cp .env.example .env      # DATABASE_URL, JWT_SECRET, PORT
+npx prisma db push        # crée les tables à partir de prisma/schema.prisma
+npm run seed              # données de démo (lues dans ../frontend/public/donnees)
+npm start                 # http://localhost:3000/api
+```
+
+| Dossier / fichier | Rôle |
+|---|---|
+| `prisma/schema.prisma` | les tables : Utilisateur, Commerce, Avis, Panier, Reservation, Recette |
+| `prisma/seed.ts` | remplit la base (comptes de démo, mot de passe `demo1234`) |
+| `src/index.ts` | serveur Express, gestion des erreurs `{ "erreur": "..." }` |
+| `src/outils.ts` | JWT en cookie, mise en forme des objets, heures |
+| `src/routes/public.ts` | paniers, commerces, recettes, impact |
+| `src/routes/auth.ts` | inscription, connexion, profil |
+| `src/routes/reservations.ts` | réserver, annuler, avis (client) |
+| `src/routes/commercant.ts` | paniers du commerçant, validation des retraits |
+| `src/routes/admin.ts` | validation des comptes pros, modération des avis |
+
+Les routes suivent [docs/api-contract.md](../docs/api-contract.md).

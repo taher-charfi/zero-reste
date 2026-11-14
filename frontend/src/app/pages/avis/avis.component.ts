@@ -140,14 +140,17 @@ export class AvisComponent implements OnInit {
       this.router.navigate(['/connexion']);
       return;
     }
-    const r = this.reservationService.getUne(Number(this.route.snapshot.paramMap.get('id')));
-
-    // Un avis seulement après un retrait, une seule fois, et sur ses propres réservations
-    if (r === null || r.email !== this.auth.utilisateur!.email || r.statut !== 'retire' || r.avisLaisse) {
-      this.introuvable = true;
-      return;
-    }
-    this.reservation = r;
+    this.reservationService.getUne(Number(this.route.snapshot.paramMap.get('id'))).subscribe({
+      next: (r) => {
+        // Un avis seulement après un retrait, et une seule fois
+        if (r.statut !== 'retire' || r.avisLaisse) {
+          this.introuvable = true;
+          return;
+        }
+        this.reservation = r;
+      },
+      error: () => this.introuvable = true
+    });
   }
 
   texteNote(): string {
@@ -160,8 +163,9 @@ export class AvisComponent implements OnInit {
       this.erreur = 'Choisissez une note de 1 à 5 étoiles.';
       return;
     }
-    // Pas encore de backend : on note seulement que l'avis a été laissé
-    this.reservationService.marquerAvis(this.reservation!.id);
-    this.envoye = true;
+    this.reservationService.laisserAvis(this.reservation!.id, this.note, this.commentaire).subscribe({
+      next: () => this.envoye = true,
+      error: (e) => this.erreur = e.error && e.error.erreur ? e.error.erreur : 'Envoi impossible.'
+    });
   }
 }

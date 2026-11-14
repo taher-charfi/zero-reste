@@ -5,7 +5,7 @@ import { Commerce } from '../models/commerce';
 
 @Injectable({ providedIn: 'root' })
 export class CommerceService {
-  private url = 'donnees/commerces.json';
+  private url = '/api/commerces';
 
   constructor(private http: HttpClient) {}
 

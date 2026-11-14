@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
+import { Reservation } from '../../models/reservation';
 import { ReservationService } from '../../services/reservation.service';
 import { AuthService } from '../../services/auth.service';
 
@@ -153,14 +154,13 @@ export class MonImpactComponent implements OnInit {
       this.router.navigate(['/connexion'], { queryParams: { retour: '/mon-impact' } });
       return;
     }
-    const email = this.auth.utilisateur!.email;
-    if (email === 'client@demo.tn') {
-      this.reservationService.ajouterHistoriqueDemo(email);
-    }
+    this.reservationService.getMes().subscribe((liste) => this.calculer(liste));
+  }
 
+  calculer(liste: Reservation[]): void {
     let commerces: number[] = [];
     let avis = 0;
-    for (let r of this.reservationService.getPour(email)) {
+    for (let r of liste) {
       if (r.statut === 'retire') {
         this.paniers = this.paniers + r.quantite;
         this.economies = this.economies + (r.ancien - r.prix) * r.quantite;

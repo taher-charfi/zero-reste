@@ -68,8 +68,9 @@ export class MotDePasseComponent {
 
   envoyer(): void {
     this.erreur = '';
-    if (!this.auth.emailExiste(this.email)) {
-      this.erreur = 'Aucun compte avec cette adresse e-mail.';
+    // On ne dit pas si le compte existe (sécurité) : on affiche toujours le lien de démo
+    if (!this.email.includes('@')) {
+      this.erreur = 'Indiquez une adresse e-mail valide.';
       return;
     }
     // Un faux jeton, juste pour montrer à quoi ressemble le lien

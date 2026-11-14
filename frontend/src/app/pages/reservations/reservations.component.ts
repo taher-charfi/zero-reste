@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { Reservation } from '../../models/reservation';
 import { ReservationService } from '../../services/reservation.service';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 
 @Component({
   selector: 'app-reservations',
@@ -15,8 +15,9 @@ import { AuthService } from '../../services/auth.service';
 export class ReservationsComponent implements OnInit {
   enCours: Reservation[] = [];
   historique: Reservation[] = [];
-  aAnnuler: number | null = null;
-  bloque = false;   // id de la réservation qu'on veut annuler
+  aAnnuler: number | null = null;   // id de la réservation qu'on veut annuler
+  bloque = false;
+  erreur = '';
 
   constructor(
     private reservationService: ReservationService,
@@ -29,30 +30,35 @@ export class ReservationsComponent implements OnInit {
       this.router.navigate(['/connexion'], { queryParams: { retour: '/reservations' } });
       return;
     }
-    // Le client de démo a déjà un petit historique
-    if (this.auth.utilisateur!.email === 'client@demo.tn') {
-      this.reservationService.ajouterHistoriqueDemo('client@demo.tn');
-    }
     this.charger();
   }
 
   charger(): void {
-    this.enCours = [];
-    this.historique = [];
-    this.bloque = this.reservationService.estBloque(this.auth.utilisateur!.email);
-    for (let r of this.reservationService.getPour(this.auth.utilisateur!.email)) {
-      if (r.statut === 'en_cours') {
-        this.enCours.push(r);
-      } else {
-        this.historique.push(r);
-      }
-    }
+    this.bloque = this.auth.estBloque();
+    this.reservationService.getMes().subscribe({
+      next: (liste) => {
+        this.enCours = [];
+        this.historique = [];
+        for (let r of liste) {
+          if (r.statut === 'en_cours') {
+            this.enCours.push(r);
+          } else {
+            this.historique.push(r);
+          }
+        }
+      },
+      error: (e) => this.erreur = messageErreur(e)
+    });
   }
 
   annuler(id: number): void {
-    this.reservationService.annuler(id);
-    this.aAnnuler = null;
-    this.charger();
+    this.reservationService.annuler(id).subscribe({
+      next: () => {
+        this.aAnnuler = null;
+        this.charger();
+      },
+      error: (e) => this.erreur = messageErreur(e)
+    });
   }
 
   texteStatut(r: Reservation): string {

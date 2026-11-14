@@ -10,7 +10,7 @@
   <div class="stats">
     <div class="stat"><strong>{{ nbEnLigne() }}</strong><span>paniers en ligne</span></div>
     <div class="stat"><strong>{{ aRetirer().length }}</strong><span>réservations à retirer</span></div>
-    <div class="stat"><strong>{{ commerce ? commerce.paniersSauves + nbRetires() : nbRetires() }}</strong><span>paniers sauvés au total</span></div>
+    <div class="stat"><strong>{{ commerce ? commerce.paniersSauves : 0 }}</strong><span>paniers sauvés au total</span></div>
     <div class="stat"><strong>{{ commerce ? commerce.note : '–' }} ★</strong><span>note moyenne</span></div>
   </div>
 

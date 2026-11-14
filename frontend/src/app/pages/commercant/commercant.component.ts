@@ -7,10 +7,9 @@ import { PanierPublie } from '../../models/panier-publie';
 import { Reservation } from '../../models/reservation';
 import { Commerce } from '../../models/commerce';
 import { Don } from '../../models/don';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 import { CommercantService } from '../../services/commercant.service';
 import { ReservationService } from '../../services/reservation.service';
-import { CommerceService } from '../../services/commerce.service';
 import { DonService } from '../../services/don.service';
 
 @Component({
@@ -24,7 +23,7 @@ export class CommercantComponent implements OnInit {
   commerce: Commerce | null = null;
   paniers: PanierPublie[] = [];
   reservations: Reservation[] = [];
-  dons: Don[] = [];
+  dons: Don[] = [];   // les dons restent simulés dans le navigateur pour l'instant
 
   // Validation d'un retrait
   codeSaisi = '';
@@ -37,7 +36,6 @@ export class CommercantComponent implements OnInit {
     private auth: AuthService,
     private commercantService: CommercantService,
     private reservationService: ReservationService,
-    private commerceService: CommerceService,
     private donService: DonService,
     private router: Router
   ) {}
@@ -50,27 +48,17 @@ export class CommercantComponent implements OnInit {
       return;
     }
     this.nomCommerce = u.structure || '';
-
-    // Démo : la boulangerie de test a déjà des paniers et des réservations
-    if (u.email === 'commercant@demo.tn') {
-      this.commercantService.ajouterPaniersDemo(u.email);
-      this.reservationService.ajouterReservationsCommerceDemo(this.nomCommerce);
-    }
-
-    this.commerceService.getCommerces().subscribe((data) => {
-      for (let c of data) {
-        if (c.nom === this.nomCommerce) {
-          this.commerce = c;
-        }
-      }
-    });
     this.charger();
   }
 
   charger(): void {
-    this.paniers = this.commercantService.getMesPaniers(this.auth.utilisateur!.email);
-    this.reservations = this.reservationService.getDuCommerce(this.nomCommerce);
-    this.dons = this.donService.getDuCommerce(this.nomCommerce);
+    this.commercantService.getMonCommerce().subscribe((c) => {
+      this.commerce = c;
+      this.nomCommerce = c.nom;
+      this.dons = this.donService.getDuCommerce(c.nom);
+    });
+    this.commercantService.getMesPaniers().subscribe((liste) => this.paniers = liste);
+    this.reservationService.getDuCommerce().subscribe((liste) => this.reservations = liste);
   }
 
   // ----- Chiffres du tableau de bord -----
@@ -83,27 +71,6 @@ export class CommercantComponent implements OnInit {
     return this.reservations.filter((r) => r.statut === 'en_cours');
   }
 
-  nbRetires(): number {
-    let n = 0;
-    for (let r of this.reservations) {
-      if (r.statut === 'retire') {
-        n = n + r.quantite;
-      }
-    }
-    return n;
-  }
-
-  // Argent récupéré sur des produits qui auraient été jetés
-  recette(): string {
-    let total = 0;
-    for (let r of this.reservations) {
-      if (r.statut === 'retire') {
-        total = total + r.prix * r.quantite;
-      }
-    }
-    return total.toFixed(1).replace('.', ',');
-  }
-
   // ----- Valider un retrait -----
 
   validerCode(): void {
@@ -113,55 +80,49 @@ export class CommercantComponent implements OnInit {
       this.messageCode = 'Le code doit contenir 6 chiffres.';
       return;
     }
-    const r = this.reservationService.validerCode(this.nomCommerce, code);
-    if (r === null) {
-      this.messageCode = 'Code inconnu ou déjà utilisé. Vérifiez avec le client.';
-      return;
-    }
-    this.codeOk = true;
-    this.messageCode = 'Retrait validé : ' + r.quantite + ' × ' + r.titre + '. À encaisser : '
-      + (r.prix * r.quantite).toFixed(1).replace('.', ',') + ' DT.';
-    this.codeSaisi = '';
-    this.charger();
+    this.reservationService.validerCode(code).subscribe({
+      next: (r) => {
+        this.codeOk = true;
+        this.messageCode = 'Retrait validé : ' + r.quantite + ' × ' + r.titre + '. À encaisser : '
+          + (r.prix * r.quantite).toFixed(1).replace('.', ',') + ' DT.';
+        this.codeSaisi = '';
+        this.charger();
+      },
+      error: (e) => this.messageCode = messageErreur(e)
+    });
   }
 
   nonRetire(id: number): void {
-    this.reservationService.marquerNonRetire(id);
-    this.charger();
+    this.reservationService.marquerNonRetire(id).subscribe(() => this.charger());
   }
 
   client(r: Reservation): string {
-    return r.email.split('@')[0];
+    return r.client || '';
   }
 
   // ----- Paniers -----
 
   basculerEnLigne(p: PanierPublie): void {
-    if (p.statut === 'en_ligne') {
-      this.commercantService.changerStatut(p.id, 'hors_ligne');
-    } else {
-      this.commercantService.changerStatut(p.id, 'en_ligne');
-    }
-    this.charger();
+    const statut = p.statut === 'en_ligne' ? 'hors_ligne' : 'en_ligne';
+    this.commercantService.changerStatut(p.id, statut).subscribe(() => this.charger());
   }
 
   // Les paniers non vendus deviennent un don pour les associations
   donner(p: PanierPublie): void {
     let quartier = '';
-    let adresse = this.auth.utilisateur!.adresse || '';
+    let adresse = '';
     if (this.commerce !== null) {
       quartier = this.commerce.quartier;
       adresse = this.commerce.adresse;
     }
     this.donService.creerDon(this.nomCommerce, quartier, adresse, p.titre, p.restants);
-    this.commercantService.changerStatut(p.id, 'donne');
     this.aDonner = null;
-    this.charger();
+    this.commercantService.changerStatut(p.id, 'donne').subscribe(() => this.charger());
   }
 
   confirmerCollecte(id: number): void {
     this.donService.marquerCollecte(id);
-    this.charger();
+    this.dons = this.donService.getDuCommerce(this.nomCommerce);
   }
 
   texteStatutPanier(p: PanierPublie): string {
