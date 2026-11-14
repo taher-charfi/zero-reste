@@ -33,19 +33,13 @@ export class CompteComponent implements OnInit {
   }
 
   actualiser(): void {
-    const email = this.auth.utilisateur!.email;
-    this.nbNotifications = this.notificationService.nbNonLues(email);
-    this.bloque = this.reservationService.estBloque(email);
-  }
-
-  simulerBlocage(): void {
-    this.reservationService.simulerBlocage(this.auth.utilisateur!.email);
-    this.actualiser();
-  }
-
-  debloquer(): void {
-    this.reservationService.debloquer(this.auth.utilisateur!.email);
-    this.actualiser();
+    this.auth.actualiser();
+    this.bloque = this.auth.estBloque();
+    if (this.auth.utilisateur!.role === 'client') {
+      this.reservationService.getMes().subscribe((liste) => {
+        this.nbNotifications = this.notificationService.nbNonLues(liste);
+      });
+    }
   }
 
   seDeconnecter(): void {
@@ -53,17 +47,9 @@ export class CompteComponent implements OnInit {
     this.router.navigate(['/']);
   }
 
-  // ----- Boutons de démonstration (simulent la décision de l'admin) -----
-  simulerValidation(): void {
-    this.auth.changerStatut('actif', '');
-  }
-
-  simulerRefus(): void {
-    this.auth.changerStatut('refuse', 'Le numéro du registre de commerce ne correspond pas au nom indiqué.');
-  }
-
+  // Un pro refusé renvoie sa demande à l'admin
   renvoyer(): void {
-    this.auth.changerStatut('en_attente', '');
+    this.auth.renvoyerDemande().subscribe();
   }
 
   // Couleur de l'univers selon le rôle

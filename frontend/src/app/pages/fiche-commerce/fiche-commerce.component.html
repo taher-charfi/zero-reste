@@ -65,15 +65,13 @@
         <section>
           <h2>Ce qu'en disent les clients</h2>
           <div class="avis-liste">
-            <ng-container *ngFor="let a of commerce.avis; let i = index">
-            <blockquote class="avis" *ngIf="!avisMasque(i)">
+            <blockquote class="avis" *ngFor="let a of commerce.avis">
               <span class="etoiles petites" [attr.aria-label]="a.note + ' sur 5'">
                 <span *ngFor="let pleine of etoiles(a.note)" [class.pleine]="pleine">★</span>
               </span>
               <p>« {{ a.texte }} »</p>
               <cite>{{ a.auteur }}</cite>
             </blockquote>
-            </ng-container>
           </div>
           <p class="aide">Seuls les clients qui ont retiré un panier peuvent laisser un avis.</p>
         </section>

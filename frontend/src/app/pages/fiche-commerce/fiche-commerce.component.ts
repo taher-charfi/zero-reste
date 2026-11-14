@@ -87,19 +87,6 @@ export class FicheCommerceComponent implements OnInit, OnDestroy {
   }
 
   // ----- Suivre ce commerce (gardé dans le navigateur en attendant les comptes) -----
-  // Un avis masqué par l'administrateur n'est plus affiché
-  avisMasque(i: number): boolean {
-    try {
-      const texte = localStorage.getItem('avisMasques');
-      if (texte) {
-        return JSON.parse(texte).includes(this.commerce!.id + '-' + i);
-      }
-    } catch (e) {
-      console.warn(e);
-    }
-    return false;
-  }
-
   lireSuivis(): number[] {
     try {
       const texte = localStorage.getItem('commercesSuivis');

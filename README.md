@@ -37,14 +37,68 @@ zero-reste/
 
 ## Lancer le projet
 
-*Cette section sera complétée quand le frontend et le backend seront initialisés.*
+Il faut **Node.js 20 ou plus** et une base **PostgreSQL** (nous utilisons Neon, gratuit).
+
+### 1. Le backend (API)
+
+```bash
+cd backend
+npm install
+cp .env.example .env      # puis coller le lien Neon dans DATABASE_URL
+npx prisma db push        # crée les tables
+npm run seed              # remplit la base avec les données de démo
+npm start                 # API sur http://localhost:3000/api
+```
+
+### 2. Le frontend (dans un deuxième terminal)
+
+```bash
+cd frontend
+npm install
+npm start                 # site sur http://localhost:4200
+```
+
+Le front envoie les appels `/api/...` vers le backend grâce à `frontend/proxy.conf.json`.
+**Les deux doivent tourner en même temps.**
+
+### Comptes de démonstration
+
+Mot de passe : `demo1234`.
+
+| E-mail | Rôle | À essayer |
+|---|---|---|
+| `client@demo.tn` | Client | réserver un panier, ticket QR, annuler, laisser un avis, Mon impact |
+| `commercant@demo.tn` | Commerçant (Boulangerie Le Bon Pain) | valider le code `316507`, publier un panier (il apparaît dans `/paniers`) |
+| `association@demo.tn` | Association | réserver une collecte de dons |
+| `admin@demo.tn` | Administrateur | valider ou refuser les 3 demandes en attente, masquer un avis |
+
+Pour remettre la base à zéro : `npm run seed` dans `backend/`.
+
+### Ce qui passe par l'API et ce qui est encore simulé
+
+| Partie | État |
+|---|---|
+| Paniers, commerces, recettes, avis | **API + base de données** |
+| Inscription, connexion (JWT en cookie httpOnly), profil, suppression du compte | **API** |
+| Réservation (stock, 3 en cours max, blocage après 3 non-retraits), ticket, annulation, avis | **API** |
+| Commerçant : publier, mettre hors ligne, valider un code de retrait, client non venu | **API** |
+| Admin : valider / refuser les comptes pros, masquer un avis, statistiques | **API** |
+| Dons et collectes des associations | simulés dans le navigateur (localStorage) |
+| Notifications, favoris, ingrédients cochés | dans le navigateur |
+| Chiffres de la page « Notre impact » | fictifs |
+
+Le contrat complet de l'API est dans [docs/api-contract.md](docs/api-contract.md).
+Le mode démo (`MODE_DEMO`, actif par défaut) permet de réserver à toute heure, sans tenir compte
+de l'heure limite réelle.
 
 ## Documentation
 
 - [Décisions du projet](docs/decisions.md) : tout ce qu'on a tranché ensemble.
+- [Contrat d'API](docs/api-contract.md) : toutes les routes du backend.
+- [Passation](docs/HANDOFF.md) : état du front et du back, ce qui reste.
 - [Backlog](docs/backlog.md) : les tâches par étape.
 - [Comment on travaille](CONTRIBUTING.md) : branches, commits, pull requests.
 
 ## Crédits
 
-Les photos viennent de Wikimedia Commons, sous licence libre. Les auteurs seront cités sur la page Crédits du site. Les icônes sont les Doodle Icons de Khushmeen (licence CC0).
+Les photos viennent de Wikimedia Commons, sous licence libre. Les auteurs sont cités sur la page À propos du site (section Crédits). Les icônes sont les Doodle Icons de Khushmeen (licence CC0).

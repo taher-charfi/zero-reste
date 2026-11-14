@@ -5,6 +5,7 @@ export interface Reservation {
   id: number;
   code: string;            // code à 6 chiffres à montrer au commerçant
   email: string;           // le client qui a réservé
+  client?: string;         // "Sana B." (vu par le commerçant)
   panierId: number;
   commerceId: number;
   commerce: string;

@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 
 import { Notification, NotificationService } from '../../services/notification.service';
 import { AuthService } from '../../services/auth.service';
+import { ReservationService } from '../../services/reservation.service';
+import { Reservation } from '../../models/reservation';
 
 @Component({
   selector: 'app-notifications',
@@ -98,10 +100,12 @@ import { AuthService } from '../../services/auth.service';
 })
 export class NotificationsComponent implements OnInit {
   notifications: Notification[] = [];
+  reservations: Reservation[] = [];
 
   constructor(
     private notificationService: NotificationService,
     private auth: AuthService,
+    private reservationService: ReservationService,
     private router: Router
   ) {}
 
@@ -114,7 +118,14 @@ export class NotificationsComponent implements OnInit {
   }
 
   charger(): void {
-    this.notifications = this.notificationService.getPour(this.auth.utilisateur!.email);
+    this.reservationService.getMes().subscribe({
+      next: (liste) => {
+        this.reservations = liste;
+        this.notifications = this.notificationService.getPour(liste);
+      },
+      // Les pros n'ont pas de réservations : seulement le message de bienvenue
+      error: () => this.notifications = this.notificationService.getPour([])
+    });
   }
 
   nbNonLues(): number {
@@ -132,7 +143,7 @@ export class NotificationsComponent implements OnInit {
   }
 
   toutLire(): void {
-    this.notificationService.toutMarquerLu(this.auth.utilisateur!.email);
-    this.charger();
+    this.notificationService.toutMarquerLu(this.reservations);
+    this.notifications = this.notificationService.getPour(this.reservations);
   }
 }

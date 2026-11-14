@@ -1,22 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
 import { Utilisateur } from '../../models/utilisateur';
-import { Commerce } from '../../models/commerce';
-import { AuthService } from '../../services/auth.service';
-import { CommerceService } from '../../services/commerce.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 import { DonService } from '../../services/don.service';
-import { ReservationService } from '../../services/reservation.service';
 
-// Un avis avec le commerce concerné (pour la modération)
+// Un avis tel que l'API de l'admin le renvoie
 interface AvisAModerer {
-  cle: string;          // identifiant : id du commerce + position de l'avis
+  id: number;
   commerce: string;
   auteur: string;
   note: number;
   texte: string;
+  masque: boolean;
 }
 
 @Component({
@@ -28,9 +27,8 @@ interface AvisAModerer {
 export class AdminComponent implements OnInit {
   onglet = 'demandes';
   pros: Utilisateur[] = [];
-  commerces: Commerce[] = [];
   avis: AvisAModerer[] = [];
-  avisMasques: string[] = [];
+  stats = { demandesEnAttente: 0, commerces: 0, paniersSauves: 0, reservations: 0 };
 
   // Refus d'une demande
   aRefuser = '';        // e-mail du compte qu'on refuse
@@ -46,9 +44,8 @@ export class AdminComponent implements OnInit {
 
   constructor(
     public auth: AuthService,
-    private commerceService: CommerceService,
     private donService: DonService,
-    private reservationService: ReservationService,
+    private http: HttpClient,
     private router: Router
   ) {}
 
@@ -58,24 +55,16 @@ export class AdminComponent implements OnInit {
       this.router.navigate(['/compte']);
       return;
     }
-    this.auth.ajouterDemandesDemo();
-    this.avisMasques = this.lireMasques();
     this.charger();
-
-    this.commerceService.getCommerces().subscribe((data) => {
-      this.commerces = data;
-      this.avis = [];
-      for (let c of data) {
-        for (let i = 0; i < c.avis.length; i++) {
-          const a = c.avis[i];
-          this.avis.push({ cle: c.id + '-' + i, commerce: c.nom, auteur: a.auteur, note: a.note, texte: a.texte });
-        }
-      }
-    });
+    this.http.get<AvisAModerer[]>('/api/admin/avis').subscribe((liste) => this.avis = liste);
   }
 
   charger(): void {
-    this.pros = this.auth.getComptesPros();
+    this.auth.getComptesPros().subscribe({
+      next: (liste) => this.pros = liste,
+      error: (e) => this.message = messageErreur(e)
+    });
+    this.http.get<any>('/api/admin/statistiques').subscribe((s) => this.stats = s);
   }
 
   enAttente(): Utilisateur[] {
@@ -85,9 +74,13 @@ export class AdminComponent implements OnInit {
   // ----- Demandes -----
 
   valider(p: Utilisateur): void {
-    this.auth.changerStatutDe(p.email, 'actif', '');
-    this.message = (p.structure || p.email) + ' est validé. Le compte peut maintenant publier.';
-    this.charger();
+    this.auth.valider(p.id!).subscribe({
+      next: () => {
+        this.message = (p.structure || p.email) + ' est validé. Le compte peut maintenant publier.';
+        this.charger();
+      },
+      error: (e) => this.message = messageErreur(e)
+    });
   }
 
   ouvrirRefus(p: Utilisateur): void {
@@ -101,53 +94,27 @@ export class AdminComponent implements OnInit {
       this.erreurMotif = 'Indiquez un motif : il sera envoyé au demandeur.';
       return;
     }
-    this.auth.changerStatutDe(p.email, 'refuse', this.motif.trim());
-    this.message = (p.structure || p.email) + ' est refusé. Le motif lui a été envoyé.';
-    this.aRefuser = '';
-    this.charger();
+    this.auth.refuser(p.id!, this.motif.trim()).subscribe({
+      next: () => {
+        this.message = (p.structure || p.email) + ' est refusé. Le motif lui a été envoyé.';
+        this.aRefuser = '';
+        this.charger();
+      },
+      error: (e) => this.erreurMotif = messageErreur(e)
+    });
   }
 
   // ----- Avis -----
 
-  estMasque(cle: string): boolean {
-    return this.avisMasques.includes(cle);
-  }
-
-  basculerAvis(cle: string): void {
-    if (this.estMasque(cle)) {
-      this.avisMasques = this.avisMasques.filter((m) => m !== cle);
-    } else {
-      this.avisMasques.push(cle);
-    }
-    try {
-      localStorage.setItem('avisMasques', JSON.stringify(this.avisMasques));
-    } catch (e) {
-      console.warn(e);
-    }
-  }
-
-  lireMasques(): string[] {
-    try {
-      const texte = localStorage.getItem('avisMasques');
-      if (texte) {
-        return JSON.parse(texte);
-      }
-    } catch (e) {
-      console.warn(e);
-    }
-    return [];
+  basculerAvis(a: AvisAModerer): void {
+    this.http.patch('/api/admin/avis/' + a.id, { masque: !a.masque }).subscribe(() => {
+      a.masque = !a.masque;
+    });
   }
 
   // ----- Statistiques -----
 
-  paniersSauves(): number {
-    let total = 0;
-    for (let c of this.commerces) {
-      total = total + c.paniersSauves;
-    }
-    return total;
-  }
-
+  // Les dons restent simulés dans le navigateur pour l'instant
   kgDonnes(): string {
     let total = 0;
     for (let d of this.donService.getTous()) {
@@ -156,10 +123,6 @@ export class AdminComponent implements OnInit {
       }
     }
     return String(total).replace('.', ',');
-  }
-
-  nbReservations(): number {
-    return this.reservationService.getToutes().length;
   }
 
   texteStatut(p: Utilisateur): string {

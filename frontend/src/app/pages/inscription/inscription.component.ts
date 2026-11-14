@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
+import { messageErreur } from '../../services/auth.service';
 import { Role, Utilisateur } from '../../models/utilisateur';
 
 @Component({
@@ -81,8 +82,8 @@ export class InscriptionComponent {
     if (this.telephone.replace(/ /g, '').length !== 8) {
       this.erreurs.push('Le numéro de téléphone doit avoir 8 chiffres.');
     }
-    if (this.motDePasse.length < 8) {
-      this.erreurs.push('Le mot de passe doit faire au moins 8 caractères.');
+    if (this.motDePasse.length < 8 || !/[0-9]/.test(this.motDePasse)) {
+      this.erreurs.push('Le mot de passe doit faire au moins 8 caractères, dont un chiffre.');
     }
     if (this.motDePasse !== this.confirmation) {
       this.erreurs.push('Les deux mots de passe ne sont pas identiques.');
@@ -121,11 +122,12 @@ export class InscriptionComponent {
       u.numeroOfficiel = this.numeroOfficiel.trim();
     }
 
-    const erreur = this.auth.inscription(u, this.motDePasse);
-    if (erreur !== '') {
-      this.erreurs.push(erreur);
-      return;
-    }
-    this.router.navigate(['/compte']);
+    this.auth.inscription(u, this.motDePasse).subscribe({
+      next: () => this.router.navigate(['/compte']),
+      error: (e) => {
+        this.erreurs.push(messageErreur(e));
+        window.scrollTo(0, 0);
+      }
+    });
   }
 }

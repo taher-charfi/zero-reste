@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 import { Role } from '../../models/utilisateur';
 
 @Component({
@@ -44,14 +44,17 @@ export class ConnexionComponent {
       this.erreur = 'Remplissez votre e-mail et votre mot de passe.';
       return;
     }
-    this.erreur = this.auth.connexion(this.email, this.motDePasse);
-    if (this.erreur === '') {
-      this.allerApresConnexion();
-    }
+    this.auth.connexion(this.email, this.motDePasse).subscribe({
+      next: () => this.allerApresConnexion(),
+      error: (e) => this.erreur = messageErreur(e)
+    });
   }
 
   connexionDemo(role: Role): void {
-    this.auth.connexionDemo(role);
-    this.allerApresConnexion();
+    this.erreur = '';
+    this.auth.connexionDemo(role).subscribe({
+      next: () => this.allerApresConnexion(),
+      error: (e) => this.erreur = messageErreur(e)
+    });
   }
 }

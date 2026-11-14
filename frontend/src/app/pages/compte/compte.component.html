@@ -29,6 +29,7 @@
       <h2>Votre compte n'a pas pu être validé</h2>
       <p class="motif"><strong>Motif :</strong> {{ u.motifRefus }}</p>
       <p>Corrigez l'information concernée puis renvoyez votre demande. Elle sera vérifiée à nouveau.</p>
+      <p class="aide">Démo : l'administrateur (admin&#64;demo.tn) valide ou refuse les comptes dans son espace.</p>
       <button type="button" class="bouton-principal" (click)="renvoyer()">Corriger et renvoyer</button>
     </div>
   </section>
@@ -124,25 +125,5 @@
     <button type="button" class="bouton-secondaire" (click)="seDeconnecter()">Se déconnecter</button>
   </section>
 
-  <!-- Démo : simuler un compte client bloqué -->
-  <section class="demo" *ngIf="u.role === 'client'">
-    <strong>Démonstration</strong>
-    <p>Simulez la règle « 3 paniers non retirés = compte bloqué 7 jours » :</p>
-    <div class="demo-boutons">
-      <button type="button" (click)="simulerBlocage()">Bloquer le compte</button>
-      <button type="button" (click)="debloquer()">Débloquer</button>
-    </div>
-    <p *ngIf="bloque"><strong>Compte bloqué.</strong> Essayez de réserver un panier ou ouvrez Mes réservations.</p>
-  </section>
 
-  <!-- Démo : simuler la décision de l'admin -->
-  <section class="demo" *ngIf="u.role === 'commercant' || u.role === 'association'">
-    <strong>Démonstration</strong>
-    <p>Simulez la décision de l'administrateur sur ce compte :</p>
-    <div class="demo-boutons">
-      <button type="button" (click)="simulerValidation()">Compte validé</button>
-      <button type="button" (click)="simulerRefus()">Compte refusé</button>
-      <button type="button" (click)="renvoyer()">En attente</button>
-    </div>
-  </section>
 </main>

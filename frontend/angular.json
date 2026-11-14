@@ -55,7 +55,10 @@
               "node_modules/leaflet/dist/leaflet.css",
               "src/styles.css"
             ],
-            "allowedCommonJsDependencies": ["leaflet", "qrcode"],
+            "allowedCommonJsDependencies": [
+              "leaflet",
+              "qrcode"
+            ],
             "scripts": []
           },
           "configurations": {
@@ -92,7 +95,10 @@
               "buildTarget": "frontend:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"
@@ -114,7 +120,10 @@
             "styles": [
               "src/styles.css"
             ],
-            "allowedCommonJsDependencies": ["leaflet", "qrcode"],
+            "allowedCommonJsDependencies": [
+              "leaflet",
+              "qrcode"
+            ],
             "scripts": []
           }
         }

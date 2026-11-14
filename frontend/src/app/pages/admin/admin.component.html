@@ -6,10 +6,10 @@
 
   <div class="stats">
     <div class="stat"><strong>{{ enAttente().length }}</strong><span>demandes à vérifier</span></div>
-    <div class="stat"><strong>{{ commerces.length }}</strong><span>commerces partenaires</span></div>
-    <div class="stat"><strong>{{ paniersSauves() }}</strong><span>paniers sauvés</span></div>
+    <div class="stat"><strong>{{ stats.commerces }}</strong><span>commerces partenaires</span></div>
+    <div class="stat"><strong>{{ stats.paniersSauves }}</strong><span>paniers sauvés</span></div>
     <div class="stat"><strong>{{ kgDonnes() }} kg</strong><span>donnés aux associations</span></div>
-    <div class="stat"><strong>{{ nbReservations() }}</strong><span>réservations (cette démo)</span></div>
+    <div class="stat"><strong>{{ stats.reservations }}</strong><span>réservations</span></div>
   </div>
 
   <p class="message-info" *ngIf="message" role="status">{{ message }}</p>
@@ -93,14 +93,14 @@
   <section *ngIf="onglet === 'avis'" role="tabpanel">
     <p class="astuce">Masquez un avis injurieux ou hors sujet. Il ne sera plus affiché sur la fiche du commerce.</p>
     <ul class="liste-avis">
-      <li *ngFor="let a of avis" [class.masque]="estMasque(a.cle)">
+      <li *ngFor="let a of avis" [class.masque]="a.masque">
         <div>
           <strong>{{ a.commerce }}</strong> · {{ a.auteur }} · {{ a.note }}/5
           <p>« {{ a.texte }} »</p>
         </div>
-        <span class="etiquette rouge" *ngIf="estMasque(a.cle)">Masqué</span>
-        <button type="button" class="bouton-petit" (click)="basculerAvis(a.cle)">
-          {{ estMasque(a.cle) ? 'Réafficher' : 'Masquer' }}
+        <span class="etiquette rouge" *ngIf="a.masque">Masqué</span>
+        <button type="button" class="bouton-petit" (click)="basculerAvis(a)">
+          {{ a.masque ? 'Réafficher' : 'Masquer' }}
         </button>
       </li>
     </ul>

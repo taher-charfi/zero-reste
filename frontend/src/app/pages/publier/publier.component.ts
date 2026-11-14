@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 import { CommercantService } from '../../services/commercant.service';
 
 @Component({
@@ -105,21 +105,22 @@ export class PublierComponent implements OnInit {
     }
 
     this.commercantService.publier({
-      id: 0,
-      email: this.auth.utilisateur!.email,
       titre: this.titre.trim(),
       categorie: this.categorie,
       photo: this.photo,
       ingredients: this.ingredients(),
-      prix: this.prix!,
-      ancien: this.ancien!,
+      prix: this.prix,
+      ancien: this.ancien,
       quantite: this.quantite,
-      restants: this.quantite,
-      creneau: this.debut + ' – ' + this.fin,
-      limite: this.limite,
-      date: new Date().toLocaleDateString('fr-FR'),
-      statut: 'en_ligne'
+      debut: this.debut,
+      fin: this.fin,
+      limite: this.limite
+    }).subscribe({
+      next: () => this.router.navigate(['/commercant']),
+      error: (e) => {
+        this.erreurs = [messageErreur(e)];
+        window.scrollTo(0, 0);
+      }
     });
-    this.router.navigate(['/commercant']);
   }
 }

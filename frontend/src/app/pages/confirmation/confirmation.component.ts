@@ -37,13 +37,14 @@ export class ConfirmationComponent implements OnInit {
     }
 
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    const r = this.reservationService.getUne(id);
+    // Le serveur ne renvoie que les réservations de la personne connectée
+    this.reservationService.getUne(id).subscribe({
+      next: (r) => this.afficher(r),
+      error: () => this.introuvable = true
+    });
+  }
 
-    // On ne montre que les réservations de la personne connectée
-    if (r === null || r.email !== this.auth.utilisateur!.email) {
-      this.introuvable = true;
-      return;
-    }
+  afficher(r: Reservation): void {
     this.reservation = r;
 
     // Le QR code contient le code de retrait : le commerçant le scanne
@@ -93,9 +94,13 @@ export class ConfirmationComponent implements OnInit {
   }
 
   annuler(): void {
-    this.reservationService.annuler(this.reservation!.id);
-    this.reservation!.statut = 'annule';
-    this.confirmerAnnulation = false;
+    this.reservationService.annuler(this.reservation!.id).subscribe({
+      next: (r) => {
+        this.reservation = r;
+        this.confirmerAnnulation = false;
+      },
+      error: (e) => alert(e.error && e.error.erreur ? e.error.erreur : 'Annulation impossible.')
+    });
   }
 
   // Crée un petit fichier .ics que l'agenda du téléphone sait ouvrir
