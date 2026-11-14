@@ -1,17 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-
-// Crédit d'une photo utilisée sur le site
-interface Credit {
-  fichier: string;
-  produit: string;
-  titre: string;
-  auteur: string;
-  licence: string;
-  lien: string;
-}
 
 @Component({
   selector: 'app-a-propos',
@@ -19,7 +8,7 @@ interface Credit {
   templateUrl: './a-propos.component.html',
   styleUrl: './a-propos.component.css'
 })
-export class AProposComponent implements OnInit {
+export class AProposComponent {
   equipe = [
     { nom: 'Taher Charfi', role: 'Développement et design' },
     { nom: 'Jesser Slimi', role: 'Développement et base de données' }
@@ -32,16 +21,6 @@ export class AProposComponent implements OnInit {
   message = '';
   erreurs: string[] = [];
   envoye = false;
-
-  credits: Credit[] = [];
-
-  constructor(private http: HttpClient) {}
-
-  ngOnInit(): void {
-    this.http.get<Credit[]>('donnees/credits.json').subscribe((data) => {
-      this.credits = data;
-    });
-  }
 
   envoyer(): void {
     // Vérification simple des champs

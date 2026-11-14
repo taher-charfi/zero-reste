@@ -631,26 +631,14 @@ Pour la démo, prévoir une variable `HEURE_DEMO` (ou la future horloge de l'adm
 
 ## 10. Seed
 
-`prisma/seed.ts` doit créer :
+`prisma/seed.ts` crée :
 
-1. la **liste commune d'ingrédients**, à partir de tous les `ingredients` des JSON ;
-2. les **12 commerces** de `frontend/public/donnees/commerces.json` (mêmes `id`, `photo`,
+1. les **12 commerces** de `frontend/public/donnees/commerces.json` (mêmes `id`, `photo`,
    coordonnées, avis) ;
-3. les **12 paniers** de `paniers.json`, datés du **jour du seed** (ou recalculés chaque jour en
-   mode démo) ;
-4. les **12 recettes** de `recettes.json` ;
-5. les comptes (mot de passe `demo1234`, haché) :
-   - `client@demo.tn` : Sana Ben Ali, client, avec 3 réservations passées (retiré, non retiré,
-     retiré avec avis) ;
-   - `commercant@demo.tn` : Mourad Trabelsi, lié au commerce **1** (Boulangerie Le Bon Pain),
-     avec 3 réservations `en_cours` du jour (codes `316507`, `904218`, `557031`) ;
-   - `association@demo.tn` : Leila Gharbi, Association Ksar El Khir, avec 2 dons collectés ;
-   - `admin@demo.tn` : administrateur ;
-   - 3 pros `en_attente` : `primeur.ariana@demo.tn`, `patisserie.amel@demo.tn`,
-     `resto.coeur@demo.tn` ;
-6. **4 dons disponibles** du jour (voir `frontend/src/app/services/don.service.ts`,
-   `ajouterDonsDemo`).
+2. les **12 paniers** de `paniers.json` ;
+3. les **12 recettes** de `recettes.json` ;
+4. un seul compte : l'**administrateur**, avec `ADMIN_EMAIL` et `ADMIN_MOT_DE_PASSE` du fichier `.env`
+   (mot de passe haché avec bcrypt).
 
-Les données de démo exactes sont dans les services du front (`ajouterHistoriqueDemo`,
-`ajouterReservationsCommerceDemo`, `ajouterPaniersDemo`, `ajouterDemandesDemo`,
-`ajouterDonsDemo`) : il suffit de les recopier.
+Il n'y a pas de compte de test : les clients, commerçants et associations s'inscrivent sur le site.
+Les dons des associations restent simulés dans le front (`don.service.ts`).

@@ -207,35 +207,6 @@ dd {
   margin: 0;
 }
 
-/* ----- Démo ----- */
-.demo {
-  padding: 16px 20px;
-  border: 1.5px dashed #C6A57A;
-  border-radius: 10px;
-  background: var(--kraft);
-}
-
-.demo p {
-  margin: 4px 0 10px;
-  font-size: 14px;
-}
-
-.demo-boutons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.demo-boutons button {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid var(--encre);
-  border-radius: 6px;
-  background: var(--chaux);
-  font-weight: 700;
-  cursor: pointer;
-}
-
 @media (max-width: 767px) {
   .entete h1 {
     font-size: 32px;

@@ -183,7 +183,7 @@ h1 {
   filter: saturate(1.04) sepia(0.1);
 }
 
-.grande-etiquette {
+.etiquette.grande-etiquette {
   top: 44px;
   right: -14px;
   bottom: auto;
