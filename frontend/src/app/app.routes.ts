@@ -22,6 +22,7 @@ import { NotificationsComponent } from './pages/notifications/notifications.comp
 import { CommercantComponent } from './pages/commercant/commercant.component';
 import { PublierComponent } from './pages/publier/publier.component';
 import { AssociationComponent } from './pages/association/association.component';
+import { AdminComponent } from './pages/admin/admin.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -46,6 +47,7 @@ export const routes: Routes = [
   { path: 'commercant', component: CommercantComponent },
   { path: 'commercant/publier', component: PublierComponent },
   { path: 'association', component: AssociationComponent },
+  { path: 'admin', component: AdminComponent },
   // Toutes les autres adresses : page 404
   { path: '**', component: IntrouvableComponent }
 ];

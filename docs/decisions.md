@@ -15,7 +15,7 @@ Toutes les décisions prises avant le développement : les deux tours du cahier 
 
 | Sujet | Décision |
 |---|---|
-| Frontend | Angular récent (standalone + signals) et Tailwind CSS configuré avec la charte |
+| Frontend | Angular 19 (composants standalone, syntaxe de base : *ngFor, *ngIf, ngModel) et CSS simple avec les couleurs de la charte en variables CSS. Décision du 14/11/2026 : pas de Tailwind ni de signals, pour garder un code de niveau étudiant |
 | Backend | Node.js + Express en TypeScript, API REST |
 | Base | PostgreSQL + Prisma |
 | Connexion | Jeton JWT stocké dans un cookie sécurisé (httpOnly) |

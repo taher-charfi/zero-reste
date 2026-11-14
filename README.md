@@ -20,7 +20,7 @@ Application web contre le gaspillage alimentaire à Tunis.
 
 | Partie | Choix | Pourquoi |
 |---|---|---|
-| Frontend | Angular (composants standalone, signals) + Tailwind CSS | Framework imposé ; Tailwind reprend directement les couleurs et tailles de notre charte |
+| Frontend | Angular 19 (composants standalone) + CSS simple | Framework imposé ; les couleurs de la charte sont des variables CSS dans `src/styles.css` |
 | Backend | Node.js + Express, en TypeScript | Même langage que le frontend, API REST simple |
 | Base de données | PostgreSQL via l'ORM Prisma | Base relationnelle SQL ; schéma lisible et migrations simples |
 | Carte | Leaflet + OpenStreetMap | Gratuit, sans clé ni carte bancaire |
