@@ -214,6 +214,20 @@
   background: var(--kraft);
 }
 
+.photo a {
+  display: block;
+  height: 100%;
+}
+
+.corps h2 a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.corps h2 a:hover {
+  text-decoration: underline;
+}
+
 .photo img {
   width: 100%;
   height: 100%;

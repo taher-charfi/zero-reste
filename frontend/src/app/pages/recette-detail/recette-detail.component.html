@@ -1,0 +1,106 @@
+<main class="page">
+
+  <div class="vide" *ngIf="introuvable">
+    <img src="icones/cutlery.svg" alt="">
+    <h1>Cette recette n'existe pas</h1>
+    <a routerLink="/recettes" class="btn-bleu">Voir toutes les recettes</a>
+  </div>
+
+  <ng-container *ngIf="recette">
+    <nav class="ariane" aria-label="Fil d'Ariane">
+      <a routerLink="/recettes">Recettes</a>
+      <span>›</span>
+      <span>{{ recette.nom }}</span>
+    </nav>
+
+    <!-- ========== EN-TÊTE ========== -->
+    <div class="entete">
+      <div class="photo">
+        <img [src]="'photos/plats/' + recette.photo + '.jpg'" [alt]="recette.nom">
+      </div>
+
+      <div class="entete-texte">
+        <span class="origine">{{ recette.origine }} · {{ recette.type }}</span>
+        <h1>{{ recette.nom }}</h1>
+        <div class="details">
+          <span><img src="icones/clock.svg" alt="" class="icone"> {{ recette.temps }}</span>
+          <span>{{ recette.difficulte }}</span>
+          <span class="badge vert" *ngIf="recette.vegetarien">Végétarien</span>
+          <span class="badge" *ngIf="recette.sansGluten">Sans gluten</span>
+        </div>
+
+        <div class="score-ligne" *ngIf="mesIngredients.length > 0">
+          <span class="score">{{ scoreActuel() }} %</span>
+          <span class="annotation">de la recette avec ce que vous avez</span>
+        </div>
+
+        <button type="button" class="btn-favori" [class.actif]="favori" (click)="basculerFavori()"
+                [attr.aria-pressed]="favori">
+          <img src="icones/heart.svg" alt="" class="icone">
+          {{ favori ? 'Dans mes favoris' : 'Ajouter à mes favoris' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="mise-en-page">
+
+      <!-- ========== INGRÉDIENTS ========== -->
+      <section class="ingredients">
+        <div class="ingredients-haut">
+          <h2>Ingrédients</h2>
+          <div class="personnes">
+            <span id="label-personnes">Pour</span>
+            <div class="selecteur" role="group" aria-labelledby="label-personnes">
+              <button type="button" (click)="moins()" [disabled]="personnes <= 1" aria-label="Une personne de moins">−</button>
+              <span class="nombre" aria-live="polite">{{ personnes }}</span>
+              <button type="button" (click)="plus()" [disabled]="personnes >= 12" aria-label="Une personne de plus">+</button>
+            </div>
+            <span>pers.</span>
+          </div>
+        </div>
+
+        <ul class="liste-ingredients">
+          <li *ngFor="let q of recette.quantites" [class]="etat(q.nom)">
+            <span class="quantite">{{ quantiteAffichee(q) }}</span>
+            <span class="nom">{{ q.nom }}</span>
+            <span class="etat">
+              {{ texteEtat(q.nom) }}
+              <a *ngIf="etat(q.nom) === 'panier' && panierPour(q.nom)"
+                 [routerLink]="['/paniers', panierPour(q.nom)!.id]">voir</a>
+            </span>
+          </li>
+        </ul>
+        <p class="aide">
+          Plus le sel, l'huile et l'eau.
+          <a routerLink="/recettes">Modifier mes ingrédients</a>
+        </p>
+
+        <!-- Paniers qui complètent -->
+        <div class="paniers-utiles" *ngIf="paniersUtiles.length > 0">
+          <h3>Complétez avec un panier ce soir</h3>
+          <a class="panier-utile" *ngFor="let p of paniersUtiles" [routerLink]="['/paniers', p.id]">
+            <img [src]="'photos/paniers/' + p.photo + '.jpg'" alt="">
+            <span class="pu-texte">
+              <strong>{{ p.commerce }}</strong>
+              <span>{{ p.titre }} · {{ formatDistance(p.distance) }} · {{ p.creneau }}</span>
+              <span class="pu-score">{{ scoreActuel() }} % → {{ scoreAvec(p) }} % avec ce panier</span>
+            </span>
+            <span class="pu-prix">{{ formatPrix(p.prix) }}</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========== ÉTAPES ========== -->
+      <section class="etapes">
+        <h2>Préparation</h2>
+        <ol>
+          <li *ngFor="let e of recette.etapes; let i = index">
+            <span class="numero">{{ i + 1 }}</span>
+            <p>{{ e }}</p>
+          </li>
+        </ol>
+        <p class="bon-appetit">Bon appétit !</p>
+      </section>
+    </div>
+  </ng-container>
+</main>
