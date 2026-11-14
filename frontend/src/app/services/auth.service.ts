@@ -10,14 +10,6 @@ import { Utilisateur, Role, Statut } from '../models/utilisateur';
 export class AuthService {
   utilisateur: Utilisateur | null = null;
 
-  // E-mails des comptes de démonstration (mot de passe : demo1234)
-  emailsDemo = {
-    client: 'client@demo.tn',
-    commercant: 'commercant@demo.tn',
-    association: 'association@demo.tn',
-    admin: 'admin@demo.tn'
-  };
-
   constructor(private http: HttpClient) {
     const texte = this.lire();
     if (texte) {
@@ -48,10 +40,6 @@ export class AuthService {
   connexion(email: string, motDePasse: string): Observable<Utilisateur> {
     return this.http.post<Utilisateur>('/api/auth/connexion', { email: email, motDePasse: motDePasse })
       .pipe(tap((u) => this.garder(u)));
-  }
-
-  connexionDemo(role: Role): Observable<Utilisateur> {
-    return this.connexion(this.emailsDemo[role], 'demo1234');
   }
 
   inscription(u: Utilisateur, motDePasse: string): Observable<Utilisateur> {

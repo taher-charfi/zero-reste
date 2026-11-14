@@ -8,7 +8,8 @@
     "start": "tsx src/index.ts",
     "db:push": "prisma db push",
     "seed": "tsx prisma/seed.ts",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test": "tsx --test tests/api.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

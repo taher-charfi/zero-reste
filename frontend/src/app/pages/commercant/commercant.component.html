@@ -28,7 +28,6 @@
         </div>
       </form>
       <p *ngIf="messageCode" [class]="codeOk ? 'retour ok' : 'retour erreur'" role="status">{{ messageCode }}</p>
-      <p class="astuce" *ngIf="aRetirer().length > 0">Démo : essayez le code {{ aRetirer()[0].code }}.</p>
     </section>
 
     <!-- ========== À RETIRER ========== -->

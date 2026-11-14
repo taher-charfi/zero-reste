@@ -195,28 +195,6 @@ textarea {
   color: #3F3A32;
 }
 
-/* ========== CRÉDITS ========== */
-.credits {
-  margin-top: 56px;
-  padding-top: 28px;
-  border-top: 1px solid var(--gris-bord);
-}
-
-.credits ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  columns: 2;
-  column-gap: 40px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.credits li {
-  margin-bottom: 8px;
-  break-inside: avoid;
-}
-
 @media (max-width: 1023px) {
   .mise-en-page {
     grid-template-columns: 1fr;
@@ -235,9 +213,5 @@ textarea {
 
   .contact {
     padding: 20px;
-  }
-
-  .credits ul {
-    columns: 1;
   }
 }

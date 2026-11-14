@@ -74,20 +74,4 @@
     </section>
   </div>
 
-  <!-- ========== CRÉDITS PHOTOS ========== -->
-  <section class="credits" id="credits">
-    <h2>Crédits photos</h2>
-    <p class="petit">
-      Toutes les photos viennent de Wikimedia Commons, sous licence libre. Elles ont été recadrées
-      et légèrement réchauffées pour le site.
-    </p>
-    <ul>
-      <li *ngFor="let c of credits">
-        <strong>{{ c.produit }}</strong> :
-        <a [href]="c.lien" target="_blank" rel="noopener">« {{ c.titre }} »</a>
-        par {{ c.auteur }}, {{ c.licence }}
-      </li>
-    </ul>
-    <p class="petit">Icônes : Doodle Icons (CC0). Fond de carte : © contributeurs d'OpenStreetMap.</p>
-  </section>
 </main>

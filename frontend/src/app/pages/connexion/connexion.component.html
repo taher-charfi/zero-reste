@@ -23,17 +23,5 @@
     </form>
   </div>
 
-  <!-- Boutons de démonstration -->
-  <section class="demo">
-    <h2>Pour la démonstration</h2>
-    <p>Entrez directement avec un compte de test (mot de passe : <code>demo1234</code>).</p>
-    <div class="demo-grille">
-      <button type="button" *ngFor="let d of demos" [class]="'demo-bouton ' + d.classe" (click)="connexionDemo(d.role)">
-        <strong>{{ d.nom }}</strong>
-        <span>{{ d.texte }}</span>
-      </button>
-    </div>
-  </section>
-
   <p class="lien-bas">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
 </main>
