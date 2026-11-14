@@ -125,7 +125,7 @@
         <h2>Recettes du moment</h2>
         <p>Avec ce que les commerces proposent ce soir</p>
       </div>
-      <a href="#recettes" class="lien-fleche bleu">
+      <a routerLink="/recettes" class="lien-fleche bleu">
         Toutes les recettes <img src="icones/arrow-right.svg" alt="" class="icone">
       </a>
     </div>
@@ -136,7 +136,7 @@
           <img [src]="'photos/plats/' + r.photo + '.jpg'" [alt]="r.nom" loading="lazy">
         </div>
         <div class="infos">
-          <h3>{{ r.nom }}</h3>
+          <h3><a routerLink="/recettes">{{ r.nom }}</a></h3>
           <div class="details">
             <span><img src="icones/clock.svg" alt="" class="icone"> {{ r.temps }}</span>
             <span>{{ r.difficulte }}</span>

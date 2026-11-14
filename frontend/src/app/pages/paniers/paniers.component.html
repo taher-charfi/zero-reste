@@ -23,7 +23,7 @@
         <!-- Quartier -->
         <div class="champ">
           <label for="quartier">Quartier</label>
-          <select id="quartier" [(ngModel)]="quartier" (change)="appliquerFiltres()">
+          <select id="quartier" [(ngModel)]="quartier" (ngModelChange)="appliquerFiltres()">
             <option value="">Tous les quartiers</option>
             <option *ngFor="let q of quartiers" [value]="q">{{ q }}</option>
           </select>
@@ -62,7 +62,7 @@
             <span class="valeur">Jusqu'à {{ formatPrix(prixMax) }}</span>
           </div>
           <input id="prix" type="range" min="3" max="10" step="0.5"
-                 [(ngModel)]="prixMax" (input)="appliquerFiltres()">
+                 [(ngModel)]="prixMax" (ngModelChange)="appliquerFiltres()">
         </div>
 
         <!-- Distance -->
@@ -73,7 +73,7 @@
             <span class="valeur" *ngIf="distMax >= 20">20 km et plus</span>
           </div>
           <input id="distance" type="range" min="1" max="20" step="1"
-                 [(ngModel)]="distMax" (input)="appliquerFiltres()">
+                 [(ngModel)]="distMax" (ngModelChange)="appliquerFiltres()">
         </div>
 
         <!-- Ingrédient -->
@@ -81,7 +81,7 @@
           <label for="ingredient">Contient un ingrédient</label>
           <input id="ingredient" type="text" list="liste-ingredients" autocomplete="off"
                  placeholder="Ex. tomates, dattes, pain"
-                 [(ngModel)]="ingredient" (input)="appliquerFiltres()">
+                 [(ngModel)]="ingredient" (ngModelChange)="appliquerFiltres()">
           <datalist id="liste-ingredients">
             <option *ngFor="let i of ingredientsConnus" [value]="i"></option>
           </datalist>
@@ -114,7 +114,7 @@
 
         <div class="barre-droite">
           <label for="tri">Trier</label>
-          <select id="tri" [(ngModel)]="tri" (change)="appliquerFiltres()">
+          <select id="tri" [(ngModel)]="tri" (ngModelChange)="appliquerFiltres()">
             <option value="proches">Les plus proches</option>
             <option value="prix">Prix le plus bas</option>
             <option value="heure">Retrait le plus tôt</option>

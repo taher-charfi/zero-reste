@@ -58,7 +58,13 @@ export class AccueilComponent implements OnInit {
     });
 
     this.recetteService.getRecettes().subscribe((data) => {
-      this.recettes = data;
+      // On montre seulement les recettes mises en avant (avec une phrase)
+      this.recettes = [];
+      for (let r of data) {
+        if (r.enPanier !== '') {
+          this.recettes.push(r);
+        }
+      }
     });
   }
 

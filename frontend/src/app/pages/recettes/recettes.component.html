@@ -1,0 +1,140 @@
+<main class="page">
+  <div class="titre">
+    <h1>Qu'est-ce qu'on <span class="souligne">cuisine</span> ce soir ?</h1>
+    <p>Cochez ce que vous avez chez vous. On vous montre les recettes possibles, et les paniers qui complètent ce qui manque.</p>
+  </div>
+
+  <div class="mise-en-page">
+
+    <!-- ========== MON PLACARD ========== -->
+    <aside class="placard" aria-label="Mes ingrédients">
+      <div class="placard-haut">
+        <h2>Dans mon placard</h2>
+        <button type="button" class="lien" *ngIf="mesIngredients.length > 0" (click)="toutDecocher()">
+          Tout décocher
+        </button>
+      </div>
+      <p class="note-main" *ngIf="mesIngredients.length > 0">
+        {{ mesIngredients.length }} ingrédient{{ mesIngredients.length > 1 ? 's' : '' }} coché{{ mesIngredients.length > 1 ? 's' : '' }}
+      </p>
+
+      <fieldset class="categorie" *ngFor="let cat of categories">
+        <legend>{{ cat.nom }}</legend>
+        <div class="cases">
+          <label class="case" *ngFor="let ing of cat.ingredients" [class.cochee]="estCoche(ing)">
+            <input type="checkbox" [checked]="estCoche(ing)" (change)="basculer(ing)">
+            {{ ing }}
+          </label>
+        </div>
+      </fieldset>
+      <p class="aide">L'eau, le sel et l'huile ne comptent pas : on suppose que vous en avez.</p>
+    </aside>
+
+    <!-- ========== RÉSULTATS ========== -->
+    <section class="resultats">
+      <!-- Filtres -->
+      <div class="filtres">
+        <select [(ngModel)]="tempsMax" (ngModelChange)="calculer()" aria-label="Temps de préparation">
+          <option [ngValue]="0">Tous les temps</option>
+          <option [ngValue]="20">20 min ou moins</option>
+          <option [ngValue]="45">45 min ou moins</option>
+        </select>
+        <select [(ngModel)]="difficulte" (ngModelChange)="calculer()" aria-label="Difficulté">
+          <option value="">Toutes difficultés</option>
+          <option value="Facile">Facile</option>
+          <option value="Moyen">Moyen</option>
+        </select>
+        <select [(ngModel)]="typePlat" (ngModelChange)="calculer()" aria-label="Type de plat">
+          <option value="">Entrée, plat, dessert</option>
+          <option value="Entrée">Entrée</option>
+          <option value="Plat">Plat</option>
+          <option value="Dessert">Dessert</option>
+        </select>
+        <select [(ngModel)]="origine" (ngModelChange)="calculer()" aria-label="Origine">
+          <option value="">Toutes origines</option>
+          <option *ngFor="let o of origines" [value]="o">{{ o }}</option>
+        </select>
+        <label class="puce" [class.active]="vegetarien">
+          <input type="checkbox" [(ngModel)]="vegetarien" (ngModelChange)="calculer()"> Végétarien
+        </label>
+        <label class="puce" [class.active]="sansGluten">
+          <input type="checkbox" [(ngModel)]="sansGluten" (ngModelChange)="calculer()"> Sans gluten
+        </label>
+      </div>
+
+      <p class="compte" role="status">
+        {{ texteCompte() }}
+        <span *ngIf="mesIngredients.length > 0">avec vos ingrédients</span>
+      </p>
+
+      <!-- Message de départ -->
+      <p class="astuce" *ngIf="mesIngredients.length === 0">
+        Commencez par cocher deux ou trois ingrédients : le score apparaît sur chaque recette.
+      </p>
+
+      <!-- Liste des recettes -->
+      <article class="recette" *ngFor="let res of resultats">
+        <div class="photo">
+          <img [src]="'photos/plats/' + res.recette.photo + '.jpg'" [alt]="res.recette.nom" loading="lazy">
+        </div>
+
+        <div class="corps">
+          <div class="corps-haut">
+            <div>
+              <h2>{{ res.recette.nom }}</h2>
+              <div class="details">
+                <span><img src="icones/clock.svg" alt="" class="icone"> {{ res.recette.temps }}</span>
+                <span>{{ res.recette.difficulte }}</span>
+                <span>{{ res.recette.type }}</span>
+                <span class="badge">{{ res.recette.origine }}</span>
+                <span class="badge vert" *ngIf="res.recette.vegetarien">Végétarien</span>
+              </div>
+            </div>
+            <!-- Score entouré comme au stylo -->
+            <div class="score" *ngIf="mesIngredients.length > 0"
+                 [attr.aria-label]="'Vous avez ' + res.score + ' % des ingrédients'">
+              {{ res.score }} %
+            </div>
+          </div>
+
+          <p class="manque" *ngIf="mesIngredients.length > 0 && res.manquants.length > 0">
+            <span class="annotation">il vous manque :</span>
+            <span class="ingredient" *ngFor="let ing of res.manquants" [class.ailleurs]="!estDansUnPanier(ing)">
+              {{ ing }}<small *ngIf="!estDansUnPanier(ing)"> (à acheter ailleurs)</small>
+            </span>
+          </p>
+          <p class="manque" *ngIf="mesIngredients.length > 0 && res.manquants.length === 0">
+            <span class="annotation">vous avez tout !</span>
+          </p>
+          <p class="manque" *ngIf="mesIngredients.length === 0">
+            <span class="ingredient" *ngFor="let ing of res.recette.ingredients">{{ ing }}</span>
+          </p>
+
+          <!-- Paniers qui complètent la recette -->
+          <div class="paniers-utiles" *ngIf="res.paniersUtiles.length > 0">
+            <span class="titre-utiles">Complétez avec un panier ce soir</span>
+            <a class="panier-utile" *ngFor="let u of res.paniersUtiles" [routerLink]="['/paniers', u.panier.id]">
+              <img [src]="'photos/paniers/' + u.panier.photo + '.jpg'" alt="">
+              <span class="pu-texte">
+                <strong>{{ u.panier.commerce }}</strong>
+                <span>{{ u.panier.titre }} · {{ formatDistance(u.panier.distance) }}</span>
+              </span>
+              <span class="pu-droite">
+                <span class="pu-prix">{{ formatPrix(u.panier.prix) }}</span>
+                <span class="pu-score" *ngIf="mesIngredients.length > 0">{{ res.score }} % → {{ u.scoreAvec }} %</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Aucun résultat -->
+      <div class="vide" *ngIf="resultats.length === 0">
+        <img src="icones/cutlery.svg" alt="">
+        <h2>Aucune recette pour l'instant</h2>
+        <p>Essayez d'enlever un filtre, ou de cocher d'autres ingrédients.</p>
+        <button type="button" class="btn-bleu" (click)="toutEffacer()">Enlever les filtres</button>
+      </div>
+    </section>
+  </div>
+</main>

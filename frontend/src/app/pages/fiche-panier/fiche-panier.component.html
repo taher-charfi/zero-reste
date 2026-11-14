@@ -48,7 +48,7 @@
         <section class="bloc cuisiner" *ngIf="recettes.length > 0">
           <h2>Que cuisiner avec ce panier ?</h2>
           <div class="recettes">
-            <a href="#" class="recette" *ngFor="let r of recettes">
+            <a routerLink="/recettes" class="recette" *ngFor="let r of recettes">
               <img [src]="'photos/plats/' + r.photo + '.jpg'" [alt]="r.nom">
               <span class="recette-texte">
                 <strong>{{ r.nom }}</strong>
