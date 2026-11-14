@@ -1,0 +1,97 @@
+<main class="page-espace">
+  <div>
+    <span class="badge">Espace association</span>
+    <h1>{{ nomAssociation }}</h1>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>{{ disponibles.length }}</strong><span>dons disponibles ce soir</span></div>
+    <div class="stat"><strong>{{ aCollecter.length }}</strong><span>collectes à faire</span></div>
+    <div class="stat"><strong>{{ texte(kgCollectes()) }} kg</strong><span>collectés au total</span></div>
+    <div class="stat"><strong>≈ {{ repas() }}</strong><span>repas distribués</span></div>
+  </div>
+
+  <p class="message-info" *ngIf="message" role="status">{{ message }}</p>
+
+  <div class="onglets" role="tablist">
+    <button type="button" role="tab" [attr.aria-selected]="onglet === 'disponibles'" (click)="onglet = 'disponibles'">
+      Dons disponibles ({{ disponibles.length }})
+    </button>
+    <button type="button" role="tab" [attr.aria-selected]="onglet === 'collectes'" (click)="onglet = 'collectes'">
+      Mes collectes ({{ aCollecter.length }})
+    </button>
+  </div>
+
+  <!-- ========== DONS DISPONIBLES ========== -->
+  <section *ngIf="onglet === 'disponibles'" role="tabpanel">
+    <div class="filtre" *ngIf="quartiers.length > 1">
+      <label for="quartier">Quartier</label>
+      <select id="quartier" [(ngModel)]="quartier">
+        <option value="">Tous les quartiers</option>
+        <option *ngFor="let q of quartiers" [value]="q">{{ q }}</option>
+      </select>
+    </div>
+
+    <p class="vide" *ngIf="donsFiltres().length === 0">
+      Aucun don disponible pour le moment. Les commerçants proposent leurs invendus après l'heure limite de réservation.
+    </p>
+
+    <div class="dons">
+      <article class="don" *ngFor="let d of donsFiltres()">
+        <div class="don-haut">
+          <strong>{{ d.commerce }}</strong>
+          <span class="poids">{{ texte(d.kg) }} kg</span>
+        </div>
+        <p class="contenu">{{ d.nbPaniers }} panier(s) · {{ d.description }}</p>
+        <ul class="details">
+          <li><img src="icones/location-pin.svg" alt="" class="icone"> {{ d.adresse }}</li>
+          <li><img src="icones/clock.svg" alt="" class="icone"> Collecte {{ d.collecte }}</li>
+        </ul>
+        <button type="button" class="bouton-reserver" (click)="reserver(d)">Réserver la collecte</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== MES COLLECTES ========== -->
+  <section *ngIf="onglet === 'collectes'" role="tabpanel">
+    <h2>À collecter</h2>
+    <p class="vide" *ngIf="aCollecter.length === 0">Aucune collecte prévue.</p>
+    <div class="dons">
+      <article class="don reserve" *ngFor="let d of aCollecter">
+        <div class="don-haut">
+          <strong>{{ d.commerce }}</strong>
+          <span class="poids">{{ texte(d.kg) }} kg</span>
+        </div>
+        <p class="contenu">{{ d.nbPaniers }} panier(s) · {{ d.description }}</p>
+        <ul class="details">
+          <li><img src="icones/location-pin.svg" alt="" class="icone"> {{ d.adresse }}</li>
+          <li><img src="icones/clock.svg" alt="" class="icone"> Collecte {{ d.collecte }}</li>
+        </ul>
+        <div class="code">
+          <span>Code à donner au commerçant</span>
+          <strong>{{ d.code }}</strong>
+        </div>
+        <button type="button" class="bouton-petit" (click)="liberer(d)">Je ne peux plus venir</button>
+      </article>
+    </div>
+
+    <h2 class="titre-historique">Historique</h2>
+    <p class="vide" *ngIf="collectes.length === 0">Aucune collecte terminée.</p>
+    <div class="defile" *ngIf="collectes.length > 0">
+      <table class="tableau">
+        <thead>
+          <tr><th>Date</th><th>Commerce</th><th>Contenu</th><th>Poids</th><th>Statut</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of collectes">
+            <td>{{ d.date }}</td>
+            <td>{{ d.commerce }}</td>
+            <td>{{ d.description }}</td>
+            <td>{{ texte(d.kg) }} kg</td>
+            <td><span class="etiquette vert">Collecté</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
