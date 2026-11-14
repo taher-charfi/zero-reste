@@ -1,0 +1,89 @@
+<main class="page-compte large">
+  <p class="etapes-texte">Étape {{ etape }} sur 2</p>
+
+  <!-- ========== ÉTAPE 1 : choix du rôle ========== -->
+  <ng-container *ngIf="etape === 1">
+    <h1>Vous êtes…</h1>
+    <p class="sous-titre">Choisissez votre profil. Vous ne pourrez pas le changer ensuite.</p>
+
+    <div class="roles" role="radiogroup" aria-label="Type de compte">
+      <label *ngFor="let r of roles" [class]="'role ' + r.classe" [class.choisi]="role === r.role">
+        <input type="radio" name="role" [value]="r.role" [checked]="role === r.role" (change)="choisirRole(r.role)">
+        <img [src]="'icones/' + r.icone + '.svg'" alt="">
+        <span>
+          <strong>{{ r.nom }}</strong>
+          <span>{{ r.texte }}</span>
+        </span>
+      </label>
+    </div>
+
+    <button type="button" class="bouton-principal pleine-largeur" (click)="continuer()">Continuer</button>
+    <p class="lien-bas">Déjà un compte ? <a routerLink="/connexion">Se connecter</a></p>
+  </ng-container>
+
+  <!-- ========== ÉTAPE 2 : formulaire ========== -->
+  <ng-container *ngIf="etape === 2">
+    <h1>Votre compte {{ nomDuRole().toLowerCase() }}</h1>
+    <p class="sous-titre" *ngIf="estPro()">
+      Votre compte sera vérifié par notre équipe avant de pouvoir {{ role === 'commercant' ? 'publier des paniers' : 'collecter des dons' }}.
+    </p>
+
+    <div class="carte-form">
+      <div class="message-erreur" *ngIf="erreurs.length > 0" role="alert">
+        Vérifiez le formulaire :
+        <ul>
+          <li *ngFor="let e of erreurs">{{ e }}</li>
+        </ul>
+      </div>
+
+      <form (ngSubmit)="creerCompte()" novalidate>
+        <div class="deux">
+          <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" autocomplete="given-name" [(ngModel)]="prenom">
+          </div>
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="family-name" [(ngModel)]="nom">
+          </div>
+        </div>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email">
+
+        <label for="tel">Téléphone</label>
+        <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="22 123 456" [(ngModel)]="telephone">
+
+        <!-- Champs en plus pour les professionnels -->
+        <fieldset class="pro" *ngIf="estPro()">
+          <legend>{{ role === 'commercant' ? 'Votre commerce' : 'Votre association' }}</legend>
+
+          <label for="structure">{{ role === 'commercant' ? 'Nom du commerce' : 'Nom de l\'association' }}</label>
+          <input id="structure" name="structure" [(ngModel)]="structure">
+
+          <label for="adresse">Adresse</label>
+          <input id="adresse" name="adresse" autocomplete="street-address" [(ngModel)]="adresse">
+
+          <label for="numero">{{ role === 'commercant' ? 'Numéro du registre de commerce' : 'Numéro d\'enregistrement de l\'association' }}</label>
+          <input id="numero" name="numero" [(ngModel)]="numeroOfficiel">
+          <span class="aide-champ">Il sert uniquement à vérifier votre compte.</span>
+        </fieldset>
+
+        <label for="mdp">Mot de passe</label>
+        <input id="mdp" name="mdp" type="password" autocomplete="new-password" [(ngModel)]="motDePasse">
+        <span class="aide-champ">8 caractères minimum.</span>
+
+        <label for="mdp2">Confirmez le mot de passe</label>
+        <input id="mdp2" name="mdp2" type="password" autocomplete="new-password" [(ngModel)]="confirmation">
+
+        <label class="case">
+          <input type="checkbox" name="accepte" [(ngModel)]="accepte">
+          J'accepte les conditions d'utilisation de Zéro Reste.
+        </label>
+
+        <button type="submit" class="bouton-principal">Créer mon compte</button>
+        <button type="button" class="retour" (click)="retour()">← Changer de profil</button>
+      </form>
+    </div>
+  </ng-container>
+</main>

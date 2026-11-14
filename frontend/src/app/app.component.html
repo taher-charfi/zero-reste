@@ -13,8 +13,13 @@
     </nav>
 
     <div class="boutons-compte">
-      <a href="#" class="btn-contour">Se connecter</a>
-      <a href="#" class="btn-plein">Créer un compte</a>
+      <ng-container *ngIf="!auth.estConnecte()">
+        <a routerLink="/connexion" class="btn-contour">Se connecter</a>
+        <a routerLink="/inscription" class="btn-plein">Créer un compte</a>
+      </ng-container>
+      <a *ngIf="auth.estConnecte()" routerLink="/compte" class="btn-contour">
+        <img src="icones/user.svg" alt="" class="icone"> {{ auth.utilisateur?.prenom }}
+      </a>
     </div>
   </div>
 </header>
@@ -58,5 +63,5 @@
   <a routerLink="/paniers" routerLinkActive="actif"><img src="icones/basket.svg" alt="">Paniers</a>
   <a routerLink="/recettes" routerLinkActive="actif"><img src="icones/cutlery.svg" alt="">Recettes</a>
   <a routerLink="/impact" routerLinkActive="actif"><img src="icones/trend-up.svg" alt="">Impact</a>
-  <a href="#"><img src="icones/user.svg" alt="">Compte</a>
+  <a [routerLink]="auth.estConnecte() ? '/compte' : '/connexion'" routerLinkActive="actif"><img src="icones/user.svg" alt="">Compte</a>
 </nav>

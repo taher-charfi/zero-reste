@@ -1,0 +1,157 @@
+.page-compte.large {
+  max-width: 620px;
+}
+
+.etapes-texte {
+  margin: 0 0 6px;
+  font: 700 18px Kalam, cursive;
+  color: var(--croute);
+}
+
+/* ----- Étape 1 : les 3 profils ----- */
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1.5px solid var(--gris-bord);
+  border-left: 6px solid;
+  border-radius: 8px;
+  background: var(--blanc);
+  cursor: pointer;
+}
+
+.role:hover {
+  border-color: #8A8278;
+}
+
+.role.choisi {
+  border-color: var(--encre);
+  box-shadow: 4px 4px 0 var(--encre);
+}
+
+/* Le bord gauche garde la couleur de l'univers même quand la carte est choisie */
+.role.olivier {
+  border-left-color: var(--olivier);
+}
+
+.role.croute {
+  border-left-color: var(--croute);
+}
+
+.role.miel {
+  border-left-color: var(--miel);
+}
+
+.role input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--encre);
+}
+
+.role img {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.role > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.role strong {
+  font: 700 20px Besley, Georgia, serif;
+}
+
+.role span span {
+  font-size: 14px;
+  color: #3F3A32;
+}
+
+.pleine-largeur {
+  width: 100%;
+}
+
+/* ----- Étape 2 ----- */
+.message-erreur ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-weight: 400;
+}
+
+.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+}
+
+.champ label {
+  margin-top: 0 !important;
+}
+
+.pro {
+  margin: 22px 0 0;
+  padding: 4px 16px 16px;
+  border: 1.5px solid var(--kraft);
+  border-radius: 8px;
+  background: #FCF7EE;
+  display: flex;
+  flex-direction: column;
+}
+
+.pro legend {
+  padding: 0 6px;
+  font: 700 17px Besley, Georgia, serif;
+}
+
+.case {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px !important;
+  font-weight: 400 !important;
+  cursor: pointer;
+}
+
+.case input {
+  width: 20px;
+  min-height: 20px !important;
+  height: 20px;
+  accent-color: var(--olivier);
+}
+
+.retour {
+  margin-top: 12px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gris-texte);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .deux {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .champ label {
+    margin-top: 16px !important;
+  }
+}

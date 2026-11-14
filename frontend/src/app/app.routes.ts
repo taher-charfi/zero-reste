@@ -8,6 +8,10 @@ import { FicheCommerceComponent } from './pages/fiche-commerce/fiche-commerce.co
 import { ImpactComponent } from './pages/impact/impact.component';
 import { AProposComponent } from './pages/a-propos/a-propos.component';
 import { IntrouvableComponent } from './pages/introuvable/introuvable.component';
+import { ConnexionComponent } from './pages/connexion/connexion.component';
+import { InscriptionComponent } from './pages/inscription/inscription.component';
+import { MotDePasseComponent } from './pages/mot-de-passe/mot-de-passe.component';
+import { CompteComponent } from './pages/compte/compte.component';
 
 export const routes: Routes = [
   { path: '', component: AccueilComponent },
@@ -18,6 +22,10 @@ export const routes: Routes = [
   { path: 'commerces/:id', component: FicheCommerceComponent },
   { path: 'impact', component: ImpactComponent },
   { path: 'a-propos', component: AProposComponent },
+  { path: 'connexion', component: ConnexionComponent },
+  { path: 'inscription', component: InscriptionComponent },
+  { path: 'mot-de-passe-oublie', component: MotDePasseComponent },
+  { path: 'compte', component: CompteComponent },
   // Toutes les autres adresses : page 404
   { path: '**', component: IntrouvableComponent }
 ];

@@ -1,0 +1,78 @@
+<main class="page" *ngIf="auth.utilisateur as u">
+  <div class="entete">
+    <span [class]="'badge-role ' + classeRole()">{{ auth.nomDuRole(u.role) }}</span>
+    <h1>Bonjour {{ u.prenom }}</h1>
+    <p *ngIf="u.structure">{{ u.structure }}</p>
+  </div>
+
+  <!-- ========== COMPTE EN ATTENTE ========== -->
+  <section class="etat attente" *ngIf="u.statut === 'en_attente'">
+    <img src="icones/clock.svg" alt="">
+    <div>
+      <h2>Votre compte est en cours de vérification</h2>
+      <p>
+        Notre équipe vérifie votre numéro officiel ({{ u.numeroOfficiel }}). Cela prend en général moins de 48 heures.
+        Vous recevrez un e-mail dès que c'est fait.
+      </p>
+      <ol class="suivi">
+        <li class="fait">Compte créé</li>
+        <li class="encours">Vérification par l'équipe</li>
+        <li>{{ u.role === 'commercant' ? 'Premier panier publié' : 'Premiers dons collectés' }}</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== COMPTE REFUSÉ ========== -->
+  <section class="etat refuse" *ngIf="u.statut === 'refuse'">
+    <img src="icones/cross.svg" alt="">
+    <div>
+      <h2>Votre compte n'a pas pu être validé</h2>
+      <p class="motif"><strong>Motif :</strong> {{ u.motifRefus }}</p>
+      <p>Corrigez l'information concernée puis renvoyez votre demande. Elle sera vérifiée à nouveau.</p>
+      <button type="button" class="bouton-principal" (click)="renvoyer()">Corriger et renvoyer</button>
+    </div>
+  </section>
+
+  <!-- ========== COMPTE ACTIF ========== -->
+  <section class="actif" *ngIf="u.statut === 'actif'">
+    <div class="raccourcis" *ngIf="u.role === 'client'">
+      <a routerLink="/paniers" class="raccourci">
+        <img src="icones/basket.svg" alt="">
+        <strong>Trouver un panier</strong>
+        <span>Les paniers de ce soir autour de vous</span>
+      </a>
+      <a routerLink="/recettes" class="raccourci">
+        <img src="icones/cutlery.svg" alt="">
+        <strong>Que cuisiner ?</strong>
+        <span>Des recettes avec ce que vous avez</span>
+      </a>
+    </div>
+    <p class="message-info">
+      Votre espace {{ auth.nomDuRole(u.role).toLowerCase() }}
+      ({{ u.role === 'client' ? 'réservations, impact, favoris' : 'tableau de bord' }}) arrive dans la prochaine étape du projet.
+    </p>
+  </section>
+
+  <!-- Mes informations -->
+  <section class="infos">
+    <h2>Mes informations</h2>
+    <dl>
+      <div><dt>Nom</dt><dd>{{ u.prenom }} {{ u.nom }}</dd></div>
+      <div><dt>E-mail</dt><dd>{{ u.email }}</dd></div>
+      <div *ngIf="u.telephone"><dt>Téléphone</dt><dd>{{ u.telephone }}</dd></div>
+      <div *ngIf="u.adresse"><dt>Adresse</dt><dd>{{ u.adresse }}</dd></div>
+    </dl>
+    <button type="button" class="bouton-secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+  </section>
+
+  <!-- Démo : simuler la décision de l'admin -->
+  <section class="demo" *ngIf="u.role === 'commercant' || u.role === 'association'">
+    <strong>Démonstration</strong>
+    <p>Simulez la décision de l'administrateur sur ce compte :</p>
+    <div class="demo-boutons">
+      <button type="button" (click)="simulerValidation()">Compte validé</button>
+      <button type="button" (click)="simulerRefus()">Compte refusé</button>
+      <button type="button" (click)="renvoyer()">En attente</button>
+    </div>
+  </section>
+</main>

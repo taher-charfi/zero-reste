@@ -1,0 +1,39 @@
+<main class="page-compte">
+  <h1>Bon retour parmi nous</h1>
+  <p class="sous-titre">Connectez-vous pour réserver et retrouver vos codes de retrait.</p>
+
+  <div class="carte-form">
+    <p class="message-erreur" *ngIf="erreur" role="alert">{{ erreur }}</p>
+
+    <form (ngSubmit)="seConnecter()" novalidate>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email">
+
+      <label for="mdp">Mot de passe</label>
+      <div class="mdp">
+        <input id="mdp" name="mdp" [type]="afficherMotDePasse ? 'text' : 'password'"
+               autocomplete="current-password" [(ngModel)]="motDePasse">
+        <button type="button" class="voir" (click)="afficherMotDePasse = !afficherMotDePasse">
+          {{ afficherMotDePasse ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+      <a routerLink="/mot-de-passe-oublie" class="oubli">Mot de passe oublié ?</a>
+
+      <button type="submit" class="bouton-principal">Se connecter</button>
+    </form>
+  </div>
+
+  <!-- Boutons de démonstration -->
+  <section class="demo">
+    <h2>Pour la démonstration</h2>
+    <p>Entrez directement avec un compte de test (mot de passe : <code>demo1234</code>).</p>
+    <div class="demo-grille">
+      <button type="button" *ngFor="let d of demos" [class]="'demo-bouton ' + d.classe" (click)="connexionDemo(d.role)">
+        <strong>{{ d.nom }}</strong>
+        <span>{{ d.texte }}</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="lien-bas">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
+</main>
