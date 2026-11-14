@@ -9,6 +9,74 @@ Application web contre le gaspillage alimentaire à Tunis.
 
 > Projet universitaire (Projet Web, INDP2D, 2025/2026). Les données sont fictives et aucun paiement réel n'est effectué.
 
+## Instructions pour l'évaluation
+
+Étapes pour lancer et tester le site sur votre ordinateur.
+
+### Étape 1 : installer les outils
+
+- [Node.js](https://nodejs.org) version **20 ou plus** (npm est inclus).
+- Un navigateur récent (Chrome, Firefox ou Edge).
+
+### Étape 2 : préparer la base de données
+
+Le fichier `backend/.env` (accès à la base) n'est **pas** dans le dossier, pour des raisons de sécurité.
+Deux possibilités :
+
+- **A. Avec notre base (le plus simple)** : copiez le fichier `.env` que nous vous avons envoyé
+  dans le dossier `backend/`. La base est déjà remplie : passez directement à l'étape 3.
+- **B. Avec votre propre base** : créez un projet gratuit sur [neon.tech](https://neon.tech), copiez la
+  « connection string », puis :
+
+  ```bash
+  cd backend
+  cp .env.example .env      # ouvrir .env et remplir DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_MOT_DE_PASSE
+  npm install
+  npx prisma db push        # crée les tables
+  npm run seed              # ajoute les commerces, paniers, recettes et le compte administrateur
+  ```
+
+### Étape 3 : lancer le backend (terminal 1)
+
+```bash
+cd backend
+npm install
+npm start                 # l'API tourne sur http://localhost:3000/api
+```
+
+### Étape 4 : lancer le frontend (terminal 2)
+
+```bash
+cd frontend
+npm install
+npm start                 # le site s'ouvre sur http://localhost:4200
+```
+
+Les deux terminaux doivent rester ouverts.
+
+### Étape 5 : tester le site
+
+1. **Client** : créez un compte client (`Créer un compte`), choisissez un panier dans `Paniers`
+   et réservez-le. Un ticket avec un QR code et un code à 6 chiffres s'affiche (`Mes réservations`).
+2. **Commerçant** : déconnectez-vous et créez un compte commerçant. Il est « en attente de validation ».
+3. **Administrateur** : connectez-vous avec l'e-mail et le mot de passe admin (`ADMIN_EMAIL` et
+   `ADMIN_MOT_DE_PASSE` du fichier `.env`), puis validez la demande du commerçant.
+4. **Commerçant** : reconnectez-vous et publiez un panier (au moins −50 %). Il apparaît tout de suite
+   dans `Paniers` pour les clients.
+5. **Retrait** : réservez ce panier avec le compte client puis, côté commerçant, saisissez le code
+   à 6 chiffres du ticket pour valider le retrait.
+6. Pages publiques à voir aussi : `Recettes` (recherche par ingrédients), `Notre impact`, la fiche
+   d'un commerce (carte et avis), `À propos` (formulaire de contact).
+
+### Étape 6 (facultatif) : tests automatiques
+
+Avec le backend lancé, dans un autre terminal :
+
+```bash
+cd backend
+npm test
+```
+
 ## Équipe
 
 | Membre | Rôle |
@@ -106,6 +174,15 @@ Mettre `MODE_DEMO=false` dans `backend/.env` pour appliquer les vrais horaires.
 - [Contrat d'API](docs/api-contract.md) : toutes les routes du backend.
 - [Backlog](docs/backlog.md) : les tâches par étape.
 - [Comment on travaille](CONTRIBUTING.md) : branches, commits, pull requests.
+
+## Utilisation de l'intelligence artificielle
+
+Conformément à la consigne, nous déclarons ici l'usage d'outils d'IA dans ce projet :
+
+- **Claude Design** (Anthropic) : aide à la création des maquettes des pages et du logo, à partir de notre charte graphique (couleurs, ambiance, photos choisies).
+- **Claude Code** (Anthropic) : assistant de programmation utilisé pour écrire une grande partie du code du frontend (Angular) et du backend (Express, Prisma), ainsi que la documentation.
+
+Les choix fonctionnels (règles métier, parcours, pages) ont été décidés par l'équipe et sont listés dans [docs/decisions.md](docs/decisions.md). Nous avons relu, testé et corrigé le code produit.
 
 ## Crédits
 

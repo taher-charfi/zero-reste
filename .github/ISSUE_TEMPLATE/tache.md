@@ -21,4 +21,4 @@ assignees: ""
 
 ## Liens
 
-<!-- Maquette Claude Design, règle métier dans docs/decisions.md… -->
+<!-- Maquette, règle métier dans docs/decisions.md… -->
