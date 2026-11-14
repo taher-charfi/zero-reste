@@ -230,3 +230,7 @@
     height: 26px;
   }
 }
+
+.btn-contour .icone {
+  margin-right: 6px;
+}

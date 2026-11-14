@@ -1,0 +1,257 @@
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.entete h1 {
+  margin: 10px 0 4px;
+  font-size: 44px;
+  font-weight: 900;
+}
+
+.entete p {
+  margin: 0;
+  font: 700 18px Besley, Georgia, serif;
+  color: #564E45;
+}
+
+/* Petite étiquette du rôle, couleur de l'univers */
+.badge-role {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-role.olivier {
+  background: var(--olivier);
+  color: var(--chaux);
+}
+
+.badge-role.croute {
+  background: var(--croute);
+  color: var(--chaux);
+}
+
+.badge-role.miel {
+  background: var(--miel);
+  color: var(--encre);
+}
+
+.badge-role.encre {
+  background: var(--encre);
+  color: var(--chaux);
+}
+
+/* ----- États du compte ----- */
+.etat {
+  display: flex;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 10px;
+}
+
+.etat img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.etat h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.etat p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.attente {
+  background: #FDF3E1;
+  border: 1.5px solid var(--miel);
+}
+
+.refuse {
+  background: #FEF4F1;
+  border: 1.5px solid var(--harissa);
+}
+
+.motif {
+  padding: 10px 12px;
+  background: var(--blanc);
+  border-radius: 6px;
+}
+
+/* Suivi en 3 étapes */
+.suivi {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suivi li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gris-texte);
+}
+
+.suivi li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid #C6C0B7;
+  border-radius: 50%;
+}
+
+.suivi .fait {
+  color: var(--olivier);
+  font-weight: 700;
+}
+
+.suivi .fait::before {
+  border-color: var(--olivier);
+  background: var(--olivier);
+}
+
+.suivi .encours {
+  color: var(--encre);
+  font-weight: 700;
+}
+
+.suivi .encours::before {
+  border-color: var(--miel);
+  background: var(--miel);
+}
+
+/* ----- Compte actif ----- */
+.raccourcis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.raccourci {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.raccourci:hover {
+  border-color: var(--olivier);
+}
+
+.raccourci img {
+  width: 36px;
+  margin-bottom: 6px;
+}
+
+.raccourci strong {
+  font: 700 19px Besley, Georgia, serif;
+}
+
+.raccourci span {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+/* ----- Informations ----- */
+.infos {
+  padding: 24px;
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+}
+
+.infos h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+dl {
+  margin: 0 0 18px;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gris-clair);
+}
+
+dt {
+  font-weight: 700;
+  color: var(--gris-texte);
+}
+
+dd {
+  margin: 0;
+}
+
+/* ----- Démo ----- */
+.demo {
+  padding: 16px 20px;
+  border: 1.5px dashed #C6A57A;
+  border-radius: 10px;
+  background: var(--kraft);
+}
+
+.demo p {
+  margin: 4px 0 10px;
+  font-size: 14px;
+}
+
+.demo-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-boutons button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: var(--chaux);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .entete h1 {
+    font-size: 32px;
+  }
+
+  .etat {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .raccourcis {
+    grid-template-columns: 1fr;
+  }
+
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
