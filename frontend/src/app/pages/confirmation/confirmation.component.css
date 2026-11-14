@@ -1,0 +1,268 @@
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+.retour {
+  margin: 0 0 16px;
+}
+
+.retour a {
+  font-weight: 700;
+  color: var(--olivier);
+}
+
+/* ========== LE TICKET ========== */
+/* Un ticket kraft, comme un bon de retrait de marché */
+.ticket {
+  position: relative;
+  padding: 28px 24px 22px;
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--encre);
+  text-align: center;
+}
+
+.ticket.annule {
+  opacity: 0.7;
+}
+
+.ticket-haut {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--olivier);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ticket h1 {
+  margin: 6px 0 16px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+/* Tampon encreur penché */
+.tampon {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  padding: 4px 10px;
+  border: 3px solid var(--olivier);
+  border-radius: 4px;
+  font: 800 18px Besley, Georgia, serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--olivier);
+  transform: rotate(12deg);
+  opacity: 0.85;
+}
+
+.tampon.gris {
+  border-color: #8A8278;
+  color: #564E45;
+}
+
+.consigne {
+  margin: 0 0 10px;
+  font: 700 18px Kalam, cursive;
+  color: var(--croute);
+}
+
+.qr {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+/* Le code doit être très lisible, même en plein soleil */
+.code {
+  margin: 10px 0 0;
+  font: 900 52px Besley, Georgia, serif;
+  letter-spacing: 0.12em;
+}
+
+/* Ligne pointillée avec deux encoches, comme un ticket détachable */
+.separation {
+  position: relative;
+  margin: 22px -24px 18px;
+  border-top: 2px dashed #C6C0B7;
+}
+
+.separation::before,
+.separation::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chaux);
+  border: 2px solid var(--encre);
+}
+
+.separation::before {
+  left: -13px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.separation::after {
+  right: -13px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.details {
+  margin: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+}
+
+.details dt {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.details .prix {
+  font: 700 24px Kalam, cursive;
+}
+
+/* ========== ACTIONS ========== */
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions .bouton-principal {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.actions .bouton-principal img {
+  filter: invert(1);
+}
+
+.annuler {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #97231D;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.confirmer {
+  padding: 16px;
+  border: 1.5px solid var(--harissa);
+  border-radius: 8px;
+  background: #FEF4F1;
+}
+
+.confirmer p {
+  margin: 6px 0 12px;
+}
+
+.confirmer-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bouton-danger {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--harissa);
+  color: var(--blanc);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ========== RECETTES ========== */
+.recettes {
+  margin-top: 36px;
+}
+
+.recettes h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  color: var(--bleu);
+}
+
+.recettes-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recette {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1.5px solid #C9D8EA;
+  border-radius: 8px;
+  background: #F3F7FC;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.recette img {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.recette span {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.recette strong {
+  font: 700 17px Besley, Georgia, serif;
+}
+
+.vide {
+  text-align: center;
+  padding: 48px 0;
+}
+
+@media (max-width: 480px) {
+  .ticket h1 {
+    font-size: 24px;
+    padding-right: 60px;
+  }
+
+  .code {
+    font-size: 44px;
+  }
+
+  .details div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
