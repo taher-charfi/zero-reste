@@ -1,0 +1,35 @@
+<header class="entete">
+  <div class="entete-contenu">
+    <a routerLink="/" class="logo">
+      <span class="logo-rond"></span>
+      Zéro Reste
+    </a>
+
+    <nav class="menu">
+      <a routerLink="/paniers" class="actif">Paniers</a>
+      <a href="#">Recettes</a>
+      <a href="#">Notre impact</a>
+      <a href="#">À propos</a>
+    </nav>
+
+    <div class="boutons-compte">
+      <a href="#" class="btn-contour">Se connecter</a>
+      <a href="#" class="btn-plein">Créer un compte</a>
+    </div>
+  </div>
+</header>
+
+<router-outlet></router-outlet>
+
+<footer class="pied">
+  <span>Prix en dinars, à payer sur place au commerçant. Fond de carte © contributeurs d'OpenStreetMap.</span>
+  <a routerLink="/">Retour à l'accueil</a>
+</footer>
+
+<!-- Barre du bas (seulement sur téléphone) -->
+<nav class="nav-mobile">
+  <a routerLink="/paniers" class="actif"><img src="icones/basket.svg" alt="">Paniers</a>
+  <a href="#"><img src="icones/cutlery.svg" alt="">Recettes</a>
+  <a href="#"><img src="icones/trend-up.svg" alt="">Impact</a>
+  <a href="#"><img src="icones/user.svg" alt="">Compte</a>
+</nav>

@@ -1,0 +1,263 @@
+<main class="page">
+  <div class="titre">
+    <h1>Paniers près de vous</h1>
+    <p>
+      <img src="icones/location-pin.svg" alt="" class="icone">
+      Autour de Lafayette · retrait ce soir, paiement sur place
+    </p>
+  </div>
+
+  <div class="mise-en-page">
+
+    <!-- ========== FILTRES ========== -->
+    <aside class="filtres" [class.ouvert]="filtresOuverts" aria-label="Filtres">
+      <div class="filtres-haut">
+        <h2>Filtres</h2>
+        <button type="button" class="lien-effacer seulement-ordi" (click)="toutEffacer()">Tout effacer</button>
+        <button type="button" class="btn-fermer seulement-mobile" aria-label="Fermer les filtres" (click)="filtresOuverts = false">
+          <img src="icones/cross.svg" alt="" class="icone">
+        </button>
+      </div>
+
+      <div class="filtres-corps">
+        <!-- Quartier -->
+        <div class="champ">
+          <label for="quartier">Quartier</label>
+          <select id="quartier" [(ngModel)]="quartier" (change)="appliquerFiltres()">
+            <option value="">Tous les quartiers</option>
+            <option *ngFor="let q of quartiers" [value]="q">{{ q }}</option>
+          </select>
+        </div>
+
+        <!-- Heure -->
+        <fieldset>
+          <legend>Heure de retrait</legend>
+          <div class="puces">
+            <button type="button" *ngFor="let h of heures"
+                    class="puce" [class.active]="heure === h.code"
+                    [attr.aria-pressed]="heure === h.code"
+                    (click)="choisirHeure(h.code)">
+              {{ h.nom }}
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Type de commerce -->
+        <fieldset>
+          <legend>Type de commerce</legend>
+          <div class="puces">
+            <button type="button" *ngFor="let t of types"
+                    class="puce" [class.active]="typesChoisis.includes(t)"
+                    [attr.aria-pressed]="typesChoisis.includes(t)"
+                    (click)="changerType(t)">
+              {{ t }} <small>{{ nombreParType(t) }}</small>
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Prix -->
+        <div class="champ">
+          <div class="champ-ligne">
+            <label for="prix">Prix maximum</label>
+            <span class="valeur">Jusqu'à {{ formatPrix(prixMax) }}</span>
+          </div>
+          <input id="prix" type="range" min="3" max="10" step="0.5"
+                 [(ngModel)]="prixMax" (input)="appliquerFiltres()">
+        </div>
+
+        <!-- Distance -->
+        <div class="champ">
+          <div class="champ-ligne">
+            <label for="distance">Distance maximale</label>
+            <span class="valeur" *ngIf="distMax < 20">Jusqu'à {{ distMax }} km</span>
+            <span class="valeur" *ngIf="distMax >= 20">20 km et plus</span>
+          </div>
+          <input id="distance" type="range" min="1" max="20" step="1"
+                 [(ngModel)]="distMax" (input)="appliquerFiltres()">
+        </div>
+
+        <!-- Ingrédient -->
+        <div class="champ">
+          <label for="ingredient">Contient un ingrédient</label>
+          <input id="ingredient" type="text" list="liste-ingredients" autocomplete="off"
+                 placeholder="Ex. tomates, dattes, pain"
+                 [(ngModel)]="ingredient" (input)="appliquerFiltres()">
+          <datalist id="liste-ingredients">
+            <option *ngFor="let i of ingredientsConnus" [value]="i"></option>
+          </datalist>
+          <span class="aide">Le contenu des paniers est indicatif et peut varier.</span>
+        </div>
+      </div>
+
+      <!-- Boutons en bas du panneau (téléphone) -->
+      <div class="filtres-bas seulement-mobile">
+        <button type="button" class="btn-contour" (click)="toutEffacer()">Tout effacer</button>
+        <button type="button" class="btn-plein" (click)="filtresOuverts = false">
+          Afficher {{ paniersDispo.length }} paniers
+        </button>
+      </div>
+    </aside>
+
+    <!-- Fond sombre derrière le panneau (téléphone) -->
+    <div class="voile" *ngIf="filtresOuverts" (click)="filtresOuverts = false"></div>
+
+    <!-- ========== RÉSULTATS ========== -->
+    <section class="resultats">
+      <div class="barre">
+        <button type="button" class="btn-filtres seulement-mobile" (click)="filtresOuverts = true">
+          <img src="icones/filter.svg" alt="" class="icone">
+          Filtres
+          <span class="pastille" *ngIf="nombreFiltres() > 0">{{ nombreFiltres() }}</span>
+        </button>
+
+        <p class="compte" role="status">{{ texteCompte() }}</p>
+
+        <div class="barre-droite">
+          <label for="tri">Trier</label>
+          <select id="tri" [(ngModel)]="tri" (change)="appliquerFiltres()">
+            <option value="proches">Les plus proches</option>
+            <option value="prix">Prix le plus bas</option>
+            <option value="heure">Retrait le plus tôt</option>
+          </select>
+
+          <div class="choix-vue">
+            <button type="button" [class.active]="vue === 'liste'" (click)="voirListe()">
+              <img src="icones/list.svg" alt="" class="icone"> Liste
+            </button>
+            <button type="button" [class.active]="vue === 'carte'" (click)="voirCarte()">
+              <img src="icones/map.svg" alt="" class="icone"> Carte
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtres actifs -->
+      <div class="actifs" *ngIf="nombreFiltres() > 0">
+        <button type="button" class="actif" *ngIf="quartier" (click)="quartier = ''; appliquerFiltres()">
+          {{ quartier }} <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="actif" *ngIf="heure" (click)="choisirHeure('')">
+          {{ nomHeure(heure) }} <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="actif" *ngFor="let t of typesChoisis" (click)="changerType(t)">
+          {{ t }} <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="actif" *ngIf="prixMax < 10" (click)="prixMax = 10; appliquerFiltres()">
+          Jusqu'à {{ formatPrix(prixMax) }} <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="actif" *ngIf="distMax < 20" (click)="distMax = 20; appliquerFiltres()">
+          À moins de {{ distMax }} km <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="actif" *ngIf="ingredient.trim()" (click)="ingredient = ''; appliquerFiltres()">
+          Contient : {{ ingredient }} <img src="icones/cross.svg" alt="Retirer" class="icone">
+        </button>
+        <button type="button" class="lien-effacer" (click)="toutEffacer()">Tout effacer</button>
+      </div>
+
+      <!-- ===== VUE LISTE ===== -->
+      <div *ngIf="vue === 'liste'">
+
+        <div class="grille">
+          <article class="carte-panier" *ngFor="let p of paniersDispo">
+            <div class="photo">
+              <img [src]="'photos/paniers/' + p.photo + '.jpg'" [alt]="p.titre" loading="lazy">
+              <span class="remise">{{ remise(p) }}</span>
+              <button type="button" class="favori" [attr.aria-label]="'Ajouter ' + p.commerce + ' aux favoris'">
+                <img src="icones/heart.svg" alt="">
+              </button>
+              <!-- étiquette de prix en papier kraft -->
+              <div class="etiquette">
+                <span class="prix">{{ formatPrix(p.prix) }}</span>
+                <s>{{ formatPrix(p.ancien) }}</s>
+              </div>
+            </div>
+
+            <div class="infos">
+              <h2><a href="#">{{ p.commerce }}</a></h2>
+              <span class="meta">{{ p.titre }} · {{ p.quartier }} · {{ formatDistance(p.distance) }}</span>
+              <div class="details">
+                <span><img src="icones/clock.svg" alt="" class="icone"> Retrait {{ p.creneau }}</span>
+                <strong><img src="icones/basket.svg" alt="" class="icone"> {{ texteRestants(p) }}</strong>
+              </div>
+              <span class="urgence" *ngIf="p.urgence">
+                <img src="icones/stopwatch.svg" alt="" class="icone"> {{ p.urgence }}
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Paniers épuisés -->
+        <div class="epuises" *ngIf="paniersEpuises.length > 0">
+          <div class="epuises-titre">
+            <h2>Épuisés pour ce soir</h2>
+            <span>Revenez demain, ou suivez ces commerces.</span>
+          </div>
+          <div class="grille">
+            <article class="carte-epuise" *ngFor="let p of paniersEpuises">
+              <div class="photo">
+                <img [src]="'photos/paniers/' + p.photo + '.jpg'" alt="" loading="lazy">
+                <span class="tampon">Épuisé</span>
+              </div>
+              <div class="infos">
+                <h3>{{ p.commerce }}</h3>
+                <span class="meta">{{ p.quartier }} · {{ formatDistance(p.distance) }} · {{ p.creneau }}</span>
+                <span class="meta">{{ formatPrix(p.prix) }} au lieu de {{ formatPrix(p.ancien) }} · 0 restant</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Aucun résultat -->
+        <div class="vide" *ngIf="paniersDispo.length === 0 && paniersEpuises.length === 0">
+          <img src="icones/basket.svg" alt="">
+          <h2>Aucun panier ne correspond à ces filtres</h2>
+          <p>Élargissez la distance ou le prix maximum. Les commerces publient surtout entre 17 h et 19 h.</p>
+          <button type="button" class="btn-plein" (click)="toutEffacer()">Tout effacer</button>
+        </div>
+      </div>
+
+      <!-- ===== VUE CARTE ===== -->
+      <div class="vue-carte" *ngIf="vue === 'carte'">
+        <ul class="liste-carte">
+          <li *ngFor="let p of paniersDispo">
+            <button type="button" class="ligne-panier"
+                    [class.choisi]="panierChoisi?.id === p.id"
+                    (click)="choisirPanier(p)">
+              <img [src]="'photos/paniers/' + p.photo + '.jpg'" alt="">
+              <span class="ligne-texte">
+                <strong>{{ p.commerce }}</strong>
+                <span class="meta">{{ p.quartier }} · {{ formatDistance(p.distance) }} · {{ p.creneau }}</span>
+                <span class="ligne-prix">
+                  <span class="prix">{{ formatPrix(p.prix) }}</span>
+                  <s>{{ formatPrix(p.ancien) }}</s>
+                  <small>{{ texteRestants(p) }}</small>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="zone-carte">
+          <div id="carte"></div>
+
+          <!-- Fiche du panier choisi (affichée sur téléphone) -->
+          <div class="fiche" *ngIf="panierChoisi">
+            <img [src]="'photos/paniers/' + panierChoisi.photo + '.jpg'" alt="">
+            <div>
+              <strong>{{ panierChoisi.commerce }}</strong>
+              <span class="meta">{{ panierChoisi.quartier }} · {{ panierChoisi.creneau }}</span>
+              <div class="ligne-prix">
+                <span class="prix">{{ formatPrix(panierChoisi.prix) }}</span>
+                <s>{{ formatPrix(panierChoisi.ancien) }}</s>
+                <a href="#" class="btn-plein">Voir le panier</a>
+              </div>
+            </div>
+            <button type="button" class="btn-fermer" aria-label="Fermer" (click)="fermerChoix()">
+              <img src="icones/cross.svg" alt="" class="icone">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

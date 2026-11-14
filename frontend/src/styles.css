@@ -1,0 +1,79 @@
+/* ===== Charte Zéro Reste ===== */
+:root {
+  --chaux: #FBF7EF;      /* fond */
+  --kraft: #F1E3CC;      /* étiquettes */
+  --encre: #2A2620;      /* texte */
+  --olivier: #2E5E45;    /* vente */
+  --olivier-fonce: #214A35;
+  --miel: #E8A43C;       /* dons */
+  --croute: #A45A1C;
+  --bleu: #1E5AA0;       /* recettes / liens */
+  --harissa: #B8322A;    /* erreurs */
+  --gris-texte: #6B6157;
+  --gris-bord: #DFDAD1;
+  --gris-clair: #F1ECE4;
+  --blanc: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  background: var(--chaux);
+  color: var(--encre);
+  font-family: Lato, Arial, sans-serif;
+}
+
+a {
+  color: var(--bleu);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+h1, h2, h3 {
+  font-family: Besley, Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+.icone {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+/* ===== Marqueurs de la carte (Leaflet) =====
+   Ils sont créés par Leaflet, donc leur style doit être global. */
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 2px solid var(--chaux);
+  background: var(--olivier);
+  color: var(--chaux);
+  font: 700 15px Kalam, cursive;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(42, 38, 32, 0.35);
+}
+
+.pin-epuise span {
+  background: #C6C0B7;
+  color: #3F3A32;
+}
+
+.pin-choisi span {
+  background: var(--kraft);
+  color: var(--encre);
+  border-color: var(--olivier-fonce);
+  font-size: 19px;
+}

@@ -1,0 +1,176 @@
+/* ----- En-tête ----- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--chaux);
+  border-bottom: 1px solid var(--gris-bord);
+}
+
+.entete-contenu {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 900 26px Besley, Georgia, serif;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+/* petit rond qui rappelle le symbole du logo (miel + harissa + croûte) */
+.logo-rond {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 4px solid var(--croute);
+  background: var(--miel);
+  box-sizing: border-box;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  box-sizing: border-box;
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--olivier);
+  text-decoration: underline;
+}
+
+.menu a.actif {
+  box-shadow: inset 0 -3px 0 var(--olivier);
+}
+
+.boutons-compte {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-contour,
+.btn-plein {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.btn-contour {
+  border: 1.5px solid var(--encre);
+  color: var(--encre);
+}
+
+.btn-contour:hover {
+  background: var(--gris-clair);
+}
+
+.btn-plein {
+  background: var(--olivier);
+  color: var(--chaux);
+}
+
+.btn-plein:hover {
+  background: var(--olivier-fonce);
+}
+
+/* ----- Pied de page ----- */
+.pied {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  border-top: 1px solid var(--gris-bord);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--gris-texte);
+}
+
+/* ----- Barre du bas mobile (cachée sur ordinateur) ----- */
+.nav-mobile {
+  display: none;
+}
+
+/* ----- Tablette et téléphone ----- */
+@media (max-width: 1023px) {
+  .entete-contenu {
+    padding: 0 16px;
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .menu,
+  .btn-plein {
+    display: none;
+  }
+
+  .btn-contour {
+    border: 0;
+    padding: 0 8px;
+  }
+
+  .pied {
+    padding: 20px 16px 100px;
+  }
+
+  .nav-mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    background: var(--chaux);
+    border-top: 1px solid var(--gris-bord);
+  }
+
+  .nav-mobile a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #564E45;
+    text-decoration: none;
+  }
+
+  .nav-mobile a.actif {
+    color: var(--encre);
+    box-shadow: inset 0 -3px 0 var(--olivier);
+  }
+
+  .nav-mobile img {
+    width: 26px;
+    height: 26px;
+  }
+}
