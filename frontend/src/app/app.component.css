@@ -96,18 +96,70 @@
   background: var(--olivier-fonce);
 }
 
-/* ----- Pied de page ----- */
+/* ----- Pied de page (fond encre) ----- */
 .pied {
+  background: var(--encre);
+  color: var(--gris-bord);
+}
+
+.pied-contenu {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 20px 40px;
-  border-top: 1px solid var(--gris-bord);
+  padding: 48px 40px 28px;
+}
+
+.pied-colonnes {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 28px 40px;
+}
+
+.logo-pied {
+  color: var(--chaux);
+}
+
+.pied p {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pied nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.pied-titre {
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--chaux);
+}
+
+.pied nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gris-bord);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.pied nav a:hover {
+  color: var(--chaux);
+  text-decoration: underline;
+}
+
+.pied-bas {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #3F3A32;
   font-size: 13px;
-  color: var(--gris-texte);
+  color: #C6C0B7;
 }
 
 /* ----- Barre du bas mobile (cachée sur ordinateur) ----- */
@@ -136,8 +188,12 @@
     padding: 0 8px;
   }
 
-  .pied {
-    padding: 20px 16px 100px;
+  .pied-contenu {
+    padding: 40px 20px 100px;
+  }
+
+  .pied-colonnes {
+    grid-template-columns: 1fr 1fr;
   }
 
   .nav-mobile {

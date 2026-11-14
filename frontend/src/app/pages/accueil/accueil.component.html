@@ -1,0 +1,196 @@
+<main>
+  <!-- ========== ACCROCHE ========== -->
+  <section class="bloc accroche">
+    <div class="accroche-texte">
+      <p class="compteur">
+        <img src="icones/trend-up.svg" alt="" class="icone-moyenne">
+        12 480 paniers sauvés à Tunis depuis l'ouverture
+      </p>
+
+      <h1>
+        Sauvez les <span class="souligne">invendus</span> de votre quartier
+      </h1>
+
+      <p class="intro">
+        Chaque soir, les boulangeries, pâtisseries et primeurs de Tunis publient ce qu'ils
+        n'ont pas vendu, à moitié prix ou moins. Vous réservez ici et vous payez sur place.
+        Ce qui reste à l'heure limite part aux associations.
+      </p>
+
+      <form class="recherche" role="search" (ngSubmit)="chercher()">
+        <label for="q">Où cherchez-vous un panier ?</label>
+        <div class="recherche-ligne">
+          <div class="recherche-champ">
+            <img src="icones/search.svg" alt="" class="icone">
+            <input id="q" name="q" type="search" list="liste-quartiers"
+                   placeholder="Quartier ou adresse" [(ngModel)]="recherche">
+          </div>
+          <button type="submit" class="btn-plein grand">Voir les paniers</button>
+        </div>
+        <datalist id="liste-quartiers">
+          <option *ngFor="let q of quartiers" [value]="q"></option>
+        </datalist>
+
+        <div class="raccourcis">
+          <a routerLink="/paniers" class="localiser">
+            <img src="icones/navigation.svg" alt="" class="icone"> Me localiser
+          </a>
+          <span>ou</span>
+          <a *ngFor="let q of raccourcis" routerLink="/paniers" [queryParams]="{ quartier: q }" class="raccourci">
+            {{ q }}
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Photos (cachées sur téléphone) -->
+    <div class="accroche-photos">
+      <div class="photo-grande">
+        <img src="photos/paniers/tabouna_01.jpg" alt="Tabouna empilées sur un plateau">
+      </div>
+      <div class="photo-petite">
+        <img src="photos/paniers/tomate_03.jpg" alt="Tomates en grappe">
+      </div>
+      <div class="etiquette grande-etiquette">
+        <span class="etiquette-nom">Le Fournil de La Marsa</span>
+        <span class="prix">4,5 DT</span>
+        <s>10,0 DT</s>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PANIERS PRÈS DE VOUS ========== -->
+  <section class="bloc" id="paniers">
+    <div class="bloc-titre">
+      <div>
+        <h2>Paniers près de vous</h2>
+        <p>Autour de Lafayette · {{ nbDispo }} paniers à sauver ce soir</p>
+      </div>
+      <a routerLink="/paniers" class="lien-fleche">
+        Voir les {{ nbDispo }} paniers <img src="icones/arrow-right.svg" alt="" class="icone">
+      </a>
+    </div>
+
+    <div class="defilement">
+      <article class="carte-panier" *ngFor="let p of paniersProches">
+        <div class="photo">
+          <img [src]="'photos/paniers/' + p.photo + '.jpg'" [alt]="p.titre" loading="lazy">
+          <span class="remise">{{ remise(p) }}</span>
+          <button type="button" class="favori" [attr.aria-label]="'Ajouter ' + p.commerce + ' aux favoris'">
+            <img src="icones/heart.svg" alt="">
+          </button>
+          <div class="etiquette">
+            <span class="prix">{{ formatPrix(p.prix) }}</span>
+            <s>{{ formatPrix(p.ancien) }}</s>
+          </div>
+        </div>
+        <div class="infos">
+          <h3><a routerLink="/paniers">{{ p.commerce }}</a></h3>
+          <span class="meta">{{ p.titre }} · {{ p.quartier }} · {{ formatDistance(p.distance) }}</span>
+          <div class="details">
+            <span><img src="icones/clock.svg" alt="" class="icone"> Retrait {{ p.creneau }}</span>
+            <strong><img src="icones/basket.svg" alt="" class="icone"> {{ texteRestants(p) }}</strong>
+          </div>
+          <span class="urgence" *ngIf="p.urgence">
+            <img src="icones/stopwatch.svg" alt="" class="icone"> {{ p.urgence }}
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== COMMENT ÇA MARCHE ========== -->
+  <section class="bloc" id="comment">
+    <div class="etapes">
+      <h2>Comment ça marche</h2>
+      <div class="etape">
+        <img src="icones/basket.svg" alt="">
+        <p><strong>1. Réservez</strong> jusqu'à 3 exemplaires, sans payer en ligne.</p>
+      </div>
+      <div class="etape">
+        <img src="icones/qr.svg" alt="">
+        <p><strong>2. Montrez votre code</strong> au commerçant pendant le créneau.</p>
+      </div>
+      <div class="etape">
+        <img src="icones/piggy-bank.svg" alt="">
+        <p><strong>3. Payez sur place</strong>, à moitié prix ou moins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RECETTES ========== -->
+  <section class="bloc" id="recettes">
+    <div class="bloc-titre">
+      <div>
+        <h2>Recettes du moment</h2>
+        <p>Avec ce que les commerces proposent ce soir</p>
+      </div>
+      <a href="#recettes" class="lien-fleche bleu">
+        Toutes les recettes <img src="icones/arrow-right.svg" alt="" class="icone">
+      </a>
+    </div>
+
+    <div class="defilement recettes">
+      <article class="carte-recette" *ngFor="let r of recettes">
+        <div class="photo">
+          <img [src]="'photos/plats/' + r.photo + '.jpg'" [alt]="r.nom" loading="lazy">
+        </div>
+        <div class="infos">
+          <h3>{{ r.nom }}</h3>
+          <div class="details">
+            <span><img src="icones/clock.svg" alt="" class="icone"> {{ r.temps }}</span>
+            <span>{{ r.difficulte }}</span>
+            <span class="badge">{{ r.origine }}</span>
+          </div>
+          <span class="en-panier">
+            <img src="icones/basket.svg" alt="" class="icone"> {{ r.enPanier }}
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== IMPACT ========== -->
+  <section class="impact" id="impact">
+    <div class="bloc">
+      <h2>Ce que la communauté a déjà sauvé</h2>
+      <p class="impact-intro">Depuis l'ouverture, avec 96 commerces et 14 associations de Tunis.</p>
+
+      <dl class="chiffres">
+        <div class="chiffre" *ngFor="let c of chiffres" [style.border-top-color]="c.couleur">
+          <dt>{{ c.texte }}</dt>
+          <dd>{{ c.valeur }}</dd>
+        </div>
+      </dl>
+
+      <a href="#impact" class="lien-fleche bleu">
+        Voir notre impact <img src="icones/arrow-right.svg" alt="" class="icone">
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== COMMERÇANTS ET ASSOCIATIONS ========== -->
+  <section class="bloc" id="pro">
+    <h2 class="pro-titre">Vous êtes commerçant ou association ?</h2>
+    <div class="pro">
+      <div class="pro-carte vert">
+        <img src="icones/shop.svg" alt="">
+        <h3>Vos invendus, vendus au lieu d'être jetés</h3>
+        <p>
+          Publiez un panier en deux minutes. Vos clients paient directement en boutique,
+          et ce qui n'est pas réservé part aux associations du quartier.
+        </p>
+        <a href="#" class="btn-clair">Inscrire mon commerce</a>
+      </div>
+      <div class="pro-carte miel">
+        <img src="icones/folded-hands.svg" alt="">
+        <h3>Des dons chaque soir, près de chez vous</h3>
+        <p>
+          À l'heure limite, les paniers non réservés des commerces proches deviennent des dons.
+          Vous les réservez, puis vous les collectez avant la fin du créneau.
+        </p>
+        <a href="#" class="btn-sombre">Inscrire mon association</a>
+      </div>
+    </div>
+  </section>
+</main>

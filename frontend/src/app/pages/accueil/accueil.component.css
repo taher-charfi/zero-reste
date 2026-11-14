@@ -1,0 +1,657 @@
+/* Chaque section est centrée avec la même largeur */
+.bloc {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.icone-moyenne {
+  width: 28px;
+  height: 28px;
+}
+
+/* ========== ACCROCHE ========== */
+.accroche {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+  padding-top: 72px;
+}
+
+.accroche-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.compteur {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--olivier);
+}
+
+h1 {
+  margin: 0;
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 0.98;
+}
+
+/* Trait couleur miel sous le mot "invendus" */
+.souligne {
+  text-decoration: underline;
+  text-decoration-color: var(--miel);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.08em;
+}
+
+.intro {
+  margin: 0;
+  max-width: 540px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #3F3A32;
+}
+
+/* Formulaire de recherche */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 580px;
+  margin-top: 6px;
+}
+
+.recherche label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.recherche-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recherche-champ {
+  flex: 1 1 250px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1.5px solid #8A8278;
+  border-radius: 6px;
+  background: var(--blanc);
+  box-sizing: border-box;
+}
+
+.recherche-champ:hover {
+  border-color: var(--encre);
+}
+
+.recherche-champ input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  color: var(--encre);
+}
+
+.raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--gris-texte);
+}
+
+.localiser {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--olivier);
+  font-weight: 700;
+}
+
+.raccourci {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--gris-bord);
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: var(--encre);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.raccourci:hover {
+  border-color: var(--encre);
+}
+
+/* Photos de l'accroche */
+.accroche-photos {
+  position: relative;
+  padding: 0 0 56px 64px;
+  max-width: 540px;
+  justify-self: end;
+}
+
+.photo-grande {
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--kraft);
+}
+
+.photo-petite {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  border: 8px solid var(--chaux);
+  border-radius: 6px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.photo-grande img,
+.photo-petite img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) sepia(0.1);
+}
+
+.grande-etiquette {
+  top: 44px;
+  right: -14px;
+  bottom: auto;
+  padding: 12px 18px 12px 34px;
+  transform: rotate(-4deg);
+}
+
+.etiquette-nom {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.grande-etiquette .prix {
+  font-size: 36px;
+}
+
+/* Boutons */
+.btn-plein {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-plein:hover {
+  background: var(--olivier-fonce);
+}
+
+.btn-plein.grand {
+  min-height: 56px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+
+/* ========== TITRES DES SECTIONS ========== */
+.bloc-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 20px;
+}
+
+.bloc-titre p {
+  margin: 6px 0 0;
+  color: var(--gris-texte);
+}
+
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--olivier);
+  font-weight: 700;
+}
+
+.lien-fleche.bleu {
+  color: var(--bleu);
+}
+
+/* Liste qui défile horizontalement */
+.defilement {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(270px, 1fr);
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.defilement.recettes {
+  grid-auto-columns: minmax(300px, 1fr);
+}
+
+/* ========== CARTES (paniers et recettes) ========== */
+.carte-panier,
+.carte-recette {
+  background: var(--blanc);
+  border: 1px solid var(--gris-bord);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.carte-panier {
+  transition: box-shadow 0.12s, transform 0.12s;
+}
+
+.carte-panier:hover {
+  box-shadow: 0 12px 32px -14px rgba(42, 38, 32, 0.45);
+  transform: translateY(-2px);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--kraft);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) sepia(0.1);
+}
+
+.remise {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  background: var(--olivier);
+  color: var(--chaux);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.favori {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chaux);
+  cursor: pointer;
+}
+
+.favori img {
+  width: 22px;
+  height: 22px;
+}
+
+/* Étiquette de prix en papier kraft */
+.etiquette {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px 8px 26px;
+  background: var(--kraft);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 3px rgba(42, 38, 32, 0.3);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+}
+
+.prix {
+  font-family: Kalam, cursive;
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.etiquette s {
+  font-size: 13px;
+  color: #8F4C17;
+}
+
+.infos {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infos h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.infos h3 a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--gris-texte);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: #3F3A32;
+}
+
+.urgence {
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #FEF4F1;
+  color: #97231D;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--gris-clair);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.en-panier {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--olivier);
+}
+
+/* ========== COMMENT ÇA MARCHE ========== */
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 32px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--gris-bord);
+  border-bottom: 1px solid var(--gris-bord);
+}
+
+.etapes h2 {
+  font-size: 20px;
+}
+
+.etape {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.etape img {
+  width: 36px;
+  height: 36px;
+}
+
+.etape p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #3F3A32;
+}
+
+.etape strong {
+  color: var(--encre);
+}
+
+/* ========== IMPACT ========== */
+.impact {
+  background: var(--kraft);
+}
+
+.impact .bloc {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.impact-intro {
+  margin: 0;
+  font-size: 17px;
+  color: #3F3A32;
+}
+
+.chiffres {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 32px;
+}
+
+/* column-reverse : le chiffre (dd) s'affiche au-dessus du texte (dt) */
+.chiffre {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 3px solid;
+}
+
+.chiffre dd {
+  margin: 0 0 8px;
+  font: 900 72px Besley, Georgia, serif;
+  line-height: 0.95;
+}
+
+.chiffre dt {
+  font-size: 16px;
+  color: #3F3A32;
+}
+
+/* ========== PRO ========== */
+.pro-titre {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.pro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pro-carte {
+  padding: 36px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pro-carte img {
+  width: 52px;
+  height: 52px;
+}
+
+.pro-carte h3 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.pro-carte p {
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.55;
+}
+
+.vert {
+  background: var(--olivier);
+  color: var(--chaux);
+}
+
+/* icône noire rendue blanche sur le fond vert */
+.vert img {
+  filter: invert(1);
+}
+
+.vert p {
+  color: #E7EEE2;
+}
+
+.miel {
+  background: var(--miel);
+  color: var(--encre);
+}
+
+.btn-clair,
+.btn-sombre {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-clair {
+  background: var(--chaux);
+  color: var(--encre);
+}
+
+.btn-clair:hover {
+  background: var(--kraft);
+}
+
+.btn-sombre {
+  background: var(--encre);
+  color: var(--chaux);
+}
+
+.btn-sombre:hover {
+  background: #3F3A32;
+}
+
+/* ========== TABLETTE ========== */
+@media (max-width: 1023px) {
+  .accroche {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  h1 {
+    font-size: 56px;
+  }
+
+  .etapes,
+  .chiffres {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pro {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== TÉLÉPHONE ========== */
+@media (max-width: 767px) {
+  .bloc {
+    padding: 24px 20px;
+  }
+
+  .accroche {
+    padding-top: 28px;
+  }
+
+  .accroche-photos {
+    display: none;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .intro {
+    font-size: 17px;
+  }
+
+  .defilement {
+    grid-auto-columns: 78vw;
+  }
+
+  .defilement.recettes {
+    grid-auto-columns: 78vw;
+  }
+
+  .etapes,
+  .chiffres {
+    grid-template-columns: 1fr;
+  }
+
+  .chiffre dd {
+    font-size: 44px;
+  }
+
+  .impact .bloc {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .pro-carte {
+    padding: 22px;
+  }
+
+  .pro-carte h3 {
+    font-size: 24px;
+  }
+}

@@ -1,15 +1,15 @@
 <header class="entete">
   <div class="entete-contenu">
-    <a routerLink="/" class="logo">
+    <a routerLink="/" class="logo" aria-label="Zéro Reste, accueil">
       <span class="logo-rond"></span>
       Zéro Reste
     </a>
 
-    <nav class="menu">
-      <a routerLink="/paniers" class="actif">Paniers</a>
-      <a href="#">Recettes</a>
-      <a href="#">Notre impact</a>
-      <a href="#">À propos</a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a routerLink="/paniers" routerLinkActive="actif">Paniers</a>
+      <a routerLink="/" fragment="recettes">Recettes</a>
+      <a routerLink="/" fragment="impact">Notre impact</a>
+      <a routerLink="/" fragment="pied">À propos</a>
     </nav>
 
     <div class="boutons-compte">
@@ -21,15 +21,42 @@
 
 <router-outlet></router-outlet>
 
-<footer class="pied">
-  <span>Prix en dinars, à payer sur place au commerçant. Fond de carte © contributeurs d'OpenStreetMap.</span>
-  <a routerLink="/">Retour à l'accueil</a>
+<footer class="pied" id="pied">
+  <div class="pied-contenu">
+    <div class="pied-colonnes">
+      <div>
+        <span class="logo logo-pied"><span class="logo-rond"></span> Zéro Reste</span>
+        <p>Contre le gaspillage alimentaire à Tunis. Projet universitaire, données fictives.</p>
+      </div>
+      <nav aria-label="Le service">
+        <span class="pied-titre">Le service</span>
+        <a routerLink="/paniers">Paniers</a>
+        <a routerLink="/" fragment="recettes">Recettes</a>
+        <a routerLink="/" fragment="impact">Notre impact</a>
+      </nav>
+      <nav aria-label="Professionnels">
+        <span class="pied-titre">Professionnels</span>
+        <a routerLink="/" fragment="pro">Vous êtes commerçant ?</a>
+        <a routerLink="/" fragment="pro">Vous êtes une association ?</a>
+      </nav>
+      <nav aria-label="Aide">
+        <span class="pied-titre">Aide</span>
+        <a routerLink="/" fragment="comment">Comment ça marche</a>
+        <a href="#">À propos et contact</a>
+        <a href="#">Mentions légales</a>
+      </nav>
+    </div>
+    <div class="pied-bas">
+      <span>Aucun paiement en ligne : vous payez directement au commerçant. Carte © contributeurs d'OpenStreetMap.</span>
+      <span>© 2026 Zéro Reste · groupe 2, INDP2D</span>
+    </div>
+  </div>
 </footer>
 
-<!-- Barre du bas (seulement sur téléphone) -->
-<nav class="nav-mobile">
-  <a routerLink="/paniers" class="actif"><img src="icones/basket.svg" alt="">Paniers</a>
-  <a href="#"><img src="icones/cutlery.svg" alt="">Recettes</a>
-  <a href="#"><img src="icones/trend-up.svg" alt="">Impact</a>
+<!-- Barre du bas (seulement sur téléphone et tablette) -->
+<nav class="nav-mobile" aria-label="Navigation principale">
+  <a routerLink="/paniers" routerLinkActive="actif"><img src="icones/basket.svg" alt="">Paniers</a>
+  <a routerLink="/" fragment="recettes"><img src="icones/cutlery.svg" alt="">Recettes</a>
+  <a routerLink="/" fragment="impact"><img src="icones/trend-up.svg" alt="">Impact</a>
   <a href="#"><img src="icones/user.svg" alt="">Compte</a>
 </nav>
