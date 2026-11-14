@@ -13,8 +13,8 @@ Application web contre le gaspillage alimentaire à Tunis.
 
 | Membre | Rôle |
 |---|---|
-| Taher Charfi | à définir |
-| Jesser Slimi | à définir |
+| Taher Charfi | partie front end  |
+| Jesser Slimi | partie back end |
 
 ## Technologies
 
