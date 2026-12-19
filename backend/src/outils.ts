@@ -226,5 +226,28 @@ export function reservationJson(r: any, pourCommercant: boolean) {
   };
 }
 
+// Le don avec son commerce (include). Le code n'est montré qu'à l'association.
+export function donJson(d: any, avecCode: boolean) {
+  return {
+    id: d.id,
+    commerce: d.commerce.nom,
+    quartier: d.commerce.quartier,
+    adresse: d.commerce.adresse,
+    description: d.description,
+    nbPaniers: d.nbPaniers,
+    kg: d.kg,
+    collecte: d.collecte,
+    date: dateTexte(d.creeLe),
+    statut: d.statut,
+    association: d.nomAssociation,
+    code: avecCode ? d.code : ''
+  };
+}
+
+// Un code à 6 chiffres (retrait d'un panier ou collecte d'un don)
+export function codeSixChiffres(): string {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
 // Pour inclure tout ce qu'il faut dans une réservation
 export const avecTout = { panier: { include: { commerce: true } }, utilisateur: true };

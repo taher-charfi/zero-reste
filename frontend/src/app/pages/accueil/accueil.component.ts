@@ -7,6 +7,8 @@ import { Panier } from '../../models/panier';
 import { Recette } from '../../models/recette';
 import { PanierService } from '../../services/panier.service';
 import { RecetteService } from '../../services/recette.service';
+import { ImpactService } from '../../services/impact.service';
+import { ChiffreCle } from '../../models/impact';
 
 @Component({
   selector: 'app-accueil',
@@ -27,17 +29,15 @@ export class AccueilComponent implements OnInit {
   paniersProches: Panier[] = [];   // les 4 plus proches
   recettes: Recette[] = [];
 
-  // Chiffres de la section "impact" (fictifs pour l'instant)
-  chiffres = [
-    { valeur: '12 480', texte: 'paniers sauvés par les clients', couleur: '#2E5E45' },
-    { valeur: '3 260', texte: 'dons collectés par les associations', couleur: '#E8A43C' },
-    { valeur: '18,4', texte: "tonnes d'aliments sauvées", couleur: '#A45A1C' },
-    { valeur: '93 600', texte: 'dinars économisés par les clients', couleur: '#2A2620' }
-  ];
+  // Chiffres de la section "impact" (calculés par l'API)
+  chiffres: ChiffreCle[] = [];
+  nbCommerces = 0;
+  nbAssociations = 0;
 
   constructor(
     private panierService: PanierService,
     private recetteService: RecetteService,
+    private impactService: ImpactService,
     private router: Router
   ) {}
 
@@ -65,6 +65,12 @@ export class AccueilComponent implements OnInit {
           this.recettes.push(r);
         }
       }
+    });
+
+    this.impactService.getImpact().subscribe((i) => {
+      this.chiffres = this.impactService.chiffresCles(i);
+      this.nbCommerces = i.commerces;
+      this.nbAssociations = i.associations;
     });
   }
 

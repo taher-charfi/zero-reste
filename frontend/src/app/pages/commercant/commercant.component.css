@@ -81,6 +81,12 @@
   padding: 0 20px;
 }
 
+.code-don input {
+  min-width: 110px;
+  min-height: 40px;
+  font-size: 18px;
+}
+
 .retour {
   margin-top: 12px !important;
   padding: 12px;

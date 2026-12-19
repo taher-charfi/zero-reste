@@ -154,7 +154,7 @@
   <section class="impact" id="impact">
     <div class="bloc">
       <h2>Ce que la communauté a déjà sauvé</h2>
-      <p class="impact-intro">Depuis l'ouverture, avec 96 commerces et 14 associations de Tunis.</p>
+      <p class="impact-intro">Depuis l'ouverture, avec {{ nbCommerces }} commerces et {{ nbAssociations }} association(s) de Tunis.</p>
 
       <dl class="chiffres">
         <div class="chiffre" *ngFor="let c of chiffres" [style.border-top-color]="c.couleur">

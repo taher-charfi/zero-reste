@@ -80,21 +80,26 @@
   </section>
 
   <!-- ========== DONS ========== -->
-  <section *ngIf="dons.length > 0">
+  <section *ngIf="dons.length > 0 || messageDon">
     <h2>Mes dons</h2>
-    <div class="defile">
+    <p *ngIf="messageDon" class="retour" role="status">{{ messageDon }}</p>
+    <div class="defile" *ngIf="dons.length > 0">
       <table class="tableau">
         <thead>
-          <tr><th>Date</th><th>Contenu</th><th>Statut</th><th>Code</th><th></th></tr>
+          <tr><th>Date</th><th>Contenu</th><th>Statut</th><th>Code de l'association</th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let d of dons">
             <td>{{ d.date }}</td>
             <td>{{ d.nbPaniers }} panier(s) · {{ d.description }}</td>
             <td><span [class]="'etiquette ' + (d.statut === 'collecte' ? 'vert' : 'jaune')">{{ texteStatutDon(d) }}</span></td>
-            <td>{{ d.code || '–' }}</td>
             <td>
-              <button type="button" class="bouton-petit" *ngIf="d.statut === 'reserve'" (click)="confirmerCollecte(d.id)">Collecte faite</button>
+              <form class="ligne-code code-don" *ngIf="d.statut === 'reserve'" (ngSubmit)="confirmerCollecte(d)">
+                <input [name]="'code-don-' + d.id" [(ngModel)]="codesDons[d.id]" inputmode="numeric" maxlength="6"
+                       placeholder="6 chiffres" [attr.aria-label]="'Code de collecte du don ' + d.description">
+                <button type="submit" class="bouton-petit">Collecte faite</button>
+              </form>
+              <span *ngIf="d.statut !== 'reserve'">–</span>
             </td>
           </tr>
         </tbody>

@@ -23,7 +23,11 @@ export class CommercantComponent implements OnInit {
   commerce: Commerce | null = null;
   paniers: PanierPublie[] = [];
   reservations: Reservation[] = [];
-  dons: Don[] = [];   // les dons restent simulés dans le navigateur pour l'instant
+  dons: Don[] = [];
+
+  // Code de collecte saisi pour chaque don réservé (id du don -> code)
+  codesDons: { [id: number]: string } = {};
+  messageDon = '';
 
   // Validation d'un retrait
   codeSaisi = '';
@@ -55,8 +59,8 @@ export class CommercantComponent implements OnInit {
     this.commercantService.getMonCommerce().subscribe((c) => {
       this.commerce = c;
       this.nomCommerce = c.nom;
-      this.dons = this.donService.getDuCommerce(c.nom);
     });
+    this.donService.getDuCommerce().subscribe((liste) => this.dons = liste);
     this.commercantService.getMesPaniers().subscribe((liste) => this.paniers = liste);
     this.reservationService.getDuCommerce().subscribe((liste) => this.reservations = liste);
   }
@@ -109,20 +113,26 @@ export class CommercantComponent implements OnInit {
 
   // Les paniers non vendus deviennent un don pour les associations
   donner(p: PanierPublie): void {
-    let quartier = '';
-    let adresse = '';
-    if (this.commerce !== null) {
-      quartier = this.commerce.quartier;
-      adresse = this.commerce.adresse;
-    }
-    this.donService.creerDon(this.nomCommerce, quartier, adresse, p.titre, p.restants);
     this.aDonner = null;
-    this.commercantService.changerStatut(p.id, 'donne').subscribe(() => this.charger());
+    this.donService.donnerPanier(p.id).subscribe({
+      next: () => {
+        this.messageDon = 'Don créé : les associations peuvent maintenant réserver la collecte.';
+        this.charger();
+      },
+      error: (e) => this.messageDon = messageErreur(e)
+    });
   }
 
-  confirmerCollecte(id: number): void {
-    this.donService.marquerCollecte(id);
-    this.dons = this.donService.getDuCommerce(this.nomCommerce);
+  // L'association donne son code à 6 chiffres au moment de la collecte
+  confirmerCollecte(d: Don): void {
+    const code = this.codesDons[d.id] || '';
+    this.donService.confirmerCollecte(d.id, code).subscribe({
+      next: () => {
+        this.messageDon = 'Collecte confirmée. Merci pour ce don !';
+        this.charger();
+      },
+      error: (e) => this.messageDon = messageErreur(e)
+    });
   }
 
   texteStatutPanier(p: PanierPublie): string {

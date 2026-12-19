@@ -55,3 +55,18 @@ test('l\'espace admin est protégé', async () => {
   const reponse = await fetch(API + '/admin/comptes');
   assert.strictEqual(reponse.status, 401);
 });
+
+test('les chiffres de la page impact viennent de la base', async () => {
+  const reponse = await fetch(API + '/impact');
+  assert.strictEqual(reponse.status, 200);
+  const impact = await reponse.json();
+  assert.ok(impact.paniersSauves > 0);
+  assert.ok(impact.quartiers.length > 0 && impact.quartiers.length <= 7);
+  const r = impact.repartition;
+  assert.ok(Math.abs(r.vendus + r.donnes + r.perdus - 100) < 0.2, 'la répartition fait 100 %');
+});
+
+test('les dons sont réservés aux associations et aux commerçants connectés', async () => {
+  assert.strictEqual((await fetch(API + '/association/dons/disponibles')).status, 401);
+  assert.strictEqual((await fetch(API + '/commercant/dons')).status, 401);
+});

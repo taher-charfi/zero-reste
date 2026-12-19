@@ -62,5 +62,38 @@ routesPubliques.get('/impact', attraper(async (req, res) => {
     }
   }
   quartiers.sort((a, b) => b.paniers - a.paniers);
-  res.json({ paniersSauves: paniersSauves, quartiers: quartiers.slice(0, 7) });
+
+  // Dons collectés par les associations
+  const dons = await prisma.don.findMany({ where: { statut: 'collecte' } });
+  let donsCollectes = 0;
+  let kgDons = 0;
+  for (const d of dons) {
+    donsCollectes = donsCollectes + d.nbPaniers;
+    kgDons = kgDons + d.kg;
+  }
+
+  // Économie moyenne d'un panier (valeur normale - prix réduit)
+  const paniers = await prisma.panier.findMany();
+  let economie = 0;
+  for (const p of paniers) {
+    economie = economie + (p.ancien - p.prix);
+  }
+  const economieMoyenne = paniers.length > 0 ? economie / paniers.length : 0;
+
+  // Ce que deviennent les paniers : vendus, donnés ou perdus (en %, à 0,1 près)
+  const perdus = await prisma.reservation.count({ where: { statut: 'non_retire' } });
+  const total = paniersSauves + donsCollectes + perdus;
+  const donnes = total > 0 ? Math.round(donsCollectes / total * 1000) / 10 : 0;
+  const pertes = total > 0 ? Math.round(perdus / total * 1000) / 10 : 0;
+
+  res.json({
+    commerces: commerces.length,
+    associations: await prisma.utilisateur.count({ where: { role: 'association', statut: 'actif' } }),
+    paniersSauves: paniersSauves,
+    donsCollectes: donsCollectes,
+    tonnesSauvees: Math.round((paniersSauves * 1.5 + kgDons) / 100) / 10,
+    dinarsEconomises: Math.round(paniersSauves * economieMoyenne),
+    quartiers: quartiers.slice(0, 7),
+    repartition: { vendus: total > 0 ? Math.round((100 - donnes - pertes) * 10) / 10 : 0, donnes: donnes, perdus: pertes }
+  });
 }));

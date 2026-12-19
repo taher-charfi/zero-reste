@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 
 import { Don } from '../../models/don';
 import { DonService } from '../../services/don.service';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, messageErreur } from '../../services/auth.service';
 
 @Component({
   selector: 'app-association',
@@ -43,25 +43,21 @@ export class AssociationComponent implements OnInit {
   }
 
   charger(): void {
-    this.disponibles = this.donService.getDisponibles();
-    this.aCollecter = [];
-    this.collectes = [];
-    for (let d of this.donService.getDeAssociation(this.nomAssociation)) {
-      if (d.statut === 'reserve') {
-        this.aCollecter.push(d);
-      } else if (d.statut === 'collecte') {
-        this.collectes.push(d);
+    this.donService.getDisponibles().subscribe((liste) => {
+      this.disponibles = liste;
+      // Liste des quartiers pour le filtre, sans doublon
+      this.quartiers = [];
+      for (let d of liste) {
+        if (d.quartier !== '' && !this.quartiers.includes(d.quartier)) {
+          this.quartiers.push(d.quartier);
+        }
       }
-    }
-
-    // Liste des quartiers pour le filtre, sans doublon
-    this.quartiers = [];
-    for (let d of this.disponibles) {
-      if (d.quartier !== '' && !this.quartiers.includes(d.quartier)) {
-        this.quartiers.push(d.quartier);
-      }
-    }
-    this.quartiers.sort();
+      this.quartiers.sort();
+    });
+    this.donService.getMesDons().subscribe((liste) => {
+      this.aCollecter = liste.filter((d) => d.statut === 'reserve');
+      this.collectes = liste.filter((d) => d.statut === 'collecte');
+    });
   }
 
   donsFiltres(): Don[] {
@@ -72,16 +68,27 @@ export class AssociationComponent implements OnInit {
   }
 
   reserver(d: Don): void {
-    this.donService.reserver(d.id, this.nomAssociation);
-    this.message = 'Collecte réservée chez ' + d.commerce + '. Votre code est dans « Mes collectes ».';
-    this.charger();
-    this.onglet = 'collectes';
+    this.donService.reserver(d.id).subscribe({
+      next: () => {
+        this.message = 'Collecte réservée chez ' + d.commerce + '. Votre code est dans « Mes collectes ».';
+        this.onglet = 'collectes';
+        this.charger();
+      },
+      error: (e) => {
+        this.message = messageErreur(e);
+        this.charger();
+      }
+    });
   }
 
   liberer(d: Don): void {
-    this.donService.liberer(d.id);
-    this.message = 'Collecte annulée : le don est de nouveau proposé aux autres associations.';
-    this.charger();
+    this.donService.liberer(d.id).subscribe({
+      next: () => {
+        this.message = 'Collecte annulée : le don est de nouveau proposé aux autres associations.';
+        this.charger();
+      },
+      error: (e) => this.message = messageErreur(e)
+    });
   }
 
   // ----- Chiffres -----

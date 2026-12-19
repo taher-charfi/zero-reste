@@ -245,9 +245,9 @@ Le **score** des recettes est calculé **dans le front** : l'API renvoie seuleme
 }
 ```
 
-- `statut` : `"disponible" | "reserve" | "collecte" | "expire"`.
+- `statut` : `"disponible" | "reserve" | "collecte"`.
 - `association` : nom de l'association qui a réservé, `""` sinon.
-- `code` : **6 chiffres** (le front en affiche 4 aujourd'hui, à corriger). Renvoyé à
+- `code` : **6 chiffres**. Renvoyé à
   l'association qui a réservé. **Pas** au commerçant : c'est lui qui doit le saisir.
 - `kg` = `nbPaniers × poidsKg` du panier d'origine (1,5 kg par défaut).
 
@@ -298,16 +298,19 @@ Chiffres de toute la communauté (pas de CO₂ sur cette page, cf. `decisions.md
 
 ```json
 {
+  "commerces": 12,
+  "associations": 3,
   "paniersSauves": 12480,
   "donsCollectes": 3260,
   "tonnesSauvees": 18.4,
   "dinarsEconomises": 93600,
   "quartiers": [{ "nom": "Lafayette", "paniers": 2840 }],
-  "repartition": { "vendus": 74, "donnes": 19, "perdus": 7 }
+  "repartition": { "vendus": 74.2, "donnes": 18.8, "perdus": 7 }
 }
 ```
 
-`repartition` est en pourcentages entiers (total 100). `quartiers` est trié du plus grand au
+`repartition` est en pourcentages arrondis à 0,1 (total 100). `dinarsEconomises` = paniers sauvés ×
+économie moyenne d'un panier (`ancien − prix`). `quartiers` est trié du plus grand au
 plus petit, 7 au maximum.
 
 ### `POST /api/contact`
@@ -563,7 +566,7 @@ Toutes ces routes demandent `[association]` validée.
 
 | Méthode | Route | Réponse |
 |---|---|---|
-| GET | `/api/association/dons/disponibles?quartier=` | `200 Don[]` (statut `disponible`, du jour) |
+| GET | `/api/association/dons/disponibles?quartier=` | `200 Don[]` (statut `disponible`) |
 | GET | `/api/association/dons` | `200 Don[]` (les siens : `reserve` et `collecte`, avec `code`) |
 | POST | `/api/association/dons/:id/reservation` | `200 Don` (avec `code`) |
 | DELETE | `/api/association/dons/:id/reservation` | `200 Don` (redevient `disponible`) |
