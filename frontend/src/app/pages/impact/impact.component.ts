@@ -52,4 +52,15 @@ export class ImpactComponent implements OnInit {
   formatNombre(n: number): string {
     return this.impactService.formatNombre(n);
   }
+
+  // « 12 commerces et 3 associations » (sans « 0 association »)
+  partenaires(): string {
+    let texte = this.nbCommerces + ' commerces';
+    if (this.nbAssociations === 1) {
+      texte = texte + ' et 1 association';
+    } else if (this.nbAssociations > 1) {
+      texte = texte + ' et ' + this.nbAssociations + ' associations';
+    }
+    return texte;
+  }
 }

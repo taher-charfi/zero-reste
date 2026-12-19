@@ -2,9 +2,9 @@
   <!-- ========== ACCROCHE ========== -->
   <section class="bloc accroche">
     <div class="accroche-texte">
-      <p class="compteur">
+      <p class="compteur" *ngIf="paniersSauves">
         <img src="icones/trend-up.svg" alt="" class="icone-moyenne">
-        12 480 paniers sauvés à Tunis depuis l'ouverture
+        {{ paniersSauves }} paniers sauvés à Tunis depuis l'ouverture
       </p>
 
       <h1>
@@ -154,7 +154,7 @@
   <section class="impact" id="impact">
     <div class="bloc">
       <h2>Ce que la communauté a déjà sauvé</h2>
-      <p class="impact-intro">Depuis l'ouverture, avec {{ nbCommerces }} commerces et {{ nbAssociations }} association(s) de Tunis.</p>
+      <p class="impact-intro">Depuis l'ouverture, avec {{ partenaires() }} de Tunis.</p>
 
       <dl class="chiffres">
         <div class="chiffre" *ngFor="let c of chiffres" [style.border-top-color]="c.couleur">
