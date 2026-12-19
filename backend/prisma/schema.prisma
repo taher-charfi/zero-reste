@@ -26,6 +26,7 @@ model Utilisateur {
   commerceId     Int?          @unique
   commerce       Commerce?     @relation(fields: [commerceId], references: [id])
   reservations   Reservation[]
+  dons           Don[]
   creeLe         DateTime      @default(now())
 }
 
@@ -42,6 +43,7 @@ model Commerce {
   paniersSauves Int          @default(0)
   paniers       Panier[]
   avis          Avis[]
+  dons          Don[]
   utilisateur   Utilisateur?
 }
 
@@ -90,6 +92,23 @@ model Reservation {
   statut        String      @default("en_cours") // en_cours, retire, non_retire, annule
   avisLaisse    Boolean     @default(false)
   creeLe        DateTime    @default(now())
+}
+
+// Les paniers non vendus donnés à une association
+model Don {
+  id            Int          @id @default(autoincrement())
+  commerceId    Int
+  commerce      Commerce     @relation(fields: [commerceId], references: [id])
+  description   String
+  nbPaniers     Int
+  kg            Float
+  collecte      String       // créneau de collecte, ex. "20 h 30 – 21 h 30"
+  statut        String       @default("disponible") // disponible, reserve, collecte
+  associationId Int?
+  association   Utilisateur? @relation(fields: [associationId], references: [id])
+  nomAssociation String      @default("")
+  code          String       @default("") // 6 chiffres, donné à l'association
+  creeLe        DateTime     @default(now())
 }
 
 model Recette {

@@ -1,16 +1,11 @@
 import { Router } from 'express';
 import { prisma } from '../prisma';
-import { attraper, ErreurApi, exiger, idConnecte, reservationJson, avecTout, maintenantMinutes, MODE_DEMO } from '../outils';
+import { attraper, ErreurApi, exiger, idConnecte, reservationJson, avecTout, maintenantMinutes, MODE_DEMO, codeSixChiffres } from '../outils';
 
 // Réservations du client connecté
 export const routesReservations = Router();
 
 const MAX_EN_COURS = 3;
-
-// Code au hasard entre 100000 et 999999
-function nouveauCode(): string {
-  return String(Math.floor(100000 + Math.random() * 900000));
-}
 
 routesReservations.post('/reservations', exiger(), attraper(async (req, res) => {
   const id = idConnecte(req);
@@ -51,7 +46,7 @@ routesReservations.post('/reservations', exiger(), attraper(async (req, res) => 
   }
 
   const r = await prisma.reservation.create({
-    data: { code: nouveauCode(), utilisateurId: id, panierId: panier.id, quantite: quantite, prix: panier.prix },
+    data: { code: codeSixChiffres(), utilisateurId: id, panierId: panier.id, quantite: quantite, prix: panier.prix },
     include: avecTout
   });
   res.status(201).json(reservationJson(r, false));

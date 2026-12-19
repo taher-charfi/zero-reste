@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { prisma } from '../prisma';
-import { attraper, ErreurApi, exiger, idConnecte, reservationJson, panierPublieJson, commerceJson, avecTout, enMinutes } from '../outils';
+import { attraper, ErreurApi, exiger, idConnecte, reservationJson, panierPublieJson, commerceJson, avecTout, enMinutes, heureTexte, donJson } from '../outils';
 
 // Espace commerçant : toujours sur le commerce de la personne connectée
 export const routesCommercant = Router();
@@ -75,15 +75,61 @@ routesCommercant.patch('/commercant/paniers/:id', attraper(async (req, res) => {
   if (p === null || p.commerceId !== id) {
     throw new ErreurApi(404, 'Ce panier est introuvable.');
   }
-  if (!['en_ligne', 'hors_ligne', 'donne'].includes(req.body.statut)) {
+  if (!['en_ligne', 'hors_ligne'].includes(req.body.statut)) {
     throw new ErreurApi(400, 'Statut inconnu.');
   }
-  const data: any = { statut: req.body.statut };
-  if (req.body.statut === 'donne') {
-    data.restants = 0;
-  }
-  const maj = await prisma.panier.update({ where: { id: p.id }, data: data });
+  const maj = await prisma.panier.update({ where: { id: p.id }, data: { statut: req.body.statut } });
   res.json(panierPublieJson(maj));
+}));
+
+// ---------- Dons aux associations ----------
+
+// Les paniers restants deviennent un don : le panier passe « donné »
+routesCommercant.post('/commercant/paniers/:id/don', attraper(async (req, res) => {
+  const id = await monCommerce(idConnecte(req));
+  const p = await prisma.panier.findUnique({ where: { id: Number(req.params.id) } });
+  if (p === null || p.commerceId !== id) {
+    throw new ErreurApi(404, 'Ce panier est introuvable.');
+  }
+  if (p.restants === 0 || p.statut === 'donne') {
+    throw new ErreurApi(409, 'Il ne reste aucun panier à donner.');
+  }
+  // Les deux écritures réussissent ensemble ou pas du tout
+  const [don] = await prisma.$transaction([
+    prisma.don.create({
+      data: {
+        commerceId: id,
+        description: p.titre,
+        nbPaniers: p.restants,
+        kg: p.restants * p.poidsKg,
+        collecte: heureTexte(p.fin) + ' – ' + heureTexte(p.fin + 60)
+      },
+      include: { commerce: true }
+    }),
+    prisma.panier.update({ where: { id: p.id }, data: { statut: 'donne', restants: 0 } })
+  ]);
+  res.status(201).json(donJson(don, false));
+}));
+
+routesCommercant.get('/commercant/dons', attraper(async (req, res) => {
+  const id = await monCommerce(idConnecte(req));
+  const dons = await prisma.don.findMany({ where: { commerceId: id }, include: { commerce: true }, orderBy: { creeLe: 'desc' } });
+  res.json(dons.map((d) => donJson(d, false)));
+}));
+
+// L'association donne son code au commerçant, qui le saisit pour confirmer la collecte
+routesCommercant.post('/commercant/dons/:id/collecte', attraper(async (req, res) => {
+  const id = await monCommerce(idConnecte(req));
+  const d = await prisma.don.findUnique({ where: { id: Number(req.params.id) } });
+  if (d === null || d.commerceId !== id || d.statut !== 'reserve') {
+    throw new ErreurApi(404, 'Ce don est introuvable.');
+  }
+  const code = String(req.body.code || '').split(' ').join('');
+  if (code !== d.code) {
+    throw new ErreurApi(400, 'Code de collecte incorrect.');
+  }
+  const maj = await prisma.don.update({ where: { id: d.id }, data: { statut: 'collecte' }, include: { commerce: true } });
+  res.json(donJson(maj, false));
 }));
 
 routesCommercant.get('/commercant/reservations', attraper(async (req, res) => {

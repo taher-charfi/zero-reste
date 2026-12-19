@@ -33,7 +33,7 @@ Deux possibilités :
   cp .env.example .env      # ouvrir .env et remplir DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_MOT_DE_PASSE
   npm install
   npx prisma db push        # crée les tables
-  npm run seed              # ajoute les commerces, paniers, recettes et le compte administrateur
+  npm run seed              # ajoute les commerces, paniers, recettes, dons et le compte administrateur
   ```
 
 ### Étape 3 : lancer le backend (terminal 1)
@@ -65,7 +65,10 @@ Les deux terminaux doivent rester ouverts.
    dans `Paniers` pour les clients.
 5. **Retrait** : réservez ce panier avec le compte client puis, côté commerçant, saisissez le code
    à 6 chiffres du ticket pour valider le retrait.
-6. Pages publiques à voir aussi : `Recettes` (recherche par ingrédients), `Notre impact`, la fiche
+6. **Dons** : côté commerçant, cliquez « Donner les N restant(s) » sur un panier. Créez un compte
+   association, faites-le valider par l'admin, puis réservez la collecte dans `Espace association` :
+   un code à 6 chiffres s'affiche. Le commerçant saisit ce code dans « Mes dons » pour confirmer.
+7. Pages publiques à voir aussi : `Recettes` (recherche par ingrédients), `Notre impact`, la fiche
    d'un commerce (carte et avis), `À propos` (formulaire de contact).
 
 ### Étape 6 (facultatif) : tests automatiques
@@ -114,7 +117,7 @@ cd backend
 npm install
 cp .env.example .env      # remplir DATABASE_URL, JWT_SECRET, ADMIN_EMAIL, ADMIN_MOT_DE_PASSE
 npx prisma db push        # crée les tables
-npm run seed              # commerces, paniers, recettes + le compte administrateur
+npm run seed              # commerces, paniers, recettes, dons + le compte administrateur
 npm start                 # API sur http://localhost:3000/api
 ```
 
@@ -160,9 +163,9 @@ npm test                  # vérifie les routes principales (lecture seule)
 | Réservation (stock, 3 en cours max, blocage après 3 non-retraits), ticket, annulation, avis | **API** |
 | Commerçant : publier, mettre hors ligne, valider un code de retrait, client non venu | **API** |
 | Admin : valider / refuser les comptes pros, masquer un avis, statistiques | **API** |
-| Dons et collectes des associations | simulés dans le navigateur (localStorage) |
+| Dons : le commerçant donne ses restes, l'association réserve la collecte (code à 6 chiffres) | **API** |
+| Chiffres de l'accueil et de la page « Notre impact » | **API** (calculés depuis la base) |
 | Notifications, favoris, ingrédients cochés | dans le navigateur |
-| Chiffres de la page « Notre impact » | fictifs |
 
 Le contrat complet de l'API est dans [docs/api-contract.md](docs/api-contract.md).
 Pour pouvoir tester à toute heure, l'API ne bloque pas les réservations après l'heure limite réelle.

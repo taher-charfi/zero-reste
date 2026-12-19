@@ -67,6 +67,7 @@ routesAdmin.get('/admin/statistiques', attraper(async (req, res) => {
     demandesEnAttente: await prisma.utilisateur.count({ where: { statut: 'en_attente' } }),
     commerces: commerces.length,
     paniersSauves: paniersSauves,
+    kgDonnes: (await prisma.don.aggregate({ _sum: { kg: true }, where: { statut: 'collecte' } }))._sum.kg || 0,
     reservations: await prisma.reservation.count()
   });
 }));

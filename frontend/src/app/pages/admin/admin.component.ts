@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 
 import { Utilisateur } from '../../models/utilisateur';
 import { AuthService, messageErreur } from '../../services/auth.service';
-import { DonService } from '../../services/don.service';
 
 // Un avis tel que l'API de l'admin le renvoie
 interface AvisAModerer {
@@ -28,7 +27,7 @@ export class AdminComponent implements OnInit {
   onglet = 'demandes';
   pros: Utilisateur[] = [];
   avis: AvisAModerer[] = [];
-  stats = { demandesEnAttente: 0, commerces: 0, paniersSauves: 0, reservations: 0 };
+  stats = { demandesEnAttente: 0, commerces: 0, paniersSauves: 0, kgDonnes: 0, reservations: 0 };
 
   // Refus d'une demande
   aRefuser = '';        // e-mail du compte qu'on refuse
@@ -44,7 +43,6 @@ export class AdminComponent implements OnInit {
 
   constructor(
     public auth: AuthService,
-    private donService: DonService,
     private http: HttpClient,
     private router: Router
   ) {}
@@ -114,15 +112,8 @@ export class AdminComponent implements OnInit {
 
   // ----- Statistiques -----
 
-  // Les dons restent simulés dans le navigateur pour l'instant
   kgDonnes(): string {
-    let total = 0;
-    for (let d of this.donService.getTous()) {
-      if (d.statut === 'collecte') {
-        total = total + d.kg;
-      }
-    }
-    return String(total).replace('.', ',');
+    return String(this.stats.kgDonnes).replace('.', ',');
   }
 
   texteStatut(p: Utilisateur): string {

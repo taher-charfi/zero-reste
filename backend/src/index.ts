@@ -8,6 +8,7 @@ import { routesAuth } from './routes/auth';
 import { routesReservations } from './routes/reservations';
 import { routesCommercant } from './routes/commercant';
 import { routesAdmin } from './routes/admin';
+import { routesAssociation } from './routes/association';
 
 const app = express();
 app.use(express.json());
@@ -19,6 +20,7 @@ app.use('/api', routesAuth);
 app.use('/api', routesReservations);
 app.use('/api', routesCommercant);
 app.use('/api', routesAdmin);
+app.use('/api', routesAssociation);
 
 // Route inconnue
 app.use('/api', (req: Request, res: Response) => {

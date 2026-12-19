@@ -11,5 +11,5 @@ export interface Don {
   date: string;
   statut: 'disponible' | 'reserve' | 'collecte';
   association: string;   // nom de l'association qui a réservé ('' sinon)
-  code: string;          // code à montrer au commerçant ('' sinon)
+  code: string;          // 6 chiffres, vu seulement par l'association ('' sinon)
 }
