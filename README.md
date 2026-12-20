@@ -247,12 +247,6 @@ Mettre `MODE_DEMO=false` dans `backend/.env` pour appliquer les vrais horaires.
 | Taher Charfi | partie front end |
 | Jesser Slimi | partie back end |
 
-## Utilisation de l'intelligence artificielle
-
-Conformément à la consigne, nous déclarons ici l'usage d'outils d'IA dans ce projet :
-
-- **Claude Design** (Anthropic) : aide à la création des maquettes des pages et du logo, à partir de notre charte graphique (couleurs, ambiance, photos choisies).
-- **Claude Code** (Anthropic) : assistant de programmation utilisé pour écrire une grande partie du code du frontend (Angular) et du backend (Express, Prisma), ainsi que la documentation.
 
 Les choix fonctionnels (règles métier, parcours, pages) ont été décidés par l'équipe et sont listés dans [docs/decisions.md](docs/decisions.md). Nous avons relu, testé et corrigé le code produit.
 
